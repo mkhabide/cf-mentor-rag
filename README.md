@@ -38,3 +38,9 @@ Query: check if a string can be rearranged into a palindrome
 0.640 835D Palindromic characteristics ['brute force', 'dp', 'hashing', 'strings']
 
 Report saved to data/processed/load_report.json
+
+task - 6
+ollama pull qwen3:4b
+ollama run qwen3:4b "hello"
+
+python3 -m scripts.llm_smoke_test
