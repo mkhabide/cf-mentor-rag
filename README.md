@@ -44,3 +44,13 @@ ollama pull qwen3:4b
 ollama run qwen3:4b "hello"
 
 python3 -m scripts.llm_smoke_test
+
+task - 7
+ollama list  
+streamlit run app/streamlit_app.py. # A browser tab opens at http://localhost:8501.
+
+Try it
+
+Paste a short problem, for example: "Given an array of n integers, count pairs i < j with a[j] − a[i] = j − i."
+Choose hint level 1, click Get hint, then try level 3 and compare the answers.
+Take a screenshot for your README or a docs/ folder.
