@@ -1,0 +1,128 @@
+{
+  "collection": "cf_chunks",
+  "embedding_model": "Qwen/Qwen3-Embedding-0.6B",
+  "vector_size": 1024,
+  "distance": "cosine",
+  "chunks": 2126,
+  "chunks_by_type": {
+    "statement": 1000,
+    "editorial": 1126
+  },
+  "points_in_collection": 2126,
+  "load_seconds": 1187.6,
+  "sample_searches": [
+    {
+      "query": "shortest path between two cities in a weighted graph",
+      "top3": [
+        {
+          "problem_id": "1319D",
+          "title": "Navigation System",
+          "tags": [
+            "dfs and similar",
+            "graphs",
+            "shortest paths"
+          ],
+          "score": 0.544
+        },
+        {
+          "problem_id": "839C",
+          "title": "Journey",
+          "tags": [
+            "dfs and similar",
+            "dp",
+            "graphs",
+            "probabilities",
+            "trees"
+          ],
+          "score": 0.543
+        },
+        {
+          "problem_id": "1081D",
+          "title": "Maximum Distance",
+          "tags": [
+            "dsu",
+            "graphs",
+            "shortest paths",
+            "sortings"
+          ],
+          "score": 0.497
+        }
+      ]
+    },
+    {
+      "query": "count subarrays whose sum is at most k",
+      "top3": [
+        {
+          "problem_id": "1593C",
+          "title": "Save More Mice",
+          "tags": [
+            "binary search",
+            "greedy",
+            "greedy"
+          ],
+          "score": 0.608
+        },
+        {
+          "problem_id": "1692G",
+          "title": "2^Sort",
+          "tags": [
+            "data structures",
+            "dp",
+            "sortings",
+            "two pointers"
+          ],
+          "score": 0.598
+        },
+        {
+          "problem_id": "776C",
+          "title": "Molly's Chemicals",
+          "tags": [
+            "binary search",
+            "brute force",
+            "data structures",
+            "implementation",
+            "math"
+          ],
+          "score": 0.594
+        }
+      ]
+    },
+    {
+      "query": "check if a string can be rearranged into a palindrome",
+      "top3": [
+        {
+          "problem_id": "1063A",
+          "title": "Oh Those Palindromes",
+          "tags": [
+            "constructive algorithms",
+            "strings"
+          ],
+          "score": 0.748
+        },
+        {
+          "problem_id": "1326D2",
+          "title": "Prefix-Suffix Palindrome (Hard version)",
+          "tags": [
+            "binary search",
+            "greedy",
+            "hashing",
+            "string suffix structures",
+            "strings"
+          ],
+          "score": 0.661
+        },
+        {
+          "problem_id": "835D",
+          "title": "Palindromic characteristics",
+          "tags": [
+            "brute force",
+            "dp",
+            "hashing",
+            "strings"
+          ],
+          "score": 0.64
+        }
+      ]
+    }
+  ]
+}
