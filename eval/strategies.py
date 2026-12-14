@@ -1,0 +1,50 @@
+"""Retrieval strategies that can be evaluated.
+
+Each strategy takes a question and returns a ranked list of (problem_id, score), best first,
+with every problem at most once. New enhancements are added here, so the same evaluation
+runs on all of them.
+
+    baseline        dense search over statement chunks with the user's text (original system)
+    rewrite         E1: LLM rewrites the question into a story-free task, then dense search
+    rewrite_fusion  E1b: dense search with the original AND the rewritten question, merged with RRF
+"""
+
+from __future__ import annotations
+
+from core.embeddings import QwenEmbedder
+from core.retriever import Retriever
+from core.vector_store import QdrantStore
+
+STRATEGY_MODES = {
+    "baseline": "dense",
+    "rewrite": "rewrite",
+    "rewrite_fusion": "rewrite_fusion",
+}
+
+
+class Strategy:
+    def __init__(self, name: str, retriever: Retriever):
+        self.name = name
+        self.retriever = retriever
+        self.last_extra_latency = 0.0   # LLM time taken from the cache (not part of the wall time)
+        self.last_rewritten: str | None = None
+
+    def search(self, query: str, k: int = 10) -> list[tuple[str, float]]:
+        hits, self.last_rewritten = self.retriever.search_hits(query, k)
+        rw = self.retriever.rewriter
+        self.last_extra_latency = rw.last_seconds if (rw is not None and rw.last_from_cache) else 0.0
+        return [(h.payload["problem_id"], h.score) for h in hits]
+
+
+def build(name: str, qdrant_url: str = "http://localhost:6333", collection: str = "cf_chunks") -> Strategy:
+    if name not in STRATEGY_MODES:
+        raise SystemExit(f"Unknown strategy '{name}'. Available: {', '.join(STRATEGY_MODES)}")
+    mode = STRATEGY_MODES[name]
+    embedder = QwenEmbedder()
+    store = QdrantStore(url=qdrant_url, collection=collection, vector_name="dense", dim=embedder.dim)
+    rewriter = None
+    if mode != "dense":
+        from core.llm import OllamaLLM
+        from core.query_rewriter import QueryRewriter
+        rewriter = QueryRewriter(OllamaLLM())
+    return Strategy(name, Retriever(embedder, store, rewriter=rewriter, mode=mode))

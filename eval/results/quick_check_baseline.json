@@ -1,0 +1,677 @@
+[
+  {
+    "target": "1063A",
+    "type": "paraphrase",
+    "question": "A librarian may reorder the letters on a shelf label. She wants the label to contain as many substrings that read the same in both directions as possible. Print any best order.",
+    "rank": 1,
+    "score": 0.613,
+    "hit@3": true,
+    "top3": [
+      [
+        "1063A",
+        "Oh Those Palindromes",
+        0.613
+      ],
+      [
+        "1326D2",
+        "Prefix-Suffix Palindrome (Hard version)",
+        0.559
+      ],
+      [
+        "1616B",
+        "Mirror in the String",
+        0.534
+      ]
+    ]
+  },
+  {
+    "target": "1063A",
+    "type": "vague",
+    "question": "I remember a problem where you shuffle a string to get the maximum count of palindromic pieces.",
+    "rank": 2,
+    "score": 0.604,
+    "hit@3": true,
+    "top3": [
+      [
+        "1326D2",
+        "Prefix-Suffix Palindrome (Hard version)",
+        0.607
+      ],
+      [
+        "1063A",
+        "Oh Those Palindromes",
+        0.604
+      ],
+      [
+        "1624D",
+        "Palindromes Coloring",
+        0.538
+      ]
+    ]
+  },
+  {
+    "target": "1063A",
+    "type": "technique",
+    "question": "Given a string, permute its characters to maximize the number of palindromic substrings.",
+    "rank": 1,
+    "score": 0.714,
+    "hit@3": true,
+    "top3": [
+      [
+        "1063A",
+        "Oh Those Palindromes",
+        0.714
+      ],
+      [
+        "1326D2",
+        "Prefix-Suffix Palindrome (Hard version)",
+        0.712
+      ],
+      [
+        "835D",
+        "Palindromic characteristics",
+        0.615
+      ]
+    ]
+  },
+  {
+    "target": "1593C",
+    "type": "paraphrase",
+    "question": "Dogs stand on a line and a kennel is at position n. A wolf starts at 0. Every second one dog steps one unit toward the kennel, then the wolf steps one unit and catches dogs at its spot. How many dogs can reach the kennel at most?",
+    "rank": null,
+    "score": null,
+    "hit@3": false,
+    "top3": [
+      [
+        "1910C",
+        "Poisonous Swamp",
+        0.435
+      ],
+      [
+        "729E",
+        "Subordinates",
+        0.419
+      ],
+      [
+        "904C",
+        "Shockers",
+        0.41
+      ]
+    ]
+  },
+  {
+    "target": "1593C",
+    "type": "vague",
+    "question": "Something about a cat chasing mice that run to a hole, and you choose which mouse moves each second.",
+    "rank": null,
+    "score": null,
+    "hit@3": false,
+    "top3": [
+      [
+        "1220C",
+        "Substring Game in the Lesson",
+        0.352
+      ],
+      [
+        "1553C",
+        "Penalty",
+        0.295
+      ],
+      [
+        "1382B",
+        "Sequential Nim",
+        0.292
+      ]
+    ]
+  },
+  {
+    "target": "1593C",
+    "type": "technique",
+    "question": "Points on a line move to a target one at a time while a chaser advances each step; maximize how many points reach the target. Greedy by distance to the target.",
+    "rank": null,
+    "score": null,
+    "hit@3": false,
+    "top3": [
+      [
+        "1041D",
+        "Glider",
+        0.412
+      ],
+      [
+        "1910C",
+        "Poisonous Swamp",
+        0.372
+      ],
+      [
+        "1468C",
+        "Berpizza",
+        0.368
+      ]
+    ]
+  },
+  {
+    "target": "776C",
+    "type": "paraphrase",
+    "question": "A chemist mixes consecutive bottles from a row. Each bottle has a value. Count how many consecutive groups have a total that is an exact power of a given number k.",
+    "rank": 2,
+    "score": 0.605,
+    "hit@3": true,
+    "top3": [
+      [
+        "932B",
+        "Recursive Queries",
+        0.607
+      ],
+      [
+        "776C",
+        "Molly's Chemicals",
+        0.605
+      ],
+      [
+        "1606C",
+        "Banknotes",
+        0.562
+      ]
+    ]
+  },
+  {
+    "target": "776C",
+    "type": "vague",
+    "question": "A problem where you count segments whose sum is a power of k, and k can be negative.",
+    "rank": 1,
+    "score": 0.552,
+    "hit@3": true,
+    "top3": [
+      [
+        "776C",
+        "Molly's Chemicals",
+        0.552
+      ],
+      [
+        "932B",
+        "Recursive Queries",
+        0.5
+      ],
+      [
+        "713A",
+        "Sonya and Queries",
+        0.489
+      ]
+    ]
+  },
+  {
+    "target": "776C",
+    "type": "technique",
+    "question": "Count subarrays with sum equal to k^p for some p >= 0, using prefix sums and a hash map.",
+    "rank": 1,
+    "score": 0.592,
+    "hit@3": true,
+    "top3": [
+      [
+        "776C",
+        "Molly's Chemicals",
+        0.592
+      ],
+      [
+        "1326C",
+        "Permutation Partitions",
+        0.557
+      ],
+      [
+        "1692G",
+        "2^Sort",
+        0.524
+      ]
+    ]
+  },
+  {
+    "target": "1692G",
+    "type": "paraphrase",
+    "question": "A sequence of numbers is shown. For a window of length k+1 starting at i, multiply the j-th element by 2^j. Count the windows that become strictly increasing.",
+    "rank": 1,
+    "score": 0.549,
+    "hit@3": true,
+    "top3": [
+      [
+        "1692G",
+        "2^Sort",
+        0.549
+      ],
+      [
+        "1690D",
+        "Black and White Stripe",
+        0.5
+      ],
+      [
+        "1691C",
+        "Sum of Substrings",
+        0.498
+      ]
+    ]
+  },
+  {
+    "target": "1692G",
+    "type": "vague",
+    "question": "Count positions where a window, after multiplying by increasing powers of two, is sorted.",
+    "rank": 7,
+    "score": 0.488,
+    "hit@3": false,
+    "top3": [
+      [
+        "1767D",
+        "Playoff",
+        0.553
+      ],
+      [
+        "1601A",
+        "Array Elimination",
+        0.538
+      ],
+      [
+        "1338A",
+        "Powered Addition",
+        0.517
+      ]
+    ]
+  },
+  {
+    "target": "1692G",
+    "type": "technique",
+    "question": "Count windows of length k+1 where every adjacent pair satisfies a[j] < 2*a[j+1]; sliding window or two pointers.",
+    "rank": 1,
+    "score": 0.538,
+    "hit@3": true,
+    "top3": [
+      [
+        "1692G",
+        "2^Sort",
+        0.538
+      ],
+      [
+        "1698B",
+        "Rising Sand",
+        0.518
+      ],
+      [
+        "1968G1",
+        "Division + LCP (easy version)",
+        0.504
+      ]
+    ]
+  },
+  {
+    "target": "1319D",
+    "type": "paraphrase",
+    "question": "A courier drives a fixed route in a one-way road network. His GPS always suggests some shortest way to the destination and rebuilds it when he leaves it. Find the minimum and maximum possible number of rebuilds.",
+    "rank": 1,
+    "score": 0.471,
+    "hit@3": true,
+    "top3": [
+      [
+        "1319D",
+        "Navigation System",
+        0.471
+      ],
+      [
+        "813C",
+        "The Tag Game",
+        0.423
+      ],
+      [
+        "821C",
+        "Okabe and Boxes",
+        0.418
+      ]
+    ]
+  },
+  {
+    "target": "1319D",
+    "type": "vague",
+    "question": "The navigator rebuilds the route whenever the driver leaves the shortest path; count the rebuilds.",
+    "rank": 10,
+    "score": 0.404,
+    "hit@3": false,
+    "top3": [
+      [
+        "821C",
+        "Okabe and Boxes",
+        0.493
+      ],
+      [
+        "904C",
+        "Shockers",
+        0.453
+      ],
+      [
+        "813C",
+        "The Tag Game",
+        0.429
+      ]
+    ]
+  },
+  {
+    "target": "1319D",
+    "type": "technique",
+    "question": "Directed graph, BFS distances to the target on the reversed graph, then for a given path count edges that are not on any shortest path.",
+    "rank": 6,
+    "score": 0.5,
+    "hit@3": false,
+    "top3": [
+      [
+        "813C",
+        "The Tag Game",
+        0.544
+      ],
+      [
+        "977E",
+        "Cyclic Components",
+        0.524
+      ],
+      [
+        "862B",
+        "Mahmoud and Ehab and the bipartiteness",
+        0.519
+      ]
+    ]
+  },
+  {
+    "target": "839C",
+    "type": "paraphrase",
+    "question": "A traveller walks in a kingdom whose roads form a tree. From city 1 she always goes to a random city she has not visited yet and stops when none is left. Find the expected distance.",
+    "rank": 1,
+    "score": 0.533,
+    "hit@3": true,
+    "top3": [
+      [
+        "839C",
+        "Journey",
+        0.533
+      ],
+      [
+        "813C",
+        "The Tag Game",
+        0.439
+      ],
+      [
+        "862B",
+        "Mahmoud and Ehab and the bipartiteness",
+        0.379
+      ]
+    ]
+  },
+  {
+    "target": "839C",
+    "type": "vague",
+    "question": "Expected length of a random walk on a tree that never returns to visited cities.",
+    "rank": 2,
+    "score": 0.475,
+    "hit@3": true,
+    "top3": [
+      [
+        "813C",
+        "The Tag Game",
+        0.483
+      ],
+      [
+        "839C",
+        "Journey",
+        0.475
+      ],
+      [
+        "862B",
+        "Mahmoud and Ehab and the bipartiteness",
+        0.462
+      ]
+    ]
+  },
+  {
+    "target": "839C",
+    "type": "technique",
+    "question": "Tree DFS from the root computing expected depth of the leaf reached when each child is chosen with equal probability.",
+    "rank": 1,
+    "score": 0.45,
+    "hit@3": true,
+    "top3": [
+      [
+        "839C",
+        "Journey",
+        0.45
+      ],
+      [
+        "747E",
+        "Comments",
+        0.418
+      ],
+      [
+        "1675D",
+        "Vertical Paths",
+        0.408
+      ]
+    ]
+  },
+  {
+    "target": "1081D",
+    "type": "paraphrase",
+    "question": "Some towns are special. The cost of a route is its heaviest road, and the distance between two towns is the cheapest such cost. For every special town print the largest distance to another special town.",
+    "rank": null,
+    "score": null,
+    "hit@3": false,
+    "top3": [
+      [
+        "1319D",
+        "Navigation System",
+        0.498
+      ],
+      [
+        "928C",
+        "Dependency management",
+        0.498
+      ],
+      [
+        "1651D",
+        "Nearest Excluded Points",
+        0.479
+      ]
+    ]
+  },
+  {
+    "target": "1081D",
+    "type": "vague",
+    "question": "Distance is the maximum edge on the path and you need the farthest special vertex for each special vertex.",
+    "rank": 6,
+    "score": 0.442,
+    "hit@3": false,
+    "top3": [
+      [
+        "1319D",
+        "Navigation System",
+        0.484
+      ],
+      [
+        "743D",
+        "Chloe and pleasant prizes",
+        0.47
+      ],
+      [
+        "1887B",
+        "Time Travel",
+        0.467
+      ]
+    ]
+  },
+  {
+    "target": "1081D",
+    "type": "technique",
+    "question": "Minimax path in a weighted graph: build a minimum spanning tree with DSU and find the largest edge needed to connect all special vertices.",
+    "rank": 5,
+    "score": 0.462,
+    "hit@3": false,
+    "top3": [
+      [
+        "1319D",
+        "Navigation System",
+        0.52
+      ],
+      [
+        "743D",
+        "Chloe and pleasant prizes",
+        0.504
+      ],
+      [
+        "1887B",
+        "Time Travel",
+        0.491
+      ]
+    ]
+  },
+  {
+    "target": "1326D2",
+    "type": "paraphrase",
+    "question": "From a word you may keep a beginning part and an ending part and glue them. Find the longest glued word that reads the same backwards. The word can have a million letters.",
+    "rank": 1,
+    "score": 0.626,
+    "hit@3": true,
+    "top3": [
+      [
+        "1326D2",
+        "Prefix-Suffix Palindrome (Hard version)",
+        0.626
+      ],
+      [
+        "1063A",
+        "Oh Those Palindromes",
+        0.58
+      ],
+      [
+        "797C",
+        "Minimal string",
+        0.499
+      ]
+    ]
+  },
+  {
+    "target": "1326D2",
+    "type": "vague",
+    "question": "Longest palindrome made of a prefix plus a suffix of a string, hard version with large n.",
+    "rank": 1,
+    "score": 0.779,
+    "hit@3": true,
+    "top3": [
+      [
+        "1326D2",
+        "Prefix-Suffix Palindrome (Hard version)",
+        0.779
+      ],
+      [
+        "1063A",
+        "Oh Those Palindromes",
+        0.608
+      ],
+      [
+        "1624D",
+        "Palindromes Coloring",
+        0.59
+      ]
+    ]
+  },
+  {
+    "target": "1326D2",
+    "type": "technique",
+    "question": "Strip the longest matching prefix/suffix, then find the longest palindromic prefix or suffix of the middle using prefix-function or hashing.",
+    "rank": 1,
+    "score": 0.715,
+    "hit@3": true,
+    "top3": [
+      [
+        "1326D2",
+        "Prefix-Suffix Palindrome (Hard version)",
+        0.715
+      ],
+      [
+        "1624D",
+        "Palindromes Coloring",
+        0.565
+      ],
+      [
+        "1063A",
+        "Oh Those Palindromes",
+        0.549
+      ]
+    ]
+  },
+  {
+    "target": "835D",
+    "type": "paraphrase",
+    "question": "A word has level k if it reads the same backwards and both of its halves have level k-1. For a given word, count for each k how many of its substrings have level at least k.",
+    "rank": 1,
+    "score": 0.576,
+    "hit@3": true,
+    "top3": [
+      [
+        "835D",
+        "Palindromic characteristics",
+        0.576
+      ],
+      [
+        "666A",
+        "Reberland Linguistics",
+        0.56
+      ],
+      [
+        "1624D",
+        "Palindromes Coloring",
+        0.55
+      ]
+    ]
+  },
+  {
+    "target": "835D",
+    "type": "vague",
+    "question": "Counting k-palindromes: palindromes whose halves are also palindromes, recursively.",
+    "rank": 3,
+    "score": 0.508,
+    "hit@3": true,
+    "top3": [
+      [
+        "1624D",
+        "Palindromes Coloring",
+        0.546
+      ],
+      [
+        "1326D2",
+        "Prefix-Suffix Palindrome (Hard version)",
+        0.512
+      ],
+      [
+        "835D",
+        "Palindromic characteristics",
+        0.508
+      ]
+    ]
+  },
+  {
+    "target": "835D",
+    "type": "technique",
+    "question": "O(n^2) DP over substrings: is_palindrome[l][r] and level[l][r] = level of the left half + 1.",
+    "rank": 2,
+    "score": 0.564,
+    "hit@3": true,
+    "top3": [
+      [
+        "1326D2",
+        "Prefix-Suffix Palindrome (Hard version)",
+        0.591
+      ],
+      [
+        "835D",
+        "Palindromic characteristics",
+        0.564
+      ],
+      [
+        "1624D",
+        "Palindromes Coloring",
+        0.563
+      ]
+    ]
+  }
+]

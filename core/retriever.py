@@ -1,8 +1,20 @@
-"""Retriever: user input -> query embedding -> vector search in Qdrant -> problems + editorials."""
+"""Retriever: user input -> (optional query rewriting) -> embedding -> vector search in Qdrant
+-> problems + their editorials.
+
+Modes:
+    dense            the original system: search with the user's text as it is
+    rewrite          an LLM rewrites the text into a story-free task description, search with it
+    rewrite_fusion   search with BOTH the original and the rewritten text, merge with RRF
+"""
 
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+
+from core.query_rewriter import rrf_fuse
+
+MODES = ("dense", "rewrite", "rewrite_fusion")
+FUSION_DEPTH = 20   # results taken from each list before fusion
 
 
 @dataclass
@@ -23,15 +35,46 @@ class RetrievedProblem:
 @dataclass
 class RetrievalResult:
     problems: list[RetrievedProblem] = field(default_factory=list)
-    filtered_out: int = 0  # hits below min_score
+    filtered_out: int = 0              # hits below min_score
+    rewritten_query: str | None = None
 
 
 class Retriever:
-    def __init__(self, embedder, store, top_k: int = 3, min_score: float = 0.25):
+    def __init__(self, embedder, store, top_k: int = 3, min_score: float = 0.25,
+                 rewriter=None, mode: str = "dense"):
+        if mode not in MODES:
+            raise ValueError(f"mode must be one of {MODES}")
+        if mode != "dense" and rewriter is None:
+            raise ValueError(f"mode '{mode}' needs a QueryRewriter")
         self.embedder = embedder
         self.store = store
         self.top_k = top_k
         self.min_score = min_score
+        self.rewriter = rewriter
+        self.mode = mode
+
+    def _search(self, text: str, k: int, **filters):
+        return self.store.search_statements(self.embedder.embed_query(text), k=k, **filters)
+
+    def search_hits(self, query: str, k: int, **filters):
+        """Ranked statement hits (one per problem) and the rewritten query (if any)."""
+        if self.mode == "dense":
+            return self._search(query, k, **filters), None
+
+        rewritten = self.rewriter.rewrite(query)
+        if self.mode == "rewrite":
+            return self._search(rewritten, k, **filters), rewritten
+
+        # rewrite_fusion: original wording (keeps unique story words) + rewritten task
+        lists = [self._search(query, FUSION_DEPTH, **filters), self._search(rewritten, FUSION_DEPTH, **filters)]
+        best = {}
+        for hits in lists:
+            for h in hits:
+                pid = h.payload["problem_id"]
+                if pid not in best or h.score > best[pid].score:
+                    best[pid] = h
+        order = rrf_fuse([[h.payload["problem_id"] for h in hits] for hits in lists])
+        return [best[pid] for pid in order[:k]], rewritten
 
     def retrieve(
         self,
@@ -43,17 +86,12 @@ class Retriever:
         tags: list[str] | None = None,
     ) -> RetrievalResult:
         min_score = self.min_score if min_score is None else min_score
-
-        # 1. user input -> embedding (with the query instruction)
-        q_vec = self.embedder.embed_query(query)
-
-        # 2. vector search over statement chunks
-        hits = self.store.search_statements(
-            q_vec, k=k or self.top_k, rating_min=rating_min, rating_max=rating_max, tags=tags
+        hits, rewritten = self.search_hits(
+            query, k or self.top_k, rating_min=rating_min, rating_max=rating_max, tags=tags
         )
         good = [h for h in hits if h.score >= min_score]
 
-        # 3. fetch the editorials of the found problems (parent-document step)
+        # fetch the editorials of the found problems (parent-document step)
         editorials = self.store.get_editorials([h.payload["problem_id"] for h in good])
 
         problems = [
@@ -69,4 +107,4 @@ class Retriever:
             )
             for h in good
         ]
-        return RetrievalResult(problems=problems, filtered_out=len(hits) - len(good))
+        return RetrievalResult(problems=problems, filtered_out=len(hits) - len(good), rewritten_query=rewritten)

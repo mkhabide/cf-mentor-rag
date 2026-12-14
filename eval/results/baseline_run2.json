@@ -1,0 +1,7010 @@
+{
+  "name": "baseline_run2",
+  "strategy": "baseline",
+  "created": "2026-12-14T23:14:04.023529",
+  "metrics": {
+    "original_main": {
+      "hit@1": 0.5333333333333333,
+      "hit@3": 0.7,
+      "hit@5": 0.7388888888888889,
+      "hit@10": 0.8166666666666667,
+      "mrr@10": 0.624481922398589,
+      "n": 180
+    },
+    "main": {
+      "hit@1": 0.40555555555555556,
+      "hit@3": 0.6,
+      "hit@5": 0.6722222222222223,
+      "hit@10": 0.7611111111111111,
+      "mrr@10": 0.5167724867724868,
+      "n": 180,
+      "hit@3_ci": [
+        0.5277777777777778,
+        0.6666666666666666
+      ],
+      "mrr@10_ci": [
+        0.45395023148148145,
+        0.5789438381834215
+      ],
+      "hit@3_split_half": [
+        0.6111111111111112,
+        0.5888888888888889
+      ]
+    },
+    "by_type": {
+      "paraphrase": {
+        "hit@1": 0.43333333333333335,
+        "hit@3": 0.65,
+        "hit@5": 0.6833333333333333,
+        "hit@10": 0.7833333333333333,
+        "mrr@10": 0.5487962962962963,
+        "n": 60
+      },
+      "vague": {
+        "hit@1": 0.36666666666666664,
+        "hit@3": 0.5166666666666667,
+        "hit@5": 0.6,
+        "hit@10": 0.7,
+        "mrr@10": 0.46261243386243384,
+        "n": 60
+      },
+      "technique": {
+        "hit@1": 0.8,
+        "hit@3": 0.9333333333333333,
+        "hit@5": 0.9333333333333333,
+        "hit@10": 0.9666666666666667,
+        "mrr@10": 0.862037037037037,
+        "n": 60
+      },
+      "exact": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "mrr@10": 1.0,
+        "n": 60
+      },
+      "typo": {
+        "hit@1": 0.4166666666666667,
+        "hit@3": 0.6333333333333333,
+        "hit@5": 0.7333333333333333,
+        "hit@10": 0.8,
+        "mrr@10": 0.5389087301587302,
+        "n": 60
+      }
+    },
+    "by_rating_group": {
+      "1200-1500": {
+        "hit@1": 0.45,
+        "hit@3": 0.5666666666666667,
+        "hit@5": 0.65,
+        "hit@10": 0.8,
+        "mrr@10": 0.5332142857142858,
+        "n": 60
+      },
+      "1600-2000": {
+        "hit@1": 0.45,
+        "hit@3": 0.65,
+        "hit@5": 0.7166666666666667,
+        "hit@10": 0.8,
+        "mrr@10": 0.5697883597883597,
+        "n": 60
+      },
+      "800-1100": {
+        "hit@1": 0.31666666666666665,
+        "hit@3": 0.5833333333333334,
+        "hit@5": 0.65,
+        "hit@10": 0.6833333333333333,
+        "mrr@10": 0.44731481481481483,
+        "n": 60
+      }
+    },
+    "latency": {
+      "p50": 0.24175,
+      "p95": 0.645035,
+      "mean": 0.272756
+    }
+  },
+  "rows": [
+    {
+      "qid": "1776H-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1776H",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.2536,
+      "top3": [
+        [
+          "1776H",
+          0.56349313
+        ],
+        [
+          "1237B",
+          0.4539754
+        ],
+        [
+          "702C",
+          0.4213236
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1776H-vague",
+      "type": "vague",
+      "problem_id": "1776H",
+      "rating_group": "1200-1500",
+      "rank": 5,
+      "latency_s": 0.1321,
+      "top3": [
+        [
+          "807A",
+          0.487075
+        ],
+        [
+          "722A",
+          0.4862976
+        ],
+        [
+          "1220C",
+          0.4559531
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1776H-technique",
+      "type": "technique",
+      "problem_id": "1776H",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.1737,
+      "top3": [
+        [
+          "1776H",
+          0.62743795
+        ],
+        [
+          "1237B",
+          0.50506926
+        ],
+        [
+          "702C",
+          0.4525991
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1776H-exact",
+      "type": "exact",
+      "problem_id": "1776H",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.726,
+      "top3": [
+        [
+          "1776H",
+          0.9653081
+        ],
+        [
+          "1237B",
+          0.8212761
+        ],
+        [
+          "1365C",
+          0.75372624
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1776H-typo",
+      "type": "typo",
+      "problem_id": "1776H",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.306,
+      "top3": [
+        [
+          "1776H",
+          0.5528453
+        ],
+        [
+          "1237B",
+          0.42548138
+        ],
+        [
+          "702C",
+          0.40614605
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "930A-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "930A",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.265,
+      "top3": [
+        [
+          "930A",
+          0.41225448
+        ],
+        [
+          "904C",
+          0.36895987
+        ],
+        [
+          "1133C",
+          0.36644784
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "930A-vague",
+      "type": "vague",
+      "problem_id": "930A",
+      "rating_group": "1200-1500",
+      "rank": null,
+      "latency_s": 0.1081,
+      "top3": [
+        [
+          "1910C",
+          0.44467497
+        ],
+        [
+          "1553C",
+          0.41926292
+        ],
+        [
+          "1389C",
+          0.41621703
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "930A-technique",
+      "type": "technique",
+      "problem_id": "930A",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.1795,
+      "top3": [
+        [
+          "930A",
+          0.52820003
+        ],
+        [
+          "729E",
+          0.45027542
+        ],
+        [
+          "821C",
+          0.449628
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "930A-exact",
+      "type": "exact",
+      "problem_id": "930A",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.6457,
+      "top3": [
+        [
+          "930A",
+          0.9616462
+        ],
+        [
+          "1211B",
+          0.78356755
+        ],
+        [
+          "1740E",
+          0.7350977
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "930A-typo",
+      "type": "typo",
+      "problem_id": "930A",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.2742,
+      "top3": [
+        [
+          "930A",
+          0.46419024
+        ],
+        [
+          "964A",
+          0.42430604
+        ],
+        [
+          "991E",
+          0.4215664
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1133C-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1133C",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.2127,
+      "top3": [
+        [
+          "1133C",
+          0.6260082
+        ],
+        [
+          "1133E",
+          0.5903872
+        ],
+        [
+          "1552B",
+          0.47641224
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1133C-vague",
+      "type": "vague",
+      "problem_id": "1133C",
+      "rating_group": "1200-1500",
+      "rank": 3,
+      "latency_s": 0.1321,
+      "top3": [
+        [
+          "1552B",
+          0.57444066
+        ],
+        [
+          "1133E",
+          0.567122
+        ],
+        [
+          "1133C",
+          0.55884975
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1133C-technique",
+      "type": "technique",
+      "problem_id": "1133C",
+      "rating_group": "1200-1500",
+      "rank": 2,
+      "latency_s": 0.1604,
+      "top3": [
+        [
+          "1133E",
+          0.65046775
+        ],
+        [
+          "1133C",
+          0.6500377
+        ],
+        [
+          "1552B",
+          0.5696384
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1133C-exact",
+      "type": "exact",
+      "problem_id": "1133C",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.3596,
+      "top3": [
+        [
+          "1133C",
+          0.9686289
+        ],
+        [
+          "1133E",
+          0.81235874
+        ],
+        [
+          "1029B",
+          0.72209394
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1133C-typo",
+      "type": "typo",
+      "problem_id": "1133C",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.2689,
+      "top3": [
+        [
+          "1133C",
+          0.67464817
+        ],
+        [
+          "1133E",
+          0.62514853
+        ],
+        [
+          "1552B",
+          0.5053402
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1136C-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1136C",
+      "rating_group": "1200-1500",
+      "rank": 6,
+      "latency_s": 0.2262,
+      "top3": [
+        [
+          "1703E",
+          0.41416237
+        ],
+        [
+          "1534A",
+          0.41147226
+        ],
+        [
+          "1863D",
+          0.4018503
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1136C-vague",
+      "type": "vague",
+      "problem_id": "1136C",
+      "rating_group": "1200-1500",
+      "rank": 8,
+      "latency_s": 0.1013,
+      "top3": [
+        [
+          "1413B",
+          0.61802256
+        ],
+        [
+          "1986B",
+          0.5682852
+        ],
+        [
+          "1439A2",
+          0.53091997
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1136C-technique",
+      "type": "technique",
+      "problem_id": "1136C",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.1183,
+      "top3": [
+        [
+          "1136C",
+          0.64419055
+        ],
+        [
+          "1980E",
+          0.63055634
+        ],
+        [
+          "1413B",
+          0.6192508
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1136C-exact",
+      "type": "exact",
+      "problem_id": "1136C",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.645,
+      "top3": [
+        [
+          "1136C",
+          0.9554354
+        ],
+        [
+          "1980E",
+          0.87879074
+        ],
+        [
+          "724B",
+          0.75841427
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1136C-typo",
+      "type": "typo",
+      "problem_id": "1136C",
+      "rating_group": "1200-1500",
+      "rank": null,
+      "latency_s": 0.2474,
+      "top3": [
+        [
+          "1703E",
+          0.4470057
+        ],
+        [
+          "1534A",
+          0.44101584
+        ],
+        [
+          "1863D",
+          0.43229648
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1195D1-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1195D1",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.2337,
+      "top3": [
+        [
+          "1195D1",
+          0.54492635
+        ],
+        [
+          "1528B",
+          0.5445534
+        ],
+        [
+          "1764D",
+          0.54126275
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1195D1-vague",
+      "type": "vague",
+      "problem_id": "1195D1",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.1106,
+      "top3": [
+        [
+          "1195D1",
+          0.63137186
+        ],
+        [
+          "1107B",
+          0.56928325
+        ],
+        [
+          "1954C",
+          0.53482616
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1195D1-technique",
+      "type": "technique",
+      "problem_id": "1195D1",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.1325,
+      "top3": [
+        [
+          "1195D1",
+          0.76179284
+        ],
+        [
+          "1528B",
+          0.67792946
+        ],
+        [
+          "1783D",
+          0.6731696
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1195D1-exact",
+      "type": "exact",
+      "problem_id": "1195D1",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 1.031,
+      "top3": [
+        [
+          "1195D1",
+          0.9705677
+        ],
+        [
+          "1783D",
+          0.7466508
+        ],
+        [
+          "1788D",
+          0.7167668
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1195D1-typo",
+      "type": "typo",
+      "problem_id": "1195D1",
+      "rating_group": "1200-1500",
+      "rank": 3,
+      "latency_s": 0.2278,
+      "top3": [
+        [
+          "1534C",
+          0.62698495
+        ],
+        [
+          "1528B",
+          0.6143609
+        ],
+        [
+          "1195D1",
+          0.6091305
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1196D1-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1196D1",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.2517,
+      "top3": [
+        [
+          "1196D1",
+          0.7418165
+        ],
+        [
+          "1196D2",
+          0.73314273
+        ],
+        [
+          "1108C",
+          0.5629669
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1196D1-vague",
+      "type": "vague",
+      "problem_id": "1196D1",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.125,
+      "top3": [
+        [
+          "1196D1",
+          0.7112614
+        ],
+        [
+          "1196D2",
+          0.70162183
+        ],
+        [
+          "1537E1",
+          0.5482602
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1196D1-technique",
+      "type": "technique",
+      "problem_id": "1196D1",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.165,
+      "top3": [
+        [
+          "1196D1",
+          0.79107463
+        ],
+        [
+          "1196D2",
+          0.783648
+        ],
+        [
+          "1367E",
+          0.5755713
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1196D1-exact",
+      "type": "exact",
+      "problem_id": "1196D1",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.5586,
+      "top3": [
+        [
+          "1196D1",
+          0.98395663
+        ],
+        [
+          "1196D2",
+          0.98246276
+        ],
+        [
+          "1744C",
+          0.74565
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1196D1-typo",
+      "type": "typo",
+      "problem_id": "1196D1",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.2732,
+      "top3": [
+        [
+          "1196D1",
+          0.7483823
+        ],
+        [
+          "1196D2",
+          0.7397644
+        ],
+        [
+          "1108C",
+          0.57741433
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1553D-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1553D",
+      "rating_group": "1200-1500",
+      "rank": 10,
+      "latency_s": 0.2628,
+      "top3": [
+        [
+          "1397A",
+          0.6150714
+        ],
+        [
+          "1759A",
+          0.6103762
+        ],
+        [
+          "765B",
+          0.59735775
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1553D-vague",
+      "type": "vague",
+      "problem_id": "1553D",
+      "rating_group": "1200-1500",
+      "rank": 5,
+      "latency_s": 0.1098,
+      "top3": [
+        [
+          "1137B",
+          0.6315204
+        ],
+        [
+          "1203D2",
+          0.6289955
+        ],
+        [
+          "825D",
+          0.62883556
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1553D-technique",
+      "type": "technique",
+      "problem_id": "1553D",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.1214,
+      "top3": [
+        [
+          "1553D",
+          0.58707285
+        ],
+        [
+          "1553B",
+          0.5304533
+        ],
+        [
+          "1688C",
+          0.52879965
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1553D-exact",
+      "type": "exact",
+      "problem_id": "1553D",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.5744,
+      "top3": [
+        [
+          "1553D",
+          0.9741044
+        ],
+        [
+          "1553B",
+          0.8973213
+        ],
+        [
+          "1185B",
+          0.877372
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1553D-typo",
+      "type": "typo",
+      "problem_id": "1553D",
+      "rating_group": "1200-1500",
+      "rank": 8,
+      "latency_s": 0.266,
+      "top3": [
+        [
+          "1397A",
+          0.6594636
+        ],
+        [
+          "1759A",
+          0.65366524
+        ],
+        [
+          "765B",
+          0.6438601
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1379B-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1379B",
+      "rating_group": "1200-1500",
+      "rank": 3,
+      "latency_s": 0.2397,
+      "top3": [
+        [
+          "1790B",
+          0.4117513
+        ],
+        [
+          "932B",
+          0.40694427
+        ],
+        [
+          "1379B",
+          0.40391082
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1379B-vague",
+      "type": "vague",
+      "problem_id": "1379B",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.1155,
+      "top3": [
+        [
+          "1379B",
+          0.65813273
+        ],
+        [
+          "1105C",
+          0.65516615
+        ],
+        [
+          "1055C",
+          0.60336447
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1379B-technique",
+      "type": "technique",
+      "problem_id": "1379B",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.1627,
+      "top3": [
+        [
+          "1379B",
+          0.7031926
+        ],
+        [
+          "1790B",
+          0.62386954
+        ],
+        [
+          "1506A",
+          0.5816072
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1379B-exact",
+      "type": "exact",
+      "problem_id": "1379B",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.4735,
+      "top3": [
+        [
+          "1379B",
+          0.9851483
+        ],
+        [
+          "1790B",
+          0.8186922
+        ],
+        [
+          "1511B",
+          0.77154773
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1379B-typo",
+      "type": "typo",
+      "problem_id": "1379B",
+      "rating_group": "1200-1500",
+      "rank": 6,
+      "latency_s": 0.2648,
+      "top3": [
+        [
+          "932B",
+          0.4638095
+        ],
+        [
+          "1260C",
+          0.43612015
+        ],
+        [
+          "1790B",
+          0.43139252
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1265B-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1265B",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.2181,
+      "top3": [
+        [
+          "1265B",
+          0.6100303
+        ],
+        [
+          "1706B",
+          0.5320359
+        ],
+        [
+          "1450D",
+          0.5238027
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1265B-vague",
+      "type": "vague",
+      "problem_id": "1265B",
+      "rating_group": "1200-1500",
+      "rank": 5,
+      "latency_s": 0.1082,
+      "top3": [
+        [
+          "919B",
+          0.5712278
+        ],
+        [
+          "858D",
+          0.54465884
+        ],
+        [
+          "1743B",
+          0.5347311
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1265B-technique",
+      "type": "technique",
+      "problem_id": "1265B",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.166,
+      "top3": [
+        [
+          "1265B",
+          0.5775846
+        ],
+        [
+          "1371E1",
+          0.4940691
+        ],
+        [
+          "1142B",
+          0.4930413
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1265B-exact",
+      "type": "exact",
+      "problem_id": "1265B",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.8014,
+      "top3": [
+        [
+          "1265B",
+          0.9774464
+        ],
+        [
+          "1450D",
+          0.8612315
+        ],
+        [
+          "1738D",
+          0.77845764
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1265B-typo",
+      "type": "typo",
+      "problem_id": "1265B",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.2478,
+      "top3": [
+        [
+          "1265B",
+          0.55146766
+        ],
+        [
+          "1706B",
+          0.52101606
+        ],
+        [
+          "1553A",
+          0.4954024
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "926G-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "926G",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.2543,
+      "top3": [
+        [
+          "926G",
+          0.46276167
+        ],
+        [
+          "1168B",
+          0.44066903
+        ],
+        [
+          "1479B1",
+          0.39354444
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "926G-vague",
+      "type": "vague",
+      "problem_id": "926G",
+      "rating_group": "1200-1500",
+      "rank": 6,
+      "latency_s": 0.0838,
+      "top3": [
+        [
+          "1735D",
+          0.5255239
+        ],
+        [
+          "1168B",
+          0.49454898
+        ],
+        [
+          "862B",
+          0.49376562
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "926G-technique",
+      "type": "technique",
+      "problem_id": "926G",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.1313,
+      "top3": [
+        [
+          "926G",
+          0.537794
+        ],
+        [
+          "862B",
+          0.4900143
+        ],
+        [
+          "1479B1",
+          0.48082358
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "926G-exact",
+      "type": "exact",
+      "problem_id": "926G",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.3578,
+      "top3": [
+        [
+          "926G",
+          0.9504715
+        ],
+        [
+          "1138A",
+          0.7459644
+        ],
+        [
+          "1121B",
+          0.73396987
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "926G-typo",
+      "type": "typo",
+      "problem_id": "926G",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.2709,
+      "top3": [
+        [
+          "926G",
+          0.5248002
+        ],
+        [
+          "1168B",
+          0.4988541
+        ],
+        [
+          "1138A",
+          0.47462118
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1316B-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1316B",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.2917,
+      "top3": [
+        [
+          "1316B",
+          0.5684788
+        ],
+        [
+          "1616B",
+          0.5643468
+        ],
+        [
+          "1799C",
+          0.5639585
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1316B-vague",
+      "type": "vague",
+      "problem_id": "1316B",
+      "rating_group": "1200-1500",
+      "rank": 6,
+      "latency_s": 0.1022,
+      "top3": [
+        [
+          "1616B",
+          0.62607294
+        ],
+        [
+          "1063A",
+          0.608866
+        ],
+        [
+          "1326D2",
+          0.6023503
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1316B-technique",
+      "type": "technique",
+      "problem_id": "1316B",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.1375,
+      "top3": [
+        [
+          "1316B",
+          0.6521207
+        ],
+        [
+          "1616B",
+          0.64411163
+        ],
+        [
+          "1537E1",
+          0.6318126
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1316B-exact",
+      "type": "exact",
+      "problem_id": "1316B",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.6627,
+      "top3": [
+        [
+          "1316B",
+          0.97893804
+        ],
+        [
+          "1950E",
+          0.8307383
+        ],
+        [
+          "1616B",
+          0.8070599
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1316B-typo",
+      "type": "typo",
+      "problem_id": "1316B",
+      "rating_group": "1200-1500",
+      "rank": 2,
+      "latency_s": 0.2757,
+      "top3": [
+        [
+          "1799C",
+          0.6209396
+        ],
+        [
+          "1316B",
+          0.6114042
+        ],
+        [
+          "1805B",
+          0.598191
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1560D-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1560D",
+      "rating_group": "1200-1500",
+      "rank": null,
+      "latency_s": 0.3357,
+      "top3": [
+        [
+          "1107D",
+          0.5895721
+        ],
+        [
+          "1910C",
+          0.551444
+        ],
+        [
+          "1791C",
+          0.54351735
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1560D-vague",
+      "type": "vague",
+      "problem_id": "1560D",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.1409,
+      "top3": [
+        [
+          "1560D",
+          0.5978133
+        ],
+        [
+          "1535D",
+          0.5840664
+        ],
+        [
+          "1691C",
+          0.5816023
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1560D-technique",
+      "type": "technique",
+      "problem_id": "1560D",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.1383,
+      "top3": [
+        [
+          "1560D",
+          0.71461797
+        ],
+        [
+          "1646C",
+          0.6700548
+        ],
+        [
+          "1152B",
+          0.6451324
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1560D-exact",
+      "type": "exact",
+      "problem_id": "1560D",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.5564,
+      "top3": [
+        [
+          "1560D",
+          0.96520746
+        ],
+        [
+          "1451A",
+          0.78848875
+        ],
+        [
+          "1688A",
+          0.778231
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1560D-typo",
+      "type": "typo",
+      "problem_id": "1560D",
+      "rating_group": "1200-1500",
+      "rank": null,
+      "latency_s": 0.3532,
+      "top3": [
+        [
+          "1107D",
+          0.6345589
+        ],
+        [
+          "1553C",
+          0.5827353
+        ],
+        [
+          "1910C",
+          0.5769309
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "893C-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "893C",
+      "rating_group": "1200-1500",
+      "rank": 3,
+      "latency_s": 0.2196,
+      "top3": [
+        [
+          "1271A",
+          0.3916097
+        ],
+        [
+          "1139B",
+          0.38790694
+        ],
+        [
+          "893C",
+          0.3788252
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "893C-vague",
+      "type": "vague",
+      "problem_id": "893C",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.1084,
+      "top3": [
+        [
+          "893C",
+          0.5763489
+        ],
+        [
+          "839C",
+          0.5619892
+        ],
+        [
+          "743D",
+          0.54554754
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "893C-technique",
+      "type": "technique",
+      "problem_id": "893C",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.1794,
+      "top3": [
+        [
+          "893C",
+          0.568912
+        ],
+        [
+          "839C",
+          0.4843554
+        ],
+        [
+          "743D",
+          0.47462258
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "893C-exact",
+      "type": "exact",
+      "problem_id": "893C",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.5518,
+      "top3": [
+        [
+          "893C",
+          0.95935893
+        ],
+        [
+          "615B",
+          0.80329514
+        ],
+        [
+          "1242B",
+          0.79277253
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "893C-typo",
+      "type": "typo",
+      "problem_id": "893C",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.2543,
+      "top3": [
+        [
+          "893C",
+          0.45515501
+        ],
+        [
+          "729E",
+          0.42247716
+        ],
+        [
+          "1139B",
+          0.41373214
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1927E-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1927E",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.2823,
+      "top3": [
+        [
+          "1927E",
+          0.51528007
+        ],
+        [
+          "1738D",
+          0.49277407
+        ],
+        [
+          "1743B",
+          0.48366112
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1927E-vague",
+      "type": "vague",
+      "problem_id": "1927E",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.1361,
+      "top3": [
+        [
+          "1927E",
+          0.58815306
+        ],
+        [
+          "1473C",
+          0.5653053
+        ],
+        [
+          "755D",
+          0.5378402
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1927E-technique",
+      "type": "technique",
+      "problem_id": "1927E",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.1493,
+      "top3": [
+        [
+          "1927E",
+          0.5690775
+        ],
+        [
+          "1473C",
+          0.5485486
+        ],
+        [
+          "854B",
+          0.5455494
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1927E-exact",
+      "type": "exact",
+      "problem_id": "1927E",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.5887,
+      "top3": [
+        [
+          "1927E",
+          0.9720981
+        ],
+        [
+          "1473C",
+          0.87624043
+        ],
+        [
+          "1430C",
+          0.72384405
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1927E-typo",
+      "type": "typo",
+      "problem_id": "1927E",
+      "rating_group": "1200-1500",
+      "rank": 3,
+      "latency_s": 0.3194,
+      "top3": [
+        [
+          "1738D",
+          0.54704684
+        ],
+        [
+          "1743B",
+          0.5252304
+        ],
+        [
+          "1927E",
+          0.52472
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "964B-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "964B",
+      "rating_group": "1200-1500",
+      "rank": 5,
+      "latency_s": 0.2338,
+      "top3": [
+        [
+          "756B",
+          0.5636707
+        ],
+        [
+          "1800C1",
+          0.5433483
+        ],
+        [
+          "1606C",
+          0.5272846
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "964B-vague",
+      "type": "vague",
+      "problem_id": "964B",
+      "rating_group": "1200-1500",
+      "rank": null,
+      "latency_s": 0.129,
+      "top3": [
+        [
+          "756B",
+          0.4634161
+        ],
+        [
+          "1421D",
+          0.4581067
+        ],
+        [
+          "1468D",
+          0.42773739
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "964B-technique",
+      "type": "technique",
+      "problem_id": "964B",
+      "rating_group": "1200-1500",
+      "rank": 3,
+      "latency_s": 0.1741,
+      "top3": [
+        [
+          "756B",
+          0.50499
+        ],
+        [
+          "1800C1",
+          0.50273705
+        ],
+        [
+          "964B",
+          0.5024044
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "964B-exact",
+      "type": "exact",
+      "problem_id": "964B",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.3839,
+      "top3": [
+        [
+          "964B",
+          0.96236825
+        ],
+        [
+          "1659C",
+          0.7288704
+        ],
+        [
+          "1978B",
+          0.7037688
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "964B-typo",
+      "type": "typo",
+      "problem_id": "964B",
+      "rating_group": "1200-1500",
+      "rank": 5,
+      "latency_s": 0.257,
+      "top3": [
+        [
+          "756B",
+          0.56395507
+        ],
+        [
+          "1800C1",
+          0.56376916
+        ],
+        [
+          "1800C2",
+          0.5427977
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "954B-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "954B",
+      "rating_group": "1200-1500",
+      "rank": null,
+      "latency_s": 0.2645,
+      "top3": [
+        [
+          "1553C",
+          0.3880334
+        ],
+        [
+          "821C",
+          0.37508997
+        ],
+        [
+          "1791C",
+          0.3660279
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "954B-vague",
+      "type": "vague",
+      "problem_id": "954B",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.1156,
+      "top3": [
+        [
+          "954B",
+          0.60039806
+        ],
+        [
+          "1607A",
+          0.5944544
+        ],
+        [
+          "1799C",
+          0.57716554
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "954B-technique",
+      "type": "technique",
+      "problem_id": "954B",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.1287,
+      "top3": [
+        [
+          "954B",
+          0.7015209
+        ],
+        [
+          "1132F",
+          0.66498744
+        ],
+        [
+          "1799C",
+          0.6493324
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "954B-exact",
+      "type": "exact",
+      "problem_id": "954B",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.4016,
+      "top3": [
+        [
+          "954B",
+          0.9656967
+        ],
+        [
+          "1132F",
+          0.7817241
+        ],
+        [
+          "701C",
+          0.7714485
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "954B-typo",
+      "type": "typo",
+      "problem_id": "954B",
+      "rating_group": "1200-1500",
+      "rank": null,
+      "latency_s": 0.2918,
+      "top3": [
+        [
+          "1553C",
+          0.44096887
+        ],
+        [
+          "996A",
+          0.4244929
+        ],
+        [
+          "964A",
+          0.4160304
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1738C-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1738C",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.2485,
+      "top3": [
+        [
+          "1738C",
+          0.42253983
+        ],
+        [
+          "1220C",
+          0.41679126
+        ],
+        [
+          "1370C",
+          0.41117933
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1738C-vague",
+      "type": "vague",
+      "problem_id": "1738C",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.1122,
+      "top3": [
+        [
+          "1738C",
+          0.47279212
+        ],
+        [
+          "1204D1",
+          0.4653754
+        ],
+        [
+          "1168B",
+          0.46203086
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1738C-technique",
+      "type": "technique",
+      "problem_id": "1738C",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.1506,
+      "top3": [
+        [
+          "1738C",
+          0.63557696
+        ],
+        [
+          "1728A",
+          0.5335054
+        ],
+        [
+          "975B",
+          0.5210617
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1738C-exact",
+      "type": "exact",
+      "problem_id": "1738C",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.409,
+      "top3": [
+        [
+          "1738C",
+          0.9417419
+        ],
+        [
+          "1669C",
+          0.68237144
+        ],
+        [
+          "1343C",
+          0.6682713
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1738C-typo",
+      "type": "typo",
+      "problem_id": "1738C",
+      "rating_group": "1200-1500",
+      "rank": 2,
+      "latency_s": 0.2625,
+      "top3": [
+        [
+          "1220C",
+          0.46146712
+        ],
+        [
+          "1738C",
+          0.4515527
+        ],
+        [
+          "807A",
+          0.44023603
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1692E-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1692E",
+      "rating_group": "1200-1500",
+      "rank": 6,
+      "latency_s": 0.2362,
+      "top3": [
+        [
+          "729E",
+          0.5421457
+        ],
+        [
+          "821C",
+          0.4856218
+        ],
+        [
+          "713A",
+          0.43959796
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1692E-vague",
+      "type": "vague",
+      "problem_id": "1692E",
+      "rating_group": "1200-1500",
+      "rank": null,
+      "latency_s": 0.1274,
+      "top3": [
+        [
+          "1204D1",
+          0.5449792
+        ],
+        [
+          "978D",
+          0.53709924
+        ],
+        [
+          "713A",
+          0.5302848
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1692E-technique",
+      "type": "technique",
+      "problem_id": "1692E",
+      "rating_group": "1200-1500",
+      "rank": 2,
+      "latency_s": 0.1712,
+      "top3": [
+        [
+          "978D",
+          0.62714434
+        ],
+        [
+          "1692E",
+          0.56509364
+        ],
+        [
+          "1805A",
+          0.56003904
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1692E-exact",
+      "type": "exact",
+      "problem_id": "1692E",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.4041,
+      "top3": [
+        [
+          "1692E",
+          0.9491434
+        ],
+        [
+          "1611F",
+          0.7586455
+        ],
+        [
+          "1637C",
+          0.70671546
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1692E-typo",
+      "type": "typo",
+      "problem_id": "1692E",
+      "rating_group": "1200-1500",
+      "rank": 7,
+      "latency_s": 0.2528,
+      "top3": [
+        [
+          "729E",
+          0.60028243
+        ],
+        [
+          "821C",
+          0.5375202
+        ],
+        [
+          "1082B",
+          0.47203544
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1800D-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1800D",
+      "rating_group": "1200-1500",
+      "rank": null,
+      "latency_s": 0.1987,
+      "top3": [
+        [
+          "1389C",
+          0.52243584
+        ],
+        [
+          "666A",
+          0.51994747
+        ],
+        [
+          "975A",
+          0.49842843
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1800D-vague",
+      "type": "vague",
+      "problem_id": "1800D",
+      "rating_group": "1200-1500",
+      "rank": null,
+      "latency_s": 0.1117,
+      "top3": [
+        [
+          "1251A",
+          0.66537565
+        ],
+        [
+          "774K",
+          0.62012076
+        ],
+        [
+          "1702D",
+          0.60990447
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1800D-technique",
+      "type": "technique",
+      "problem_id": "1800D",
+      "rating_group": "1200-1500",
+      "rank": 2,
+      "latency_s": 0.1431,
+      "top3": [
+        [
+          "666A",
+          0.6213491
+        ],
+        [
+          "1800D",
+          0.61762965
+        ],
+        [
+          "1917B",
+          0.5966954
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1800D-exact",
+      "type": "exact",
+      "problem_id": "1800D",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.4068,
+      "top3": [
+        [
+          "1800D",
+          0.95518804
+        ],
+        [
+          "1917B",
+          0.86148286
+        ],
+        [
+          "1907C",
+          0.83595383
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1800D-typo",
+      "type": "typo",
+      "problem_id": "1800D",
+      "rating_group": "1200-1500",
+      "rank": null,
+      "latency_s": 0.192,
+      "top3": [
+        [
+          "1389C",
+          0.5242006
+        ],
+        [
+          "666A",
+          0.51199645
+        ],
+        [
+          "991E",
+          0.50127536
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "904A-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "904A",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.2932,
+      "top3": [
+        [
+          "904A",
+          0.4517459
+        ],
+        [
+          "1359C",
+          0.4114356
+        ],
+        [
+          "1230A",
+          0.4099584
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "904A-vague",
+      "type": "vague",
+      "problem_id": "904A",
+      "rating_group": "1200-1500",
+      "rank": null,
+      "latency_s": 0.1278,
+      "top3": [
+        [
+          "1741A",
+          0.3834585
+        ],
+        [
+          "1220C",
+          0.35545635
+        ],
+        [
+          "1326D2",
+          0.33023503
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "904A-technique",
+      "type": "technique",
+      "problem_id": "904A",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.1972,
+      "top3": [
+        [
+          "904A",
+          0.44840002
+        ],
+        [
+          "1679A",
+          0.44803572
+        ],
+        [
+          "989C",
+          0.42876574
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "904A-exact",
+      "type": "exact",
+      "problem_id": "904A",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.4338,
+      "top3": [
+        [
+          "904A",
+          0.9640343
+        ],
+        [
+          "743C",
+          0.6907668
+        ],
+        [
+          "1945A",
+          0.6725743
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "904A-typo",
+      "type": "typo",
+      "problem_id": "904A",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 0.336,
+      "top3": [
+        [
+          "904A",
+          0.54017454
+        ],
+        [
+          "1359C",
+          0.53315705
+        ],
+        [
+          "1064A",
+          0.5229826
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "615C-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "615C",
+      "rating_group": "1600-2000",
+      "rank": null,
+      "latency_s": 0.2926,
+      "top3": [
+        [
+          "1950E",
+          0.46606082
+        ],
+        [
+          "1326D2",
+          0.44403777
+        ],
+        [
+          "1624D",
+          0.43744743
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "615C-vague",
+      "type": "vague",
+      "problem_id": "615C",
+      "rating_group": "1600-2000",
+      "rank": 7,
+      "latency_s": 0.112,
+      "top3": [
+        [
+          "1203D2",
+          0.727416
+        ],
+        [
+          "1137B",
+          0.7201078
+        ],
+        [
+          "1989B",
+          0.7031917
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "615C-technique",
+      "type": "technique",
+      "problem_id": "615C",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.1331,
+      "top3": [
+        [
+          "615C",
+          0.6021534
+        ],
+        [
+          "1834C",
+          0.60034144
+        ],
+        [
+          "1137B",
+          0.5972266
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "615C-exact",
+      "type": "exact",
+      "problem_id": "615C",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.564,
+      "top3": [
+        [
+          "615C",
+          0.9713119
+        ],
+        [
+          "1015B",
+          0.8469654
+        ],
+        [
+          "748B",
+          0.83505535
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "615C-typo",
+      "type": "typo",
+      "problem_id": "615C",
+      "rating_group": "1600-2000",
+      "rank": null,
+      "latency_s": 0.32,
+      "top3": [
+        [
+          "1950E",
+          0.5868221
+        ],
+        [
+          "1791C",
+          0.562132
+        ],
+        [
+          "1367E",
+          0.56161654
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "747E-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "747E",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.2442,
+      "top3": [
+        [
+          "747E",
+          0.6340852
+        ],
+        [
+          "928C",
+          0.48422405
+        ],
+        [
+          "898C",
+          0.47605282
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "747E-vague",
+      "type": "vague",
+      "problem_id": "747E",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.1223,
+      "top3": [
+        [
+          "747E",
+          0.68312955
+        ],
+        [
+          "777D",
+          0.4130618
+        ],
+        [
+          "928C",
+          0.4035377
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "747E-technique",
+      "type": "technique",
+      "problem_id": "747E",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.1676,
+      "top3": [
+        [
+          "747E",
+          0.7263249
+        ],
+        [
+          "723B",
+          0.49138078
+        ],
+        [
+          "1305B",
+          0.4542627
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "747E-exact",
+      "type": "exact",
+      "problem_id": "747E",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.694,
+      "top3": [
+        [
+          "747E",
+          0.9374542
+        ],
+        [
+          "898C",
+          0.60282856
+        ],
+        [
+          "723B",
+          0.5864773
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "747E-typo",
+      "type": "typo",
+      "problem_id": "747E",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.2738,
+      "top3": [
+        [
+          "747E",
+          0.67458344
+        ],
+        [
+          "928C",
+          0.5173472
+        ],
+        [
+          "898C",
+          0.51023936
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1955G-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1955G",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.2507,
+      "top3": [
+        [
+          "1955G",
+          0.44289452
+        ],
+        [
+          "803C",
+          0.3911352
+        ],
+        [
+          "1107D",
+          0.38131925
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1955G-vague",
+      "type": "vague",
+      "problem_id": "1955G",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.1375,
+      "top3": [
+        [
+          "1955G",
+          0.65583766
+        ],
+        [
+          "803C",
+          0.45213485
+        ],
+        [
+          "1266C",
+          0.43715003
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1955G-technique",
+      "type": "technique",
+      "problem_id": "1955G",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.1724,
+      "top3": [
+        [
+          "1955G",
+          0.68478745
+        ],
+        [
+          "1619D",
+          0.5058152
+        ],
+        [
+          "1731D",
+          0.4997243
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1955G-exact",
+      "type": "exact",
+      "problem_id": "1955G",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.5732,
+      "top3": [
+        [
+          "1955G",
+          0.9561399
+        ],
+        [
+          "1731D",
+          0.71133566
+        ],
+        [
+          "1619D",
+          0.68279034
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1955G-typo",
+      "type": "typo",
+      "problem_id": "1955G",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.285,
+      "top3": [
+        [
+          "1955G",
+          0.4961352
+        ],
+        [
+          "1107D",
+          0.4284498
+        ],
+        [
+          "803C",
+          0.4149459
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1796D-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1796D",
+      "rating_group": "1600-2000",
+      "rank": null,
+      "latency_s": 0.3193,
+      "top3": [
+        [
+          "1629A",
+          0.42421615
+        ],
+        [
+          "1327B",
+          0.42266515
+        ],
+        [
+          "1041D",
+          0.40223533
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1796D-vague",
+      "type": "vague",
+      "problem_id": "1796D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.1234,
+      "top3": [
+        [
+          "1796D",
+          0.60852015
+        ],
+        [
+          "1629A",
+          0.5779587
+        ],
+        [
+          "1832B",
+          0.55944836
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1796D-technique",
+      "type": "technique",
+      "problem_id": "1796D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.149,
+      "top3": [
+        [
+          "1796D",
+          0.6545137
+        ],
+        [
+          "721D",
+          0.58272016
+        ],
+        [
+          "1629A",
+          0.57289183
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1796D-exact",
+      "type": "exact",
+      "problem_id": "1796D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.5726,
+      "top3": [
+        [
+          "1796D",
+          0.9770371
+        ],
+        [
+          "721D",
+          0.77874815
+        ],
+        [
+          "1389B",
+          0.7358194
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1796D-typo",
+      "type": "typo",
+      "problem_id": "1796D",
+      "rating_group": "1600-2000",
+      "rank": null,
+      "latency_s": 0.337,
+      "top3": [
+        [
+          "1629A",
+          0.48290595
+        ],
+        [
+          "1800C2",
+          0.4615482
+        ],
+        [
+          "1327B",
+          0.45985398
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "961D-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "961D",
+      "rating_group": "1600-2000",
+      "rank": 4,
+      "latency_s": 0.1845,
+      "top3": [
+        [
+          "1009D",
+          0.4041858
+        ],
+        [
+          "1108A",
+          0.3816097
+        ],
+        [
+          "1559D1",
+          0.37780172
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "961D-vague",
+      "type": "vague",
+      "problem_id": "961D",
+      "rating_group": "1600-2000",
+      "rank": 3,
+      "latency_s": 0.1166,
+      "top3": [
+        [
+          "1651D",
+          0.52948844
+        ],
+        [
+          "1028C",
+          0.5293722
+        ],
+        [
+          "961D",
+          0.5208646
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "961D-technique",
+      "type": "technique",
+      "problem_id": "961D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.131,
+      "top3": [
+        [
+          "961D",
+          0.5573861
+        ],
+        [
+          "1850G",
+          0.45794898
+        ],
+        [
+          "1009D",
+          0.433826
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "961D-exact",
+      "type": "exact",
+      "problem_id": "961D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.3128,
+      "top3": [
+        [
+          "961D",
+          0.96218777
+        ],
+        [
+          "761E",
+          0.6946268
+        ],
+        [
+          "1163C1",
+          0.6644467
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "961D-typo",
+      "type": "typo",
+      "problem_id": "961D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.2099,
+      "top3": [
+        [
+          "961D",
+          0.47002748
+        ],
+        [
+          "1850G",
+          0.43158498
+        ],
+        [
+          "1559D1",
+          0.41624194
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "765D-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "765D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.2732,
+      "top3": [
+        [
+          "765D",
+          0.49721393
+        ],
+        [
+          "1650D",
+          0.37412044
+        ],
+        [
+          "1107B",
+          0.35623395
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "765D-vague",
+      "type": "vague",
+      "problem_id": "765D",
+      "rating_group": "1600-2000",
+      "rank": 2,
+      "latency_s": 0.1086,
+      "top3": [
+        [
+          "1413B",
+          0.33567068
+        ],
+        [
+          "765D",
+          0.315194
+        ],
+        [
+          "1381A2",
+          0.29894626
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "765D-technique",
+      "type": "technique",
+      "problem_id": "765D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.1831,
+      "top3": [
+        [
+          "765D",
+          0.5796121
+        ],
+        [
+          "1650D",
+          0.42030495
+        ],
+        [
+          "1530D",
+          0.41443095
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "765D-exact",
+      "type": "exact",
+      "problem_id": "765D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.473,
+      "top3": [
+        [
+          "765D",
+          0.9699651
+        ],
+        [
+          "1611C",
+          0.7813678
+        ],
+        [
+          "1032C",
+          0.7744624
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "765D-typo",
+      "type": "typo",
+      "problem_id": "765D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.2857,
+      "top3": [
+        [
+          "765D",
+          0.55240214
+        ],
+        [
+          "1650D",
+          0.4358089
+        ],
+        [
+          "1743B",
+          0.41271412
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "803F-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "803F",
+      "rating_group": "1600-2000",
+      "rank": 3,
+      "latency_s": 0.2463,
+      "top3": [
+        [
+          "1764D",
+          0.6586218
+        ],
+        [
+          "1613D",
+          0.651126
+        ],
+        [
+          "803F",
+          0.6296834
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "803F-vague",
+      "type": "vague",
+      "problem_id": "803F",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.1451,
+      "top3": [
+        [
+          "803F",
+          0.7363701
+        ],
+        [
+          "1061C",
+          0.671474
+        ],
+        [
+          "1613D",
+          0.6403524
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "803F-technique",
+      "type": "technique",
+      "problem_id": "803F",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.136,
+      "top3": [
+        [
+          "803F",
+          0.7408727
+        ],
+        [
+          "1061C",
+          0.67106193
+        ],
+        [
+          "1613D",
+          0.65615535
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "803F-exact",
+      "type": "exact",
+      "problem_id": "803F",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.3426,
+      "top3": [
+        [
+          "803F",
+          0.9572862
+        ],
+        [
+          "1061C",
+          0.9092924
+        ],
+        [
+          "1210C",
+          0.7959239
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "803F-typo",
+      "type": "typo",
+      "problem_id": "803F",
+      "rating_group": "1600-2000",
+      "rank": 4,
+      "latency_s": 0.2615,
+      "top3": [
+        [
+          "1534C",
+          0.69098014
+        ],
+        [
+          "1613D",
+          0.68907034
+        ],
+        [
+          "1764D",
+          0.6859432
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "730A-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "730A",
+      "rating_group": "1600-2000",
+      "rank": 2,
+      "latency_s": 0.2719,
+      "top3": [
+        [
+          "1552B",
+          0.42821068
+        ],
+        [
+          "730A",
+          0.41679192
+        ],
+        [
+          "1728A",
+          0.41490582
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "730A-vague",
+      "type": "vague",
+      "problem_id": "730A",
+      "rating_group": "1600-2000",
+      "rank": 4,
+      "latency_s": 0.1455,
+      "top3": [
+        [
+          "807A",
+          0.479693
+        ],
+        [
+          "1681A",
+          0.45582646
+        ],
+        [
+          "1220C",
+          0.4356451
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "730A-technique",
+      "type": "technique",
+      "problem_id": "730A",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.1566,
+      "top3": [
+        [
+          "730A",
+          0.5900623
+        ],
+        [
+          "1530D",
+          0.5414696
+        ],
+        [
+          "1552B",
+          0.5116277
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "730A-exact",
+      "type": "exact",
+      "problem_id": "730A",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.6549,
+      "top3": [
+        [
+          "730A",
+          0.97524214
+        ],
+        [
+          "1283C",
+          0.73478013
+        ],
+        [
+          "1204D1",
+          0.7058082
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "730A-typo",
+      "type": "typo",
+      "problem_id": "730A",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.357,
+      "top3": [
+        [
+          "730A",
+          0.47815466
+        ],
+        [
+          "1552B",
+          0.45188612
+        ],
+        [
+          "1728A",
+          0.44676274
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "926F-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "926F",
+      "rating_group": "1600-2000",
+      "rank": 9,
+      "latency_s": 0.2434,
+      "top3": [
+        [
+          "893D",
+          0.4115476
+        ],
+        [
+          "978D",
+          0.3972411
+        ],
+        [
+          "1097B",
+          0.39046016
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "926F-vague",
+      "type": "vague",
+      "problem_id": "926F",
+      "rating_group": "1600-2000",
+      "rank": null,
+      "latency_s": 0.1412,
+      "top3": [
+        [
+          "713A",
+          0.44212902
+        ],
+        [
+          "893D",
+          0.4374336
+        ],
+        [
+          "1159A",
+          0.42437002
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "926F-technique",
+      "type": "technique",
+      "problem_id": "926F",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.1864,
+      "top3": [
+        [
+          "926F",
+          0.61494535
+        ],
+        [
+          "1015C",
+          0.5228773
+        ],
+        [
+          "893D",
+          0.50961447
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "926F-exact",
+      "type": "exact",
+      "problem_id": "926F",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.5052,
+      "top3": [
+        [
+          "926F",
+          0.9568724
+        ],
+        [
+          "1190A",
+          0.70945424
+        ],
+        [
+          "1165F1",
+          0.7003201
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "926F-typo",
+      "type": "typo",
+      "problem_id": "926F",
+      "rating_group": "1600-2000",
+      "rank": null,
+      "latency_s": 0.2808,
+      "top3": [
+        [
+          "893D",
+          0.43592045
+        ],
+        [
+          "1097B",
+          0.43459833
+        ],
+        [
+          "722A",
+          0.42781705
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1251D-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1251D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.2163,
+      "top3": [
+        [
+          "1251D",
+          0.5561351
+        ],
+        [
+          "1566A",
+          0.5170096
+        ],
+        [
+          "1201C",
+          0.42416638
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1251D-vague",
+      "type": "vague",
+      "problem_id": "1251D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.1449,
+      "top3": [
+        [
+          "1251D",
+          0.51003957
+        ],
+        [
+          "1566A",
+          0.4732785
+        ],
+        [
+          "1201C",
+          0.4289172
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1251D-technique",
+      "type": "technique",
+      "problem_id": "1251D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.1473,
+      "top3": [
+        [
+          "1251D",
+          0.57756615
+        ],
+        [
+          "1201C",
+          0.47347543
+        ],
+        [
+          "1566A",
+          0.46560425
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1251D-exact",
+      "type": "exact",
+      "problem_id": "1251D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.6126,
+      "top3": [
+        [
+          "1251D",
+          0.9756784
+        ],
+        [
+          "1566A",
+          0.78741086
+        ],
+        [
+          "1300B",
+          0.69284725
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1251D-typo",
+      "type": "typo",
+      "problem_id": "1251D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.2323,
+      "top3": [
+        [
+          "1251D",
+          0.6067034
+        ],
+        [
+          "1566A",
+          0.49936798
+        ],
+        [
+          "572B",
+          0.43334562
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1279D-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1279D",
+      "rating_group": "1600-2000",
+      "rank": null,
+      "latency_s": 0.2694,
+      "top3": [
+        [
+          "1553C",
+          0.35463306
+        ],
+        [
+          "1530D",
+          0.35009724
+        ],
+        [
+          "932B",
+          0.3314042
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1279D-vague",
+      "type": "vague",
+      "problem_id": "1279D",
+      "rating_group": "1600-2000",
+      "rank": null,
+      "latency_s": 0.1072,
+      "top3": [
+        [
+          "932B",
+          0.39044973
+        ],
+        [
+          "986B",
+          0.39028466
+        ],
+        [
+          "1220C",
+          0.37636828
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1279D-technique",
+      "type": "technique",
+      "problem_id": "1279D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.1646,
+      "top3": [
+        [
+          "1279D",
+          0.7138668
+        ],
+        [
+          "1613D",
+          0.62203175
+        ],
+        [
+          "1670C",
+          0.6215855
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1279D-exact",
+      "type": "exact",
+      "problem_id": "1279D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.7139,
+      "top3": [
+        [
+          "1279D",
+          0.9696347
+        ],
+        [
+          "1670C",
+          0.7590275
+        ],
+        [
+          "1401D",
+          0.7428186
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1279D-typo",
+      "type": "typo",
+      "problem_id": "1279D",
+      "rating_group": "1600-2000",
+      "rank": 4,
+      "latency_s": 0.3027,
+      "top3": [
+        [
+          "1530D",
+          0.44074637
+        ],
+        [
+          "1166A",
+          0.4218031
+        ],
+        [
+          "1638C",
+          0.42174232
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "904C-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "904C",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.2345,
+      "top3": [
+        [
+          "904C",
+          0.47923505
+        ],
+        [
+          "729E",
+          0.42512923
+        ],
+        [
+          "1553C",
+          0.4147061
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "904C-vague",
+      "type": "vague",
+      "problem_id": "904C",
+      "rating_group": "1600-2000",
+      "rank": 2,
+      "latency_s": 0.1146,
+      "top3": [
+        [
+          "1553C",
+          0.4923121
+        ],
+        [
+          "904C",
+          0.47432607
+        ],
+        [
+          "713A",
+          0.4510231
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "904C-technique",
+      "type": "technique",
+      "problem_id": "904C",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.1125,
+      "top3": [
+        [
+          "904C",
+          0.65438265
+        ],
+        [
+          "713A",
+          0.60468304
+        ],
+        [
+          "821C",
+          0.59955853
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "904C-exact",
+      "type": "exact",
+      "problem_id": "904C",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.713,
+      "top3": [
+        [
+          "904C",
+          0.97022253
+        ],
+        [
+          "1535C",
+          0.70030636
+        ],
+        [
+          "1553C",
+          0.6827019
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "904C-typo",
+      "type": "typo",
+      "problem_id": "904C",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.2754,
+      "top3": [
+        [
+          "904C",
+          0.5472651
+        ],
+        [
+          "975A",
+          0.5080894
+        ],
+        [
+          "701C",
+          0.4744255
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1176D-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1176D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.2733,
+      "top3": [
+        [
+          "1176D",
+          0.47490507
+        ],
+        [
+          "749A",
+          0.40664503
+        ],
+        [
+          "1991D",
+          0.39475948
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1176D-vague",
+      "type": "vague",
+      "problem_id": "1176D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.1254,
+      "top3": [
+        [
+          "1176D",
+          0.65371734
+        ],
+        [
+          "1371E1",
+          0.56772476
+        ],
+        [
+          "749A",
+          0.5446785
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1176D-technique",
+      "type": "technique",
+      "problem_id": "1176D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.15,
+      "top3": [
+        [
+          "1176D",
+          0.74868685
+        ],
+        [
+          "1991D",
+          0.59909725
+        ],
+        [
+          "749A",
+          0.59906495
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1176D-exact",
+      "type": "exact",
+      "problem_id": "1176D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.6245,
+      "top3": [
+        [
+          "1176D",
+          0.9682787
+        ],
+        [
+          "1371E1",
+          0.76542795
+        ],
+        [
+          "1174C",
+          0.7491554
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1176D-typo",
+      "type": "typo",
+      "problem_id": "1176D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.314,
+      "top3": [
+        [
+          "1176D",
+          0.47437662
+        ],
+        [
+          "749A",
+          0.3997075
+        ],
+        [
+          "1991D",
+          0.37783295
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "999F-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "999F",
+      "rating_group": "1600-2000",
+      "rank": null,
+      "latency_s": 0.2565,
+      "top3": [
+        [
+          "1552B",
+          0.48366824
+        ],
+        [
+          "1406B",
+          0.46194506
+        ],
+        [
+          "730A",
+          0.46085557
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "999F-vague",
+      "type": "vague",
+      "problem_id": "999F",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.1058,
+      "top3": [
+        [
+          "999F",
+          0.49006665
+        ],
+        [
+          "1492B",
+          0.48683095
+        ],
+        [
+          "858D",
+          0.47571945
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "999F-technique",
+      "type": "technique",
+      "problem_id": "999F",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.1446,
+      "top3": [
+        [
+          "999F",
+          0.53627104
+        ],
+        [
+          "1629A",
+          0.45602208
+        ],
+        [
+          "1905D",
+          0.45365745
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "999F-exact",
+      "type": "exact",
+      "problem_id": "999F",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.6967,
+      "top3": [
+        [
+          "999F",
+          0.97320795
+        ],
+        [
+          "1296D",
+          0.7004937
+        ],
+        [
+          "779C",
+          0.67653286
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "999F-typo",
+      "type": "typo",
+      "problem_id": "999F",
+      "rating_group": "1600-2000",
+      "rank": null,
+      "latency_s": 0.2934,
+      "top3": [
+        [
+          "1552B",
+          0.5296135
+        ],
+        [
+          "1406B",
+          0.50453115
+        ],
+        [
+          "730A",
+          0.49639675
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1910C-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1910C",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.2815,
+      "top3": [
+        [
+          "1910C",
+          0.4919321
+        ],
+        [
+          "991D",
+          0.45940053
+        ],
+        [
+          "554B",
+          0.45217198
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1910C-vague",
+      "type": "vague",
+      "problem_id": "1910C",
+      "rating_group": "1600-2000",
+      "rank": 2,
+      "latency_s": 0.1215,
+      "top3": [
+        [
+          "1850C",
+          0.45633942
+        ],
+        [
+          "1910C",
+          0.45341888
+        ],
+        [
+          "1669G",
+          0.42574736
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1910C-technique",
+      "type": "technique",
+      "problem_id": "1910C",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.1428,
+      "top3": [
+        [
+          "1910C",
+          0.53052557
+        ],
+        [
+          "1549B",
+          0.51708925
+        ],
+        [
+          "1703E",
+          0.49122506
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1910C-exact",
+      "type": "exact",
+      "problem_id": "1910C",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.5853,
+      "top3": [
+        [
+          "1910C",
+          0.9713317
+        ],
+        [
+          "1900A",
+          0.85778534
+        ],
+        [
+          "1997B",
+          0.756943
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1910C-typo",
+      "type": "typo",
+      "problem_id": "1910C",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.3417,
+      "top3": [
+        [
+          "1910C",
+          0.53981316
+        ],
+        [
+          "554B",
+          0.4953471
+        ],
+        [
+          "1391B",
+          0.49059215
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "813B-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "813B",
+      "rating_group": "1600-2000",
+      "rank": 2,
+      "latency_s": 0.2724,
+      "top3": [
+        [
+          "1872C",
+          0.43579227
+        ],
+        [
+          "813B",
+          0.43553254
+        ],
+        [
+          "1108A",
+          0.43334562
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "813B-vague",
+      "type": "vague",
+      "problem_id": "813B",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.1271,
+      "top3": [
+        [
+          "813B",
+          0.7499033
+        ],
+        [
+          "992B",
+          0.6495192
+        ],
+        [
+          "1055C",
+          0.6233438
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "813B-technique",
+      "type": "technique",
+      "problem_id": "813B",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.1847,
+      "top3": [
+        [
+          "813B",
+          0.64148575
+        ],
+        [
+          "992B",
+          0.5941856
+        ],
+        [
+          "1055C",
+          0.582318
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "813B-exact",
+      "type": "exact",
+      "problem_id": "813B",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.4104,
+      "top3": [
+        [
+          "813B",
+          0.949728
+        ],
+        [
+          "992B",
+          0.7883941
+        ],
+        [
+          "1055C",
+          0.7134382
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "813B-typo",
+      "type": "typo",
+      "problem_id": "813B",
+      "rating_group": "1600-2000",
+      "rank": 2,
+      "latency_s": 0.2874,
+      "top3": [
+        [
+          "1872C",
+          0.47321215
+        ],
+        [
+          "813B",
+          0.4602521
+        ],
+        [
+          "1108A",
+          0.45465678
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1891F-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1891F",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.2855,
+      "top3": [
+        [
+          "1891F",
+          0.7039426
+        ],
+        [
+          "1209G1",
+          0.5462036
+        ],
+        [
+          "1562D1",
+          0.52975225
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1891F-vague",
+      "type": "vague",
+      "problem_id": "1891F",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.1131,
+      "top3": [
+        [
+          "1891F",
+          0.7749707
+        ],
+        [
+          "1791F",
+          0.6825056
+        ],
+        [
+          "1797D",
+          0.6579263
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1891F-technique",
+      "type": "technique",
+      "problem_id": "1891F",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.1819,
+      "top3": [
+        [
+          "1891F",
+          0.75798255
+        ],
+        [
+          "1797D",
+          0.6388614
+        ],
+        [
+          "1791F",
+          0.6141304
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1891F-exact",
+      "type": "exact",
+      "problem_id": "1891F",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.5583,
+      "top3": [
+        [
+          "1891F",
+          0.97476375
+        ],
+        [
+          "1744B",
+          0.77109975
+        ],
+        [
+          "1791F",
+          0.75287354
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1891F-typo",
+      "type": "typo",
+      "problem_id": "1891F",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.3264,
+      "top3": [
+        [
+          "1891F",
+          0.73484635
+        ],
+        [
+          "1209G1",
+          0.5702445
+        ],
+        [
+          "1797D",
+          0.561329
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1266D-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1266D",
+      "rating_group": "1600-2000",
+      "rank": 10,
+      "latency_s": 0.2027,
+      "top3": [
+        [
+          "1552B",
+          0.38323483
+        ],
+        [
+          "986B",
+          0.31381458
+        ],
+        [
+          "1327B",
+          0.30714637
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1266D-vague",
+      "type": "vague",
+      "problem_id": "1266D",
+      "rating_group": "1600-2000",
+      "rank": 2,
+      "latency_s": 0.1243,
+      "top3": [
+        [
+          "799C",
+          0.47113073
+        ],
+        [
+          "1266D",
+          0.45103043
+        ],
+        [
+          "1271A",
+          0.44794783
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1266D-technique",
+      "type": "technique",
+      "problem_id": "1266D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.1383,
+      "top3": [
+        [
+          "1266D",
+          0.51112103
+        ],
+        [
+          "898C",
+          0.4689064
+        ],
+        [
+          "821C",
+          0.45093447
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1266D-exact",
+      "type": "exact",
+      "problem_id": "1266D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.8223,
+      "top3": [
+        [
+          "1266D",
+          0.956756
+        ],
+        [
+          "1559D1",
+          0.78034776
+        ],
+        [
+          "1092E",
+          0.7396236
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1266D-typo",
+      "type": "typo",
+      "problem_id": "1266D",
+      "rating_group": "1600-2000",
+      "rank": 3,
+      "latency_s": 0.2248,
+      "top3": [
+        [
+          "1552B",
+          0.41152275
+        ],
+        [
+          "1327B",
+          0.34312683
+        ],
+        [
+          "1266D",
+          0.3426444
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1036D-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1036D",
+      "rating_group": "1600-2000",
+      "rank": 6,
+      "latency_s": 0.2224,
+      "top3": [
+        [
+          "1995B2",
+          0.47728497
+        ],
+        [
+          "1629A",
+          0.47366622
+        ],
+        [
+          "777B",
+          0.46825027
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1036D-vague",
+      "type": "vague",
+      "problem_id": "1036D",
+      "rating_group": "1600-2000",
+      "rank": null,
+      "latency_s": 0.1437,
+      "top3": [
+        [
+          "1629A",
+          0.53308296
+        ],
+        [
+          "1995B2",
+          0.5046942
+        ],
+        [
+          "1637B",
+          0.50157964
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1036D-technique",
+      "type": "technique",
+      "problem_id": "1036D",
+      "rating_group": "1600-2000",
+      "rank": 3,
+      "latency_s": 0.1721,
+      "top3": [
+        [
+          "1968B",
+          0.6695956
+        ],
+        [
+          "1492C",
+          0.633306
+        ],
+        [
+          "1036D",
+          0.604444
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1036D-exact",
+      "type": "exact",
+      "problem_id": "1036D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.6109,
+      "top3": [
+        [
+          "1036D",
+          0.9768083
+        ],
+        [
+          "1118D1",
+          0.7098758
+        ],
+        [
+          "1015C",
+          0.7006532
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1036D-typo",
+      "type": "typo",
+      "problem_id": "1036D",
+      "rating_group": "1600-2000",
+      "rank": 6,
+      "latency_s": 0.2435,
+      "top3": [
+        [
+          "1995B2",
+          0.52221185
+        ],
+        [
+          "1776H",
+          0.5002858
+        ],
+        [
+          "777B",
+          0.48767495
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1995B2-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1995B2",
+      "rating_group": "1600-2000",
+      "rank": 2,
+      "latency_s": 0.2649,
+      "top3": [
+        [
+          "1995B1",
+          0.56480324
+        ],
+        [
+          "1995B2",
+          0.5014983
+        ],
+        [
+          "1133E",
+          0.46251318
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1995B2-vague",
+      "type": "vague",
+      "problem_id": "1995B2",
+      "rating_group": "1600-2000",
+      "rank": null,
+      "latency_s": 0.1109,
+      "top3": [
+        [
+          "930A",
+          0.4367228
+        ],
+        [
+          "1107D",
+          0.43290427
+        ],
+        [
+          "1743D",
+          0.42386967
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1995B2-technique",
+      "type": "technique",
+      "problem_id": "1995B2",
+      "rating_group": "1600-2000",
+      "rank": 2,
+      "latency_s": 0.19,
+      "top3": [
+        [
+          "1995B1",
+          0.6093641
+        ],
+        [
+          "1995B2",
+          0.56587994
+        ],
+        [
+          "1015C",
+          0.50340617
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1995B2-exact",
+      "type": "exact",
+      "problem_id": "1995B2",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 0.6746,
+      "top3": [
+        [
+          "1995B2",
+          0.9594145
+        ],
+        [
+          "1883G2",
+          0.83210087
+        ],
+        [
+          "1883G1",
+          0.8281284
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1995B2-typo",
+      "type": "typo",
+      "problem_id": "1995B2",
+      "rating_group": "1600-2000",
+      "rank": 2,
+      "latency_s": 0.2869,
+      "top3": [
+        [
+          "1995B1",
+          0.5852449
+        ],
+        [
+          "1995B2",
+          0.5281868
+        ],
+        [
+          "1210A",
+          0.48288453
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1216A-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1216A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.2935,
+      "top3": [
+        [
+          "1216A",
+          0.5140419
+        ],
+        [
+          "1204D1",
+          0.4497071
+        ],
+        [
+          "1913B",
+          0.44713914
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1216A-vague",
+      "type": "vague",
+      "problem_id": "1216A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.1271,
+      "top3": [
+        [
+          "1216A",
+          0.7638644
+        ],
+        [
+          "1428C",
+          0.71422577
+        ],
+        [
+          "1168B",
+          0.6238351
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1216A-technique",
+      "type": "technique",
+      "problem_id": "1216A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.1892,
+      "top3": [
+        [
+          "1216A",
+          0.8044567
+        ],
+        [
+          "1063A",
+          0.647261
+        ],
+        [
+          "1204D1",
+          0.6117973
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1216A-exact",
+      "type": "exact",
+      "problem_id": "1216A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.5931,
+      "top3": [
+        [
+          "1216A",
+          0.9741205
+        ],
+        [
+          "1063A",
+          0.7368154
+        ],
+        [
+          "1033C",
+          0.66744757
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1216A-typo",
+      "type": "typo",
+      "problem_id": "1216A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.3409,
+      "top3": [
+        [
+          "1216A",
+          0.5333237
+        ],
+        [
+          "1108C",
+          0.49449947
+        ],
+        [
+          "1082B",
+          0.47865742
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1669F-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1669F",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 0.2629,
+      "top3": [
+        [
+          "1895C",
+          0.47938958
+        ],
+        [
+          "1168B",
+          0.47913006
+        ],
+        [
+          "821C",
+          0.45844227
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1669F-vague",
+      "type": "vague",
+      "problem_id": "1669F",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 0.1106,
+      "top3": [
+        [
+          "1634B",
+          0.5164711
+        ],
+        [
+          "1681A",
+          0.48437104
+        ],
+        [
+          "1415C",
+          0.46205544
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1669F-technique",
+      "type": "technique",
+      "problem_id": "1669F",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.1497,
+      "top3": [
+        [
+          "1669F",
+          0.4549672
+        ],
+        [
+          "1728A",
+          0.44206876
+        ],
+        [
+          "1251D",
+          0.43435135
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1669F-exact",
+      "type": "exact",
+      "problem_id": "1669F",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.4677,
+      "top3": [
+        [
+          "1669F",
+          0.92691284
+        ],
+        [
+          "1399C",
+          0.8106318
+        ],
+        [
+          "1373D",
+          0.7898065
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1669F-typo",
+      "type": "typo",
+      "problem_id": "1669F",
+      "rating_group": "800-1100",
+      "rank": 3,
+      "latency_s": 0.2697,
+      "top3": [
+        [
+          "1895C",
+          0.52339673
+        ],
+        [
+          "821C",
+          0.51004475
+        ],
+        [
+          "1669F",
+          0.49879694
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "975A-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "975A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.2044,
+      "top3": [
+        [
+          "975A",
+          0.594245
+        ],
+        [
+          "666A",
+          0.4839671
+        ],
+        [
+          "1800F",
+          0.4518609
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "975A-vague",
+      "type": "vague",
+      "problem_id": "975A",
+      "rating_group": "800-1100",
+      "rank": 2,
+      "latency_s": 0.114,
+      "top3": [
+        [
+          "666A",
+          0.544654
+        ],
+        [
+          "975A",
+          0.54020774
+        ],
+        [
+          "1844D",
+          0.5227541
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "975A-technique",
+      "type": "technique",
+      "problem_id": "975A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.137,
+      "top3": [
+        [
+          "975A",
+          0.796923
+        ],
+        [
+          "1166A",
+          0.58961874
+        ],
+        [
+          "666A",
+          0.5648028
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "975A-exact",
+      "type": "exact",
+      "problem_id": "975A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.408,
+      "top3": [
+        [
+          "975A",
+          0.9517144
+        ],
+        [
+          "1166A",
+          0.8213419
+        ],
+        [
+          "1800F",
+          0.7560657
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "975A-typo",
+      "type": "typo",
+      "problem_id": "975A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.2435,
+      "top3": [
+        [
+          "975A",
+          0.6630414
+        ],
+        [
+          "666A",
+          0.5593244
+        ],
+        [
+          "1166A",
+          0.54342884
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1642A-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1642A",
+      "rating_group": "800-1100",
+      "rank": 2,
+      "latency_s": 0.2746,
+      "top3": [
+        [
+          "1421D",
+          0.51796323
+        ],
+        [
+          "1642A",
+          0.4206219
+        ],
+        [
+          "1028C",
+          0.40007943
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1642A-vague",
+      "type": "vague",
+      "problem_id": "1642A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.1401,
+      "top3": [
+        [
+          "1642A",
+          0.59580547
+        ],
+        [
+          "1028C",
+          0.57567304
+        ],
+        [
+          "1651D",
+          0.5552186
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1642A-technique",
+      "type": "technique",
+      "problem_id": "1642A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.1698,
+      "top3": [
+        [
+          "1642A",
+          0.5766669
+        ],
+        [
+          "1190D",
+          0.50266993
+        ],
+        [
+          "1797A",
+          0.46371722
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1642A-exact",
+      "type": "exact",
+      "problem_id": "1642A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.513,
+      "top3": [
+        [
+          "1642A",
+          0.95698375
+        ],
+        [
+          "1886B",
+          0.7982398
+        ],
+        [
+          "814D",
+          0.7714659
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1642A-typo",
+      "type": "typo",
+      "problem_id": "1642A",
+      "rating_group": "800-1100",
+      "rank": 2,
+      "latency_s": 0.3149,
+      "top3": [
+        [
+          "1421D",
+          0.57736593
+        ],
+        [
+          "1642A",
+          0.46562764
+        ],
+        [
+          "814D",
+          0.44161883
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1932B-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1932B",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.2207,
+      "top3": [
+        [
+          "1932B",
+          0.5042137
+        ],
+        [
+          "755A",
+          0.48202235
+        ],
+        [
+          "667B",
+          0.46818748
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1932B-vague",
+      "type": "vague",
+      "problem_id": "1932B",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 0.1117,
+      "top3": [
+        [
+          "1204D1",
+          0.44823265
+        ],
+        [
+          "1850C",
+          0.4210453
+        ],
+        [
+          "1767D",
+          0.41580236
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1932B-technique",
+      "type": "technique",
+      "problem_id": "1932B",
+      "rating_group": "800-1100",
+      "rank": 9,
+      "latency_s": 0.1266,
+      "top3": [
+        [
+          "742A",
+          0.52859926
+        ],
+        [
+          "722A",
+          0.4600694
+        ],
+        [
+          "1107D",
+          0.4517737
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1932B-exact",
+      "type": "exact",
+      "problem_id": "1932B",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.4318,
+      "top3": [
+        [
+          "1932B",
+          0.9526958
+        ],
+        [
+          "1555A",
+          0.68267524
+        ],
+        [
+          "1310A",
+          0.66851485
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1932B-typo",
+      "type": "typo",
+      "problem_id": "1932B",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.2401,
+      "top3": [
+        [
+          "1932B",
+          0.5660848
+        ],
+        [
+          "667B",
+          0.5456563
+        ],
+        [
+          "755A",
+          0.52957666
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1015C-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1015C",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.3429,
+      "top3": [
+        [
+          "1015C",
+          0.53758705
+        ],
+        [
+          "1132B",
+          0.5335702
+        ],
+        [
+          "1995B1",
+          0.5330858
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1015C-vague",
+      "type": "vague",
+      "problem_id": "1015C",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 0.1143,
+      "top3": [
+        [
+          "1107D",
+          0.43023124
+        ],
+        [
+          "1702D",
+          0.4297166
+        ],
+        [
+          "858D",
+          0.42504686
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1015C-technique",
+      "type": "technique",
+      "problem_id": "1015C",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.1533,
+      "top3": [
+        [
+          "1015C",
+          0.59864384
+        ],
+        [
+          "1995B1",
+          0.5541556
+        ],
+        [
+          "1989D",
+          0.5259132
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1015C-exact",
+      "type": "exact",
+      "problem_id": "1015C",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.5559,
+      "top3": [
+        [
+          "1015C",
+          0.9701445
+        ],
+        [
+          "1118D1",
+          0.79509914
+        ],
+        [
+          "1036D",
+          0.7285683
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1015C-typo",
+      "type": "typo",
+      "problem_id": "1015C",
+      "rating_group": "800-1100",
+      "rank": 4,
+      "latency_s": 0.3773,
+      "top3": [
+        [
+          "1995B1",
+          0.5832176
+        ],
+        [
+          "1132B",
+          0.57969034
+        ],
+        [
+          "1227D2",
+          0.5746505
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1807D-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1807D",
+      "rating_group": "800-1100",
+      "rank": 2,
+      "latency_s": 0.253,
+      "top3": [
+        [
+          "713A",
+          0.51157016
+        ],
+        [
+          "1807D",
+          0.46715444
+        ],
+        [
+          "1744B",
+          0.46383286
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1807D-vague",
+      "type": "vague",
+      "problem_id": "1807D",
+      "rating_group": "800-1100",
+      "rank": 3,
+      "latency_s": 0.1138,
+      "top3": [
+        [
+          "713A",
+          0.65750873
+        ],
+        [
+          "1744B",
+          0.6518992
+        ],
+        [
+          "1807D",
+          0.6330918
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1807D-technique",
+      "type": "technique",
+      "problem_id": "1807D",
+      "rating_group": "800-1100",
+      "rank": 9,
+      "latency_s": 0.15,
+      "top3": [
+        [
+          "1728A",
+          0.517254
+        ],
+        [
+          "797B",
+          0.4994745
+        ],
+        [
+          "1407A",
+          0.4661124
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1807D-exact",
+      "type": "exact",
+      "problem_id": "1807D",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.5116,
+      "top3": [
+        [
+          "1807D",
+          0.974174
+        ],
+        [
+          "1968F",
+          0.8156254
+        ],
+        [
+          "1477B",
+          0.75873005
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1807D-typo",
+      "type": "typo",
+      "problem_id": "1807D",
+      "rating_group": "800-1100",
+      "rank": 4,
+      "latency_s": 0.2767,
+      "top3": [
+        [
+          "713A",
+          0.57107455
+        ],
+        [
+          "1744B",
+          0.5249238
+        ],
+        [
+          "1407A",
+          0.5089417
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1903A-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1903A",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 0.2093,
+      "top3": [
+        [
+          "1743B",
+          0.39579952
+        ],
+        [
+          "1691B",
+          0.3946964
+        ],
+        [
+          "1552B",
+          0.3932344
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1903A-vague",
+      "type": "vague",
+      "problem_id": "1903A",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 0.1202,
+      "top3": [
+        [
+          "1558C",
+          0.45466822
+        ],
+        [
+          "1316B",
+          0.44311398
+        ],
+        [
+          "1497A",
+          0.43307045
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1903A-technique",
+      "type": "technique",
+      "problem_id": "1903A",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 0.1437,
+      "top3": [
+        [
+          "1299A",
+          0.5491158
+        ],
+        [
+          "1497A",
+          0.5115059
+        ],
+        [
+          "1204D1",
+          0.4941611
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1903A-exact",
+      "type": "exact",
+      "problem_id": "1903A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.5454,
+      "top3": [
+        [
+          "1903A",
+          0.9595708
+        ],
+        [
+          "1738B",
+          0.8374112
+        ],
+        [
+          "1656B",
+          0.8259795
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1903A-typo",
+      "type": "typo",
+      "problem_id": "1903A",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 0.2213,
+      "top3": [
+        [
+          "1743B",
+          0.46523887
+        ],
+        [
+          "1032C",
+          0.44668275
+        ],
+        [
+          "1552B",
+          0.44290257
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1776A-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1776A",
+      "rating_group": "800-1100",
+      "rank": 3,
+      "latency_s": 0.2613,
+      "top3": [
+        [
+          "1611B",
+          0.39989465
+        ],
+        [
+          "932B",
+          0.3977024
+        ],
+        [
+          "1776A",
+          0.38407886
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1776A-vague",
+      "type": "vague",
+      "problem_id": "1776A",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 0.1218,
+      "top3": [
+        [
+          "948A",
+          0.3754136
+        ],
+        [
+          "1220C",
+          0.37296057
+        ],
+        [
+          "807A",
+          0.3621899
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1776A-technique",
+      "type": "technique",
+      "problem_id": "1776A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.1738,
+      "top3": [
+        [
+          "1776A",
+          0.55911803
+        ],
+        [
+          "1776H",
+          0.45027322
+        ],
+        [
+          "722A",
+          0.40990025
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1776A-exact",
+      "type": "exact",
+      "problem_id": "1776A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.554,
+      "top3": [
+        [
+          "1776A",
+          0.9501701
+        ],
+        [
+          "1552D",
+          0.75927734
+        ],
+        [
+          "1399A",
+          0.72640157
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1776A-typo",
+      "type": "typo",
+      "problem_id": "1776A",
+      "rating_group": "800-1100",
+      "rank": 3,
+      "latency_s": 0.2725,
+      "top3": [
+        [
+          "1263C",
+          0.4414425
+        ],
+        [
+          "1611B",
+          0.44065264
+        ],
+        [
+          "1776A",
+          0.43743291
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1033A-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1033A",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 0.3178,
+      "top3": [
+        [
+          "1807F",
+          0.43869442
+        ],
+        [
+          "1073C",
+          0.432114
+        ],
+        [
+          "818C",
+          0.41190946
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1033A-vague",
+      "type": "vague",
+      "problem_id": "1033A",
+      "rating_group": "800-1100",
+      "rank": 9,
+      "latency_s": 0.113,
+      "top3": [
+        [
+          "1679C",
+          0.48759365
+        ],
+        [
+          "1200C",
+          0.426947
+        ],
+        [
+          "1534A",
+          0.42351502
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1033A-technique",
+      "type": "technique",
+      "problem_id": "1033A",
+      "rating_group": "800-1100",
+      "rank": 2,
+      "latency_s": 0.1517,
+      "top3": [
+        [
+          "1679C",
+          0.49201095
+        ],
+        [
+          "1033A",
+          0.4384118
+        ],
+        [
+          "1200C",
+          0.43721828
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1033A-exact",
+      "type": "exact",
+      "problem_id": "1033A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.702,
+      "top3": [
+        [
+          "1033A",
+          0.9693788
+        ],
+        [
+          "817A",
+          0.75369805
+        ],
+        [
+          "1216C",
+          0.7370718
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1033A-typo",
+      "type": "typo",
+      "problem_id": "1033A",
+      "rating_group": "800-1100",
+      "rank": 5,
+      "latency_s": 0.3599,
+      "top3": [
+        [
+          "1807F",
+          0.51091063
+        ],
+        [
+          "1073C",
+          0.491432
+        ],
+        [
+          "818C",
+          0.45850247
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "964A-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "964A",
+      "rating_group": "800-1100",
+      "rank": 3,
+      "latency_s": 0.2181,
+      "top3": [
+        [
+          "996A",
+          0.5224365
+        ],
+        [
+          "930A",
+          0.49982625
+        ],
+        [
+          "964A",
+          0.49246645
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "964A-vague",
+      "type": "vague",
+      "problem_id": "964A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.134,
+      "top3": [
+        [
+          "964A",
+          0.51004875
+        ],
+        [
+          "749A",
+          0.4946285
+        ],
+        [
+          "1352E",
+          0.4866536
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "964A-technique",
+      "type": "technique",
+      "problem_id": "964A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.1367,
+      "top3": [
+        [
+          "964A",
+          0.6383662
+        ],
+        [
+          "1352E",
+          0.48120028
+        ],
+        [
+          "1553A",
+          0.47971267
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "964A-exact",
+      "type": "exact",
+      "problem_id": "964A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.4083,
+      "top3": [
+        [
+          "964A",
+          0.94439274
+        ],
+        [
+          "1099B",
+          0.798935
+        ],
+        [
+          "935A",
+          0.79247856
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "964A-typo",
+      "type": "typo",
+      "problem_id": "964A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.2555,
+      "top3": [
+        [
+          "964A",
+          0.5827403
+        ],
+        [
+          "996A",
+          0.5525917
+        ],
+        [
+          "1345B",
+          0.5168624
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "998A-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "998A",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 0.2731,
+      "top3": [
+        [
+          "1611B",
+          0.3745617
+        ],
+        [
+          "1245A",
+          0.37095195
+        ],
+        [
+          "807A",
+          0.36814994
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "998A-vague",
+      "type": "vague",
+      "problem_id": "998A",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 0.1401,
+      "top3": [
+        [
+          "1264A",
+          0.44479546
+        ],
+        [
+          "1611B",
+          0.4188724
+        ],
+        [
+          "899C",
+          0.4100051
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "998A-technique",
+      "type": "technique",
+      "problem_id": "998A",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 0.148,
+      "top3": [
+        [
+          "899C",
+          0.5227937
+        ],
+        [
+          "1264A",
+          0.49957618
+        ],
+        [
+          "1728A",
+          0.48523068
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "998A-exact",
+      "type": "exact",
+      "problem_id": "998A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.5474,
+      "top3": [
+        [
+          "998A",
+          0.97508866
+        ],
+        [
+          "1032C",
+          0.78809154
+        ],
+        [
+          "769B",
+          0.7859036
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "998A-typo",
+      "type": "typo",
+      "problem_id": "998A",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 0.305,
+      "top3": [
+        [
+          "1611B",
+          0.42980546
+        ],
+        [
+          "1566A",
+          0.42558277
+        ],
+        [
+          "1264A",
+          0.42392313
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1113A-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1113A",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 0.344,
+      "top3": [
+        [
+          "1211B",
+          0.42363045
+        ],
+        [
+          "919B",
+          0.39910066
+        ],
+        [
+          "996A",
+          0.39243966
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1113A-vague",
+      "type": "vague",
+      "problem_id": "1113A",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 0.1277,
+      "top3": [
+        [
+          "1421D",
+          0.52797914
+        ],
+        [
+          "756B",
+          0.51099205
+        ],
+        [
+          "1730A",
+          0.49654257
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1113A-technique",
+      "type": "technique",
+      "problem_id": "1113A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.1892,
+      "top3": [
+        [
+          "1113A",
+          0.61196613
+        ],
+        [
+          "756B",
+          0.48649728
+        ],
+        [
+          "1791G2",
+          0.46661574
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1113A-exact",
+      "type": "exact",
+      "problem_id": "1113A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.5143,
+      "top3": [
+        [
+          "1113A",
+          0.974122
+        ],
+        [
+          "1765D",
+          0.5752706
+        ],
+        [
+          "1730A",
+          0.52012837
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1113A-typo",
+      "type": "typo",
+      "problem_id": "1113A",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 0.3475,
+      "top3": [
+        [
+          "1211B",
+          0.46895483
+        ],
+        [
+          "1165B",
+          0.434056
+        ],
+        [
+          "1606C",
+          0.4338336
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1832A-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1832A",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 0.2722,
+      "top3": [
+        [
+          "1296E1",
+          0.46094316
+        ],
+        [
+          "1251A",
+          0.45509472
+        ],
+        [
+          "1971B",
+          0.44548696
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1832A-vague",
+      "type": "vague",
+      "problem_id": "1832A",
+      "rating_group": "800-1100",
+      "rank": 3,
+      "latency_s": 0.1077,
+      "top3": [
+        [
+          "1063A",
+          0.68434525
+        ],
+        [
+          "1326D2",
+          0.6292263
+        ],
+        [
+          "1832A",
+          0.5966032
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1832A-technique",
+      "type": "technique",
+      "problem_id": "1832A",
+      "rating_group": "800-1100",
+      "rank": 3,
+      "latency_s": 0.1307,
+      "top3": [
+        [
+          "1063A",
+          0.6622555
+        ],
+        [
+          "1326D2",
+          0.60751176
+        ],
+        [
+          "1832A",
+          0.5890827
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1832A-exact",
+      "type": "exact",
+      "problem_id": "1832A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.3559,
+      "top3": [
+        [
+          "1832A",
+          0.9544624
+        ],
+        [
+          "1619A",
+          0.80479044
+        ],
+        [
+          "1971B",
+          0.78757674
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1832A-typo",
+      "type": "typo",
+      "problem_id": "1832A",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 0.3193,
+      "top3": [
+        [
+          "1251A",
+          0.5303341
+        ],
+        [
+          "666A",
+          0.52733934
+        ],
+        [
+          "1296E1",
+          0.524619
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1902B-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1902B",
+      "rating_group": "800-1100",
+      "rank": 2,
+      "latency_s": 0.3607,
+      "top3": [
+        [
+          "967A",
+          0.27368346
+        ],
+        [
+          "1902B",
+          0.2731334
+        ],
+        [
+          "1421D",
+          0.26657748
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1902B-vague",
+      "type": "vague",
+      "problem_id": "1902B",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 0.106,
+      "top3": [
+        [
+          "1335E1",
+          0.5555436
+        ],
+        [
+          "1549B",
+          0.55068904
+        ],
+        [
+          "1553C",
+          0.54883754
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1902B-technique",
+      "type": "technique",
+      "problem_id": "1902B",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.1375,
+      "top3": [
+        [
+          "1902B",
+          0.4761744
+        ],
+        [
+          "1760F",
+          0.46016848
+        ],
+        [
+          "1358D",
+          0.43029076
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1902B-exact",
+      "type": "exact",
+      "problem_id": "1902B",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.6531,
+      "top3": [
+        [
+          "1902B",
+          0.9709513
+        ],
+        [
+          "1187A",
+          0.6868988
+        ],
+        [
+          "1933C",
+          0.68048364
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1902B-typo",
+      "type": "typo",
+      "problem_id": "1902B",
+      "rating_group": "800-1100",
+      "rank": 2,
+      "latency_s": 0.3941,
+      "top3": [
+        [
+          "967A",
+          0.30696434
+        ],
+        [
+          "1902B",
+          0.3047718
+        ],
+        [
+          "630K",
+          0.2874729
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1744B-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1744B",
+      "rating_group": "800-1100",
+      "rank": 2,
+      "latency_s": 0.2955,
+      "top3": [
+        [
+          "713A",
+          0.5706062
+        ],
+        [
+          "1744B",
+          0.5661248
+        ],
+        [
+          "1373C",
+          0.5438256
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1744B-vague",
+      "type": "vague",
+      "problem_id": "1744B",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.1405,
+      "top3": [
+        [
+          "1744B",
+          0.6481955
+        ],
+        [
+          "1373D",
+          0.5835755
+        ],
+        [
+          "713A",
+          0.5464083
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1744B-technique",
+      "type": "technique",
+      "problem_id": "1744B",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.1692,
+      "top3": [
+        [
+          "1744B",
+          0.7085761
+        ],
+        [
+          "713A",
+          0.6251371
+        ],
+        [
+          "1891F",
+          0.6101403
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1744B-exact",
+      "type": "exact",
+      "problem_id": "1744B",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.5525,
+      "top3": [
+        [
+          "1744B",
+          0.97423756
+        ],
+        [
+          "1891B",
+          0.79007286
+        ],
+        [
+          "1891F",
+          0.7833073
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1744B-typo",
+      "type": "typo",
+      "problem_id": "1744B",
+      "rating_group": "800-1100",
+      "rank": 3,
+      "latency_s": 0.3406,
+      "top3": [
+        [
+          "713A",
+          0.56932986
+        ],
+        [
+          "1373C",
+          0.53416145
+        ],
+        [
+          "1744B",
+          0.52699
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1980B-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1980B",
+      "rating_group": "800-1100",
+      "rank": 2,
+      "latency_s": 0.2402,
+      "top3": [
+        [
+          "1511C",
+          0.38519385
+        ],
+        [
+          "1980B",
+          0.38376746
+        ],
+        [
+          "1552B",
+          0.38048932
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1980B-vague",
+      "type": "vague",
+      "problem_id": "1980B",
+      "rating_group": "800-1100",
+      "rank": 4,
+      "latency_s": 0.113,
+      "top3": [
+        [
+          "1634B",
+          0.3974336
+        ],
+        [
+          "1260C",
+          0.39350477
+        ],
+        [
+          "1915B",
+          0.39024913
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1980B-technique",
+      "type": "technique",
+      "problem_id": "1980B",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.1816,
+      "top3": [
+        [
+          "1980B",
+          0.59516764
+        ],
+        [
+          "1260C",
+          0.47069257
+        ],
+        [
+          "932B",
+          0.46075425
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1980B-exact",
+      "type": "exact",
+      "problem_id": "1980B",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.6667,
+      "top3": [
+        [
+          "1980B",
+          0.9806939
+        ],
+        [
+          "1519B",
+          0.6522869
+        ],
+        [
+          "1581B",
+          0.6476167
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1980B-typo",
+      "type": "typo",
+      "problem_id": "1980B",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.2433,
+      "top3": [
+        [
+          "1980B",
+          0.4317185
+        ],
+        [
+          "1511C",
+          0.41751838
+        ],
+        [
+          "986B",
+          0.40737185
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1760E-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1760E",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.2205,
+      "top3": [
+        [
+          "1760E",
+          0.57046545
+        ],
+        [
+          "554B",
+          0.5684408
+        ],
+        [
+          "1204D1",
+          0.5013409
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1760E-vague",
+      "type": "vague",
+      "problem_id": "1760E",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.1146,
+      "top3": [
+        [
+          "1760E",
+          0.7732465
+        ],
+        [
+          "1204D1",
+          0.60766125
+        ],
+        [
+          "1746B",
+          0.59735906
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1760E-technique",
+      "type": "technique",
+      "problem_id": "1760E",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.1389,
+      "top3": [
+        [
+          "1760E",
+          0.67857236
+        ],
+        [
+          "1204D1",
+          0.5633682
+        ],
+        [
+          "1743D",
+          0.5395613
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1760E-exact",
+      "type": "exact",
+      "problem_id": "1760E",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.4274,
+      "top3": [
+        [
+          "1760E",
+          0.95798165
+        ],
+        [
+          "1746B",
+          0.80295295
+        ],
+        [
+          "1686B",
+          0.7443267
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1760E-typo",
+      "type": "typo",
+      "problem_id": "1760E",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.2442,
+      "top3": [
+        [
+          "1760E",
+          0.59423316
+        ],
+        [
+          "554B",
+          0.582994
+        ],
+        [
+          "1204D1",
+          0.54398465
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1230A-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1230A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.1804,
+      "top3": [
+        [
+          "1230A",
+          0.43477947
+        ],
+        [
+          "1728A",
+          0.40391803
+        ],
+        [
+          "1264A",
+          0.3993835
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1230A-vague",
+      "type": "vague",
+      "problem_id": "1230A",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 0.0925,
+      "top3": [
+        [
+          "1264A",
+          0.48868793
+        ],
+        [
+          "1728A",
+          0.48341775
+        ],
+        [
+          "1421D",
+          0.4774098
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1230A-technique",
+      "type": "technique",
+      "problem_id": "1230A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.1293,
+      "top3": [
+        [
+          "1230A",
+          0.6243476
+        ],
+        [
+          "1294A",
+          0.4700562
+        ],
+        [
+          "1728A",
+          0.4276284
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1230A-exact",
+      "type": "exact",
+      "problem_id": "1230A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.3133,
+      "top3": [
+        [
+          "1230A",
+          0.93822056
+        ],
+        [
+          "1294A",
+          0.72841173
+        ],
+        [
+          "1097B",
+          0.67045647
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1230A-typo",
+      "type": "typo",
+      "problem_id": "1230A",
+      "rating_group": "800-1100",
+      "rank": 3,
+      "latency_s": 0.197,
+      "top3": [
+        [
+          "1264A",
+          0.47142214
+        ],
+        [
+          "1728A",
+          0.4692367
+        ],
+        [
+          "1230A",
+          0.465776
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1945A-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1945A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.2201,
+      "top3": [
+        [
+          "1945A",
+          0.6552646
+        ],
+        [
+          "1552B",
+          0.53748596
+        ],
+        [
+          "1040A",
+          0.5342798
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1945A-vague",
+      "type": "vague",
+      "problem_id": "1945A",
+      "rating_group": "800-1100",
+      "rank": 9,
+      "latency_s": 0.143,
+      "top3": [
+        [
+          "1611B",
+          0.44892287
+        ],
+        [
+          "1956C",
+          0.43995643
+        ],
+        [
+          "1264A",
+          0.43474966
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1945A-technique",
+      "type": "technique",
+      "problem_id": "1945A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.1682,
+      "top3": [
+        [
+          "1945A",
+          0.64367783
+        ],
+        [
+          "1187A",
+          0.60389537
+        ],
+        [
+          "1221C",
+          0.5662582
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1945A-exact",
+      "type": "exact",
+      "problem_id": "1945A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.5057,
+      "top3": [
+        [
+          "1945A",
+          0.97977966
+        ],
+        [
+          "1236A",
+          0.7440839
+        ],
+        [
+          "1900B",
+          0.72159076
+        ]
+      ],
+      "rewritten": null
+    },
+    {
+      "qid": "1945A-typo",
+      "type": "typo",
+      "problem_id": "1945A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 0.2437,
+      "top3": [
+        [
+          "1945A",
+          0.67354
+        ],
+        [
+          "1040A",
+          0.5743203
+        ],
+        [
+          "1552B",
+          0.5640998
+        ]
+      ],
+      "rewritten": null
+    }
+  ]
+}

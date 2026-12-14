@@ -14,6 +14,7 @@ from __future__ import annotations
 import hashlib
 import logging
 import sqlite3
+import threading
 import time
 from abc import ABC, abstractmethod
 from pathlib import Path
@@ -47,11 +48,15 @@ class EmbeddingCache:
     """Small SQLite cache: the same (model, dim, text) is never embedded twice.
 
     Makes re-running ingestion fast after the first time.
+    Safe to use from several threads (Streamlit runs each request in its own thread).
     """
 
     def __init__(self, path: str | Path):
         Path(path).parent.mkdir(parents=True, exist_ok=True)
-        self.conn = sqlite3.connect(str(path))
+        # check_same_thread=False: allow the connection in other threads,
+        # the lock makes sure only one thread uses it at a time
+        self.conn = sqlite3.connect(str(path), check_same_thread=False)
+        self.lock = threading.Lock()
         self.conn.execute(
             "CREATE TABLE IF NOT EXISTS emb (key TEXT PRIMARY KEY, vec BLOB NOT NULL)"
         )
@@ -62,20 +67,22 @@ class EmbeddingCache:
 
     def get_many(self, keys: list[str]) -> dict[str, np.ndarray]:
         found: dict[str, np.ndarray] = {}
-        for i in range(0, len(keys), 500):  # SQLite parameter limit
-            part = keys[i : i + 500]
-            rows = self.conn.execute(
-                f"SELECT key, vec FROM emb WHERE key IN ({','.join('?' * len(part))})", part
-            ).fetchall()
-            found.update({k: np.frombuffer(v, dtype=np.float32) for k, v in rows})
+        with self.lock:
+            for i in range(0, len(keys), 500):  # SQLite parameter limit
+                part = keys[i : i + 500]
+                rows = self.conn.execute(
+                    f"SELECT key, vec FROM emb WHERE key IN ({','.join('?' * len(part))})", part
+                ).fetchall()
+                found.update({k: np.frombuffer(v, dtype=np.float32) for k, v in rows})
         return found
 
     def put_many(self, items: dict[str, np.ndarray]) -> None:
-        self.conn.executemany(
-            "INSERT OR REPLACE INTO emb (key, vec) VALUES (?, ?)",
-            [(k, v.astype(np.float32).tobytes()) for k, v in items.items()],
-        )
-        self.conn.commit()
+        with self.lock:
+            self.conn.executemany(
+                "INSERT OR REPLACE INTO emb (key, vec) VALUES (?, ?)",
+                [(k, v.astype(np.float32).tobytes()) for k, v in items.items()],
+            )
+            self.conn.commit()
 
 
 class QwenEmbedder(Embedder):
@@ -102,7 +109,8 @@ class QwenEmbedder(Embedder):
         self.model.max_seq_length = max_seq_length
 
         self.model_name = model_name
-        self.dim = int(self.model.get_sentence_embedding_dimension())
+        get_dim = getattr(self.model, "get_embedding_dimension", None) or self.model.get_sentence_embedding_dimension
+        self.dim = int(get_dim())
         self.batch_size = batch_size
         self.query_prompt = f"Instruct: {query_task}\nQuery:"
         self.cache = EmbeddingCache(cache_path) if cache_path else None
@@ -114,7 +122,10 @@ class QwenEmbedder(Embedder):
         return self._embed(texts, kind="doc", prompt=None)
 
     def embed_query(self, text: str) -> list[float]:
-        return self._embed([text], kind="query", prompt=self.query_prompt)[0]
+        # Queries are NOT cached: they rarely repeat, and caching would make
+        # measured search times unrealistically fast on repeated test runs.
+        vec = self._encode([self._clean(text)], self.query_prompt)
+        return vec[0].tolist()
 
     # ---- internals --------------------------------------------------------
 
