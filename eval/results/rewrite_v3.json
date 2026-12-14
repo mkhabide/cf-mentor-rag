@@ -1,0 +1,7310 @@
+{
+  "name": "rewrite_v3",
+  "strategy": "rewrite",
+  "created": "2026-12-15T01:22:51.143621",
+  "metrics": {
+    "original_main": {
+      "hit@1": 0.5333333333333333,
+      "hit@3": 0.6888888888888889,
+      "hit@5": 0.7388888888888889,
+      "hit@10": 0.8,
+      "mrr@10": 0.6224559082892416,
+      "n": 180
+    },
+    "main": {
+      "hit@1": 0.4222222222222222,
+      "hit@3": 0.5777777777777777,
+      "hit@5": 0.65,
+      "hit@10": 0.7277777777777777,
+      "mrr@10": 0.5169708994708995,
+      "n": 180,
+      "hit@3_ci": [
+        0.5055555555555555,
+        0.65
+      ],
+      "mrr@10_ci": [
+        0.44907434964726634,
+        0.5796762014991181
+      ],
+      "hit@3_split_half": [
+        0.5333333333333333,
+        0.6222222222222222
+      ]
+    },
+    "by_type": {
+      "paraphrase": {
+        "hit@1": 0.45,
+        "hit@3": 0.6333333333333333,
+        "hit@5": 0.6833333333333333,
+        "hit@10": 0.7166666666666667,
+        "mrr@10": 0.5434920634920635,
+        "n": 60
+      },
+      "vague": {
+        "hit@1": 0.4,
+        "hit@3": 0.5333333333333333,
+        "hit@5": 0.6166666666666667,
+        "hit@10": 0.7333333333333333,
+        "mrr@10": 0.49593915343915346,
+        "n": 60
+      },
+      "technique": {
+        "hit@1": 0.75,
+        "hit@3": 0.9,
+        "hit@5": 0.9166666666666666,
+        "hit@10": 0.95,
+        "mrr@10": 0.827936507936508,
+        "n": 60
+      },
+      "exact": {
+        "hit@1": 0.9166666666666666,
+        "hit@3": 0.9833333333333333,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "mrr@10": 0.9533333333333334,
+        "n": 60
+      },
+      "typo": {
+        "hit@1": 0.4166666666666667,
+        "hit@3": 0.5666666666666667,
+        "hit@5": 0.65,
+        "hit@10": 0.7333333333333333,
+        "mrr@10": 0.5114814814814814,
+        "n": 60
+      }
+    },
+    "by_rating_group": {
+      "1200-1500": {
+        "hit@1": 0.43333333333333335,
+        "hit@3": 0.6,
+        "hit@5": 0.6333333333333333,
+        "hit@10": 0.75,
+        "mrr@10": 0.5297156084656085,
+        "n": 60
+      },
+      "1600-2000": {
+        "hit@1": 0.4666666666666667,
+        "hit@3": 0.6333333333333333,
+        "hit@5": 0.7166666666666667,
+        "hit@10": 0.8,
+        "mrr@10": 0.5708730158730159,
+        "n": 60
+      },
+      "800-1100": {
+        "hit@1": 0.36666666666666664,
+        "hit@3": 0.5,
+        "hit@5": 0.6,
+        "hit@10": 0.6333333333333333,
+        "mrr@10": 0.4503240740740741,
+        "n": 60
+      }
+    },
+    "latency": {
+      "p50": 4.304600000000001,
+      "p95": 8.350325000000002,
+      "mean": 4.647586666666667
+    }
+  },
+  "rows": [
+    {
+      "qid": "1776H-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1776H",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 3.7328,
+      "top3": [
+        [
+          "1776H",
+          0.5967083
+        ],
+        [
+          "1237B",
+          0.5142554
+        ],
+        [
+          "1559D1",
+          0.48552522
+        ]
+      ],
+      "rewritten": "Given two sorted lists of IDs representing morning and evening rankings, find the minimum number of distinct IDs that appear in both lists, assuming no member is online at the same time and lists are updated only at specific times.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1776H-vague",
+      "type": "vague",
+      "problem_id": "1776H",
+      "rating_group": "1200-1500",
+      "rank": 4,
+      "latency_s": 2.51,
+      "top3": [
+        [
+          "807A",
+          0.4749958
+        ],
+        [
+          "1681A",
+          0.42601588
+        ],
+        [
+          "1220C",
+          0.41940594
+        ]
+      ],
+      "rewritten": "Given two observation sequences of members in a group chat at two different times, determine if the same member opened the chat twice and identify the order of members observed at each time.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1776H-technique",
+      "type": "technique",
+      "problem_id": "1776H",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 3.6156,
+      "top3": [
+        [
+          "1776H",
+          0.62836254
+        ],
+        [
+          "1237B",
+          0.5034338
+        ],
+        [
+          "1055C",
+          0.4586513
+        ]
+      ],
+      "rewritten": "Given two sorted lists of unique integers representing the last seen times of group members at 9:00 and 22:00, compute the minimum number of members whose last seen times overlap between 9:00 and 22:00.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1776H-exact",
+      "type": "exact",
+      "problem_id": "1776H",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 6.9193,
+      "top3": [
+        [
+          "1776H",
+          0.60789144
+        ],
+        [
+          "1237B",
+          0.4769177
+        ],
+        [
+          "816A",
+          0.44719493
+        ]
+      ],
+      "rewritten": "Given two permutations of member IDs representing the order of last seen online at 9:00 and 22:00, compute the minimum number of members that were online at least once between 9:00 and 22:00, assuming no member is online at the exact time of opening the chat and no two members are online simultaneously.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1776H-typo",
+      "type": "typo",
+      "problem_id": "1776H",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 3.4658,
+      "top3": [
+        [
+          "1776H",
+          0.6000391
+        ],
+        [
+          "1237B",
+          0.54619324
+        ],
+        [
+          "1559D1",
+          0.48976165
+        ]
+      ],
+      "rewritten": "Given two sorted lists of IDs representing member rankings at morning and evening, find the minimum number of distinct members present in both lists, assuming no member is online at the same time and lists are updated only when members are active.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "930A-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "930A",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 3.6531,
+      "top3": [
+        [
+          "930A",
+          0.4970218
+        ],
+        [
+          "904C",
+          0.47614864
+        ],
+        [
+          "821C",
+          0.4731322
+        ]
+      ],
+      "rewritten": "Given a sequence of 50,000 node states, each initially containing one crystal, determine the total number of crystals that remain after pairwise annihilation when two or more crystals occupy the same node, focusing only on the first node's final crystal count.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "930A-vague",
+      "type": "vague",
+      "problem_id": "930A",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 2.1266,
+      "top3": [
+        [
+          "930A",
+          0.52259177
+        ],
+        [
+          "821C",
+          0.4794546
+        ],
+        [
+          "554B",
+          0.44947743
+        ]
+      ],
+      "rewritten": "Given a sequence of apples on a tree branch, each second one apple is removed and the branch rolls down; determine the number of apples that survive until the end of the process.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "930A-technique",
+      "type": "technique",
+      "problem_id": "930A",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 2.4807,
+      "top3": [
+        [
+          "930A",
+          0.5536633
+        ],
+        [
+          "821C",
+          0.4887652
+        ],
+        [
+          "1159A",
+          0.46366522
+        ]
+      ],
+      "rewritten": "Given an array of integers representing parent-child relationships of nodes in a tree, compute the number of apples collected from the root node after one harvest, where apples in the same node cancel each other.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "930A-exact",
+      "type": "exact",
+      "problem_id": "930A",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 7.1714,
+      "top3": [
+        [
+          "930A",
+          0.6175757
+        ],
+        [
+          "926G",
+          0.53527606
+        ],
+        [
+          "862B",
+          0.5310618
+        ]
+      ],
+      "rewritten": "Given a tree structure with n inflorescences where each inflorescence i (i > 1) has a parent p_i < i, and initially one apple is in each inflorescence, simulate the rolling of apples down the tree each second until they reach the root (inflorescence 1), where apples annihilate in pairs (only one survives if odd count); compute the total number of apples that reach the root.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "930A-typo",
+      "type": "typo",
+      "problem_id": "930A",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 4.4574,
+      "top3": [
+        [
+          "930A",
+          0.48299605
+        ],
+        [
+          "904C",
+          0.4704787
+        ],
+        [
+          "554B",
+          0.4657746
+        ]
+      ],
+      "rewritten": "Given a sequence of 50,000 node states, each initially containing one crystal, determine the total number of crystals that remain after pairwise extinction when two or more crystals occupy the same node, focusing only on the first node's final crystal count.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1133C-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1133C",
+      "rating_group": "1200-1500",
+      "rank": 2,
+      "latency_s": 2.8935,
+      "top3": [
+        [
+          "1133E",
+          0.6306854
+        ],
+        [
+          "1133C",
+          0.6249416
+        ],
+        [
+          "1406B",
+          0.53986573
+        ]
+      ],
+      "rewritten": "Given a list of 10 integers representing skill levels, find the maximum number of elements that can be selected such that the difference between any two selected elements is at most 5.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1133C-vague",
+      "type": "vague",
+      "problem_id": "1133C",
+      "rating_group": "1200-1500",
+      "rank": 2,
+      "latency_s": 2.4232,
+      "top3": [
+        [
+          "1133E",
+          0.5847846
+        ],
+        [
+          "1133C",
+          0.5701668
+        ],
+        [
+          "1552B",
+          0.56213427
+        ]
+      ],
+      "rewritten": "Given a list of programming skill values for students, form the largest subset such that the difference between any two skill values in the subset is at most 5.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1133C-technique",
+      "type": "technique",
+      "problem_id": "1133C",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 2.2909,
+      "top3": [
+        [
+          "1133C",
+          0.65359175
+        ],
+        [
+          "1133E",
+          0.652482
+        ],
+        [
+          "1406B",
+          0.55569035
+        ]
+      ],
+      "rewritten": "Given an array of n integers, find the maximum number of elements that can be selected such that the difference between any two selected elements is at most 5.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1133C-exact",
+      "type": "exact",
+      "problem_id": "1133C",
+      "rating_group": "1200-1500",
+      "rank": 2,
+      "latency_s": 3.0989,
+      "top3": [
+        [
+          "1133E",
+          0.57219887
+        ],
+        [
+          "1133C",
+          0.5719248
+        ],
+        [
+          "1552B",
+          0.53670174
+        ]
+      ],
+      "rewritten": "Given an array of n integers representing programming skills, find the largest subset where the difference between the maximum and minimum skill is at most 5.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1133C-typo",
+      "type": "typo",
+      "problem_id": "1133C",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 2.6955,
+      "top3": [
+        [
+          "1133C",
+          0.6328527
+        ],
+        [
+          "1133E",
+          0.6284715
+        ],
+        [
+          "1552B",
+          0.56235194
+        ]
+      ],
+      "rewritten": "Given a list of 10 skill levels, find the maximum number of skills that can be selected such that no two selected skills differ by more than 5.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1136C-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1136C",
+      "rating_group": "1200-1500",
+      "rank": null,
+      "latency_s": 2.5489,
+      "top3": [
+        [
+          "1703E",
+          0.5109494
+        ],
+        [
+          "1534A",
+          0.5050646
+        ],
+        [
+          "1863D",
+          0.5020756
+        ]
+      ],
+      "rewritten": "Given two 500x500 grids of colors, determine if one can be transformed into the other through any sequence of rotations and mirror reflections.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1136C-vague",
+      "type": "vague",
+      "problem_id": "1136C",
+      "rating_group": "1200-1500",
+      "rank": 7,
+      "latency_s": 1.7797,
+      "top3": [
+        [
+          "1413B",
+          0.5825755
+        ],
+        [
+          "1986B",
+          0.51102346
+        ],
+        [
+          "1439A2",
+          0.48281437
+        ]
+      ],
+      "rewritten": "Given two square matrices A and B, compute the transformation that achieves B by transposing square submatrices of A.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1136C-technique",
+      "type": "technique",
+      "problem_id": "1136C",
+      "rating_group": "1200-1500",
+      "rank": 2,
+      "latency_s": 2.0767,
+      "top3": [
+        [
+          "1413B",
+          0.5996301
+        ],
+        [
+          "1136C",
+          0.5995457
+        ],
+        [
+          "1980E",
+          0.59290576
+        ]
+      ],
+      "rewritten": "Given two n × m matrices A and B, determine if B can be obtained from A using any number of rowwise transposes.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1136C-exact",
+      "type": "exact",
+      "problem_id": "1136C",
+      "rating_group": "1200-1500",
+      "rank": 2,
+      "latency_s": 4.4035,
+      "top3": [
+        [
+          "1413B",
+          0.61418915
+        ],
+        [
+          "1136C",
+          0.5991399
+        ],
+        [
+          "1980E",
+          0.5919877
+        ]
+      ],
+      "rewritten": "Given two n × m matrices A and B, determine if it is possible to transform A into B by repeatedly selecting any square submatrix and transposing it in place.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1136C-typo",
+      "type": "typo",
+      "problem_id": "1136C",
+      "rating_group": "1200-1500",
+      "rank": 9,
+      "latency_s": 2.8005,
+      "top3": [
+        [
+          "1863D",
+          0.45740187
+        ],
+        [
+          "1703E",
+          0.45547235
+        ],
+        [
+          "1534A",
+          0.44758162
+        ]
+      ],
+      "rewritten": "Given two 500x500 pixel color maps, determine if one can be transformed into the other through a series of rotations and mirror reflections.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1195D1-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1195D1",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 2.9895,
+      "top3": [
+        [
+          "1195D1",
+          0.6659558
+        ],
+        [
+          "1764D",
+          0.6097619
+        ],
+        [
+          "1534C",
+          0.60911655
+        ]
+      ],
+      "rewritten": "Given an array of n integers, each with the same number of digits, compute the total number of distinct pairs of badges formed by rearranging digits, modulo 2147483647.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1195D1-vague",
+      "type": "vague",
+      "problem_id": "1195D1",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 2.6168,
+      "top3": [
+        [
+          "1195D1",
+          0.743088
+        ],
+        [
+          "1613D",
+          0.63581693
+        ],
+        [
+          "1528B",
+          0.6250205
+        ]
+      ],
+      "rewritten": "Given an array of integers of equal length, for each pair of integers, alternately shuffle their digits to form a new number, and compute the result modulo 998244353.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1195D1-technique",
+      "type": "technique",
+      "problem_id": "1195D1",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 2.581,
+      "top3": [
+        [
+          "1195D1",
+          0.79042244
+        ],
+        [
+          "1783D",
+          0.69724417
+        ],
+        [
+          "1528B",
+          0.6910873
+        ]
+      ],
+      "rewritten": "Given an array of n integers, compute the sum of all pairs of elements where each pair's digits are alternately shuffled, and return the result modulo 998244353.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1195D1-exact",
+      "type": "exact",
+      "problem_id": "1195D1",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 7.6917,
+      "top3": [
+        [
+          "1195D1",
+          0.78238165
+        ],
+        [
+          "1783D",
+          0.6797435
+        ],
+        [
+          "1528B",
+          0.67573416
+        ]
+      ],
+      "rewritten": "Given an array of n integers of equal length, compute the sum of f(a_i, a_j) over all pairs (i, j), where f(x, y) alternately interleaves the digits of x and y starting with y, and output the result modulo 998244353.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1195D1-typo",
+      "type": "typo",
+      "problem_id": "1195D1",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 3.47,
+      "top3": [
+        [
+          "1195D1",
+          0.654989
+        ],
+        [
+          "1534C",
+          0.5780628
+        ],
+        [
+          "1690F",
+          0.5757406
+        ]
+      ],
+      "rewritten": "Given an array of n integers, each with the same number of digits, compute the total number of unordered pairs of elements that have digits rearranged to form the same number, modulo 2147483647.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1196D1-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1196D1",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 3.3787,
+      "top3": [
+        [
+          "1196D1",
+          0.7939149
+        ],
+        [
+          "1196D2",
+          0.7875595
+        ],
+        [
+          "1108C",
+          0.59125245
+        ]
+      ],
+      "rewritten": "Given a string s of colors from {R, G, B} and an integer k, compute the minimum number of color changes needed to make a substring of length k in s match a substring of the infinite repeating sequence \"RGB\".",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1196D1-vague",
+      "type": "vague",
+      "problem_id": "1196D1",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 2.3718,
+      "top3": [
+        [
+          "1196D1",
+          0.8532225
+        ],
+        [
+          "1196D2",
+          0.8417163
+        ],
+        [
+          "1108C",
+          0.6930761
+        ]
+      ],
+      "rewritten": "Given a string s and an integer k, compute the minimum number of character changes required to create a substring of length k consisting of the characters 'R', 'G', and 'B'.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1196D1-technique",
+      "type": "technique",
+      "problem_id": "1196D1",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 2.8296,
+      "top3": [
+        [
+          "1196D1",
+          0.76571906
+        ],
+        [
+          "1196D2",
+          0.7581414
+        ],
+        [
+          "1367E",
+          0.5779076
+        ]
+      ],
+      "rewritten": "Given a string s of length n and an integer k, compute the minimum number of character changes required so that s contains a substring of length k that matches a substring of the infinite repeating string \"RGBRGBRGB...\".",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1196D1-exact",
+      "type": "exact",
+      "problem_id": "1196D1",
+      "rating_group": "1200-1500",
+      "rank": 2,
+      "latency_s": 5.0855,
+      "top3": [
+        [
+          "1196D2",
+          0.8359202
+        ],
+        [
+          "1196D1",
+          0.8344765
+        ],
+        [
+          "1332C",
+          0.6111849
+        ]
+      ],
+      "rewritten": "For each query, given a string s of length n and an integer k, compute the minimum number of character changes needed so that a substring of length k in s matches a substring of the infinite string \"RGBRGBRGB...\".",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1196D1-typo",
+      "type": "typo",
+      "problem_id": "1196D1",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 4.0748,
+      "top3": [
+        [
+          "1196D1",
+          0.7793248
+        ],
+        [
+          "1196D2",
+          0.76854694
+        ],
+        [
+          "1108C",
+          0.605971
+        ]
+      ],
+      "rewritten": "Given a string s of colors 'R', 'G', 'B' and an integer k, modify the minimum number of characters in s so that the resulting string of length k is a substring of s and also appears as a substring in the infinite repeating sequence \"RGB\".",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1553D-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1553D",
+      "rating_group": "1200-1500",
+      "rank": null,
+      "latency_s": 3.0296,
+      "top3": [
+        [
+          "1688C",
+          0.52723485
+        ],
+        [
+          "1537E1",
+          0.509714
+        ],
+        [
+          "1095A",
+          0.4876975
+        ]
+      ],
+      "rewritten": "Given a sequence of letters and the target sequence \"xxxxyyyzzz\", determine if the target can be obtained by repeatedly removing the last character from the input sequence.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1553D-vague",
+      "type": "vague",
+      "problem_id": "1553D",
+      "rating_group": "1200-1500",
+      "rank": 8,
+      "latency_s": 1.6123,
+      "top3": [
+        [
+          "1005B",
+          0.61689603
+        ],
+        [
+          "1203D2",
+          0.60830516
+        ],
+        [
+          "1137B",
+          0.57248604
+        ]
+      ],
+      "rewritten": "Given two strings s and t, compute the minimum number of backspace operations needed to transform s into t.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1553D-technique",
+      "type": "technique",
+      "problem_id": "1553D",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 2.1115,
+      "top3": [
+        [
+          "1553D",
+          0.60521096
+        ],
+        [
+          "1688C",
+          0.57645607
+        ],
+        [
+          "1553B",
+          0.57360196
+        ]
+      ],
+      "rewritten": "Given two equal-length strings s and t, determine if t can be obtained by simulating the typing of s with optional backspace operations.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1553D-exact",
+      "type": "exact",
+      "problem_id": "1553D",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 4.7133,
+      "top3": [
+        [
+          "1553D",
+          0.55161667
+        ],
+        [
+          "1688C",
+          0.5418734
+        ],
+        [
+          "825D",
+          0.5115286
+        ]
+      ],
+      "rewritten": "Determine if string t can be obtained from string s by replacing some characters with backspace operations that delete the last typed character (or do nothing if no characters are present).",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1553D-typo",
+      "type": "typo",
+      "problem_id": "1553D",
+      "rating_group": "1200-1500",
+      "rank": null,
+      "latency_s": 3.0159,
+      "top3": [
+        [
+          "1688C",
+          0.52723485
+        ],
+        [
+          "1537E1",
+          0.509714
+        ],
+        [
+          "1095A",
+          0.4876975
+        ]
+      ],
+      "rewritten": "Given a sequence of letters and the target sequence \"xxxxyyyzzz\", determine if the target can be obtained by repeatedly removing the last character from the input sequence.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1379B-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1379B",
+      "rating_group": "1200-1500",
+      "rank": 2,
+      "latency_s": 3.615,
+      "top3": [
+        [
+          "1511B",
+          0.4854339
+        ],
+        [
+          "1379B",
+          0.48378772
+        ],
+        [
+          "1790B",
+          0.46702927
+        ]
+      ],
+      "rewritten": "Given an encrypted message value, find three whole numbers between 1 and 500,000 such that (message content * secret key 1) + secret key 2 - secret key -3 equals the encrypted message.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1379B-vague",
+      "type": "vague",
+      "problem_id": "1379B",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 2.1751,
+      "top3": [
+        [
+          "1379B",
+          0.75114083
+        ],
+        [
+          "1790B",
+          0.6115502
+        ],
+        [
+          "1945B",
+          0.56922656
+        ]
+      ],
+      "rewritten": "Given three values l, r, m, recover the original values a, b, c that satisfy the equations derived from l, r, and m.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1379B-technique",
+      "type": "technique",
+      "problem_id": "1379B",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 2.9732,
+      "top3": [
+        [
+          "1379B",
+          0.69284767
+        ],
+        [
+          "1790B",
+          0.5839299
+        ],
+        [
+          "1945B",
+          0.5506668
+        ]
+      ],
+      "rewritten": "Given integers l, r, and m, find integers a, b, c in the range [l, r] such that n * a + b - c = m for some strictly positive integer n.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1379B-exact",
+      "type": "exact",
+      "problem_id": "1379B",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 4.7518,
+      "top3": [
+        [
+          "1379B",
+          0.70477116
+        ],
+        [
+          "1945B",
+          0.57650834
+        ],
+        [
+          "1790B",
+          0.5748559
+        ]
+      ],
+      "rewritten": "Given integers l, r, and m, find integers a, b, c in the range [l, r] such that there exists a positive integer n satisfying n * a + b - c = m.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1379B-typo",
+      "type": "typo",
+      "problem_id": "1379B",
+      "rating_group": "1200-1500",
+      "rank": 2,
+      "latency_s": 4.5259,
+      "top3": [
+        [
+          "1511B",
+          0.50315046
+        ],
+        [
+          "1379B",
+          0.49964476
+        ],
+        [
+          "1790B",
+          0.49112988
+        ]
+      ],
+      "rewritten": "Given an encrypted message value, recover three whole numbers (secret keys 1, 2, and 3) between 1 and 500,000 such that the encrypted message equals (message content * secret key 1) + secret key 2 - secret key 3.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1265B-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1265B",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 3.4986,
+      "top3": [
+        [
+          "1265B",
+          0.65001833
+        ],
+        [
+          "1450D",
+          0.6295848
+        ],
+        [
+          "1706B",
+          0.60633683
+        ]
+      ],
+      "rewritten": "For each integer length from 1 to the total number of unique sequences, determine if the sequence can be rearranged to form a contiguous range from 1 to that length, outputting 1 if yes and 0 if no.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1265B-vague",
+      "type": "vague",
+      "problem_id": "1265B",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 1.6923,
+      "top3": [
+        [
+          "1265B",
+          0.44396487
+        ],
+        [
+          "986B",
+          0.41003036
+        ],
+        [
+          "1340A",
+          0.3863971
+        ]
+      ],
+      "rewritten": "Define what constitutes a \"beautiful number\" in a permutation and determine whether a given number in a given permutation is beautiful.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1265B-technique",
+      "type": "technique",
+      "problem_id": "1265B",
+      "rating_group": "1200-1500",
+      "rank": 2,
+      "latency_s": 2.4627,
+      "top3": [
+        [
+          "1142B",
+          0.5799746
+        ],
+        [
+          "1265B",
+          0.5645129
+        ],
+        [
+          "1100B",
+          0.54727894
+        ]
+      ],
+      "rewritten": "Given a permutation p of integers from 1 to n, determine for each number m in the range 1 to n whether m appears as a contiguous subarray of p.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1265B-exact",
+      "type": "exact",
+      "problem_id": "1265B",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 8.0081,
+      "top3": [
+        [
+          "1265B",
+          0.7107942
+        ],
+        [
+          "1450D",
+          0.64126575
+        ],
+        [
+          "1100B",
+          0.63110745
+        ]
+      ],
+      "rewritten": "Given a permutation of integers from 1 to n, determine for each m from 1 to n whether there exists a contiguous subsequence that contains exactly the integers 1, 2, ..., m in some order. Output a binary string of length n where the i-th character is '1' if m = i is beautiful, '0' otherwise.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1265B-typo",
+      "type": "typo",
+      "problem_id": "1265B",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 3.4731,
+      "top3": [
+        [
+          "1265B",
+          0.6453931
+        ],
+        [
+          "1450D",
+          0.62964803
+        ],
+        [
+          "1706B",
+          0.5979593
+        ]
+      ],
+      "rewritten": "For each length from 1 to the total number of unique sequences, determine if the sequence can be rearranged into a contiguous range from 1 to that length; output 1 if yes, 0 otherwise.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "926G-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "926G",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 3.4038,
+      "top3": [
+        [
+          "926G",
+          0.52120894
+        ],
+        [
+          "1138A",
+          0.48607302
+        ],
+        [
+          "1479B1",
+          0.47728688
+        ]
+      ],
+      "rewritten": "Given a set of initial reefs with sea creatures, partition the reefs into at most two per massive reef such that the total sea creatures in each massive reef is odd, and maximize the number of such massive reefs.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "926G-vague",
+      "type": "vague",
+      "problem_id": "926G",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 1.5326,
+      "top3": [
+        [
+          "926G",
+          0.5777115
+        ],
+        [
+          "862B",
+          0.5175858
+        ],
+        [
+          "1168B",
+          0.513254
+        ]
+      ],
+      "rewritten": "Given a set of flowers, compute the number of odd-sized combinations of flowers that can be formed.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "926G-technique",
+      "type": "technique",
+      "problem_id": "926G",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 3.3017,
+      "top3": [
+        [
+          "926G",
+          0.60294235
+        ],
+        [
+          "1479B1",
+          0.50411475
+        ],
+        [
+          "862B",
+          0.492983
+        ]
+      ],
+      "rewritten": "Given an array of integers representing the number of flowers in initial bouquets, compute the maximum number of large bouquets that can be formed, where a large bouquet consists of two or more initial bouquets with an odd total number of flowers.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "926G-exact",
+      "type": "exact",
+      "problem_id": "926G",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 4.3052,
+      "top3": [
+        [
+          "926G",
+          0.55741554
+        ],
+        [
+          "862B",
+          0.5158747
+        ],
+        [
+          "899A",
+          0.47770494
+        ]
+      ],
+      "rewritten": "Given n bouquets with a_i flowers each, form the maximum number of large bouquets, where each large bouquet consists of two or more initial bouquets and has an odd total number of flowers, with each initial bouquet used at most once.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "926G-typo",
+      "type": "typo",
+      "problem_id": "926G",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 3.7512,
+      "top3": [
+        [
+          "926G",
+          0.5051903
+        ],
+        [
+          "1479B1",
+          0.47533596
+        ],
+        [
+          "1728A",
+          0.47455722
+        ]
+      ],
+      "rewritten": "Given a set of initial reefs with sea creatures, partition the reefs into at most one massive reef per group such that each massive reef has an odd total number of sea creatures, and maximize the number of such massive reefs.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1316B-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1316B",
+      "rating_group": "1200-1500",
+      "rank": 3,
+      "latency_s": 3.463,
+      "top3": [
+        [
+          "1616B",
+          0.60052
+        ],
+        [
+          "1805B",
+          0.5889515
+        ],
+        [
+          "1316B",
+          0.5827977
+        ]
+      ],
+      "rewritten": "Given a list of 5000 strings of lowercase Latin letters, find the smallest group size such that reversing the strings in groups of that size results in the lexicographically smallest overall sequence.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1316B-vague",
+      "type": "vague",
+      "problem_id": "1316B",
+      "rating_group": "1200-1500",
+      "rank": 7,
+      "latency_s": 1.7948,
+      "top3": [
+        [
+          "1616B",
+          0.6718123
+        ],
+        [
+          "1805B",
+          0.6706245
+        ],
+        [
+          "1063A",
+          0.6435623
+        ]
+      ],
+      "rewritten": "Given a string, compute its reversal and determine the lexicographically smallest possible reversal by applying any permutation of the characters.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1316B-technique",
+      "type": "technique",
+      "problem_id": "1316B",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 2.7181,
+      "top3": [
+        [
+          "1316B",
+          0.6032019
+        ],
+        [
+          "1076A",
+          0.59770304
+        ],
+        [
+          "1616B",
+          0.5909534
+        ]
+      ],
+      "rewritten": "Given a string of length n, find the smallest k between 1 and n such that reversing the substring of length k from the start results in the lexicographically smallest string.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1316B-exact",
+      "type": "exact",
+      "problem_id": "1316B",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 6.7663,
+      "top3": [
+        [
+          "1316B",
+          0.72351253
+        ],
+        [
+          "1616B",
+          0.6795914
+        ],
+        [
+          "1805B",
+          0.64782405
+        ]
+      ],
+      "rewritten": "For each string of length n, compute the lexicographically smallest string obtainable by choosing an integer k between 1 and n, and applying a sequence of reversals on substrings of length k starting from position 1 to n-k+1; output the resulting string and the smallest k that achieves it.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1316B-typo",
+      "type": "typo",
+      "problem_id": "1316B",
+      "rating_group": "1200-1500",
+      "rank": 3,
+      "latency_s": 3.8059,
+      "top3": [
+        [
+          "1616B",
+          0.5941403
+        ],
+        [
+          "1805B",
+          0.58792204
+        ],
+        [
+          "1316B",
+          0.5721575
+        ]
+      ],
+      "rewritten": "Given a list of 5000 strings composed of lowercase Latin letters, find the smallest group size such that reversing the strings in groups of that size results in the lexicographically smallest overall order.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1560D-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1560D",
+      "rating_group": "1200-1500",
+      "rank": null,
+      "latency_s": 4.8606,
+      "top3": [
+        [
+          "1107D",
+          0.56370634
+        ],
+        [
+          "1535D",
+          0.51905894
+        ],
+        [
+          "1910C",
+          0.51603425
+        ]
+      ],
+      "rewritten": "Given a 4-character string of stars and dashes, compute the minimum number of operations to convert it into a valid binary string of length 4, where each operation either flips a star to a dash or a dash to a star, and the resulting string must represent a unique 4-digit binary number.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1560D-vague",
+      "type": "vague",
+      "problem_id": "1560D",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 3.0308,
+      "top3": [
+        [
+          "1560D",
+          0.62335277
+        ],
+        [
+          "1691C",
+          0.5811017
+        ],
+        [
+          "1535D",
+          0.57387316
+        ]
+      ],
+      "rewritten": "Given an integer, compute the minimum number of operations to transform it into any power of 2, where each operation modifies the integer by a single digit in a string representation, and the solution involves dynamic programming over possible string transformations.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1560D-technique",
+      "type": "technique",
+      "problem_id": "1560D",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 2.4639,
+      "top3": [
+        [
+          "1560D",
+          0.70229626
+        ],
+        [
+          "1646C",
+          0.6441338
+        ],
+        [
+          "1152B",
+          0.63094765
+        ]
+      ],
+      "rewritten": "Given an integer n, compute the minimum number of digit modifications (insertions, deletions, or substitutions) to transform n into any power of 2.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1560D-exact",
+      "type": "exact",
+      "problem_id": "1560D",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 4.9409,
+      "top3": [
+        [
+          "1560D",
+          0.67171514
+        ],
+        [
+          "1152B",
+          0.62251097
+        ],
+        [
+          "1646C",
+          0.60089815
+        ]
+      ],
+      "rewritten": "Given an integer n, compute the minimum number of digit addition or deletion operations to transform n into any power of 2, where the resulting number must not have leading zeros.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1560D-typo",
+      "type": "typo",
+      "problem_id": "1560D",
+      "rating_group": "1200-1500",
+      "rank": null,
+      "latency_s": 4.6921,
+      "top3": [
+        [
+          "1107D",
+          0.5603209
+        ],
+        [
+          "1910C",
+          0.54277056
+        ],
+        [
+          "1553C",
+          0.513908
+        ]
+      ],
+      "rewritten": "Given a 4-digit string composed of stars and dashes, compute the minimum number of operations to transform it into a valid binary representation of a unique 4-digit number, where each operation is either replacing a star with a dash or replacing a dash with a dash.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "893C-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "893C",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 3.8149,
+      "top3": [
+        [
+          "893C",
+          0.43830603
+        ],
+        [
+          "1210B",
+          0.39608157
+        ],
+        [
+          "730A",
+          0.38961792
+        ]
+      ],
+      "rewritten": "Given a graph of 100 nodes representing employees and edges representing friendships, and a donation amount for each node, find the minimum total cost to bribe a subset of nodes such that the update spreads to all nodes through their friendships.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "893C-vague",
+      "type": "vague",
+      "problem_id": "893C",
+      "rating_group": "1200-1500",
+      "rank": null,
+      "latency_s": 2.5283,
+      "top3": [
+        [
+          "659E",
+          0.5087614
+        ],
+        [
+          "1674G",
+          0.50051266
+        ],
+        [
+          "977E",
+          0.49494234
+        ]
+      ],
+      "rewritten": "Given a connected graph with node values, determine the minimum number of nodes with value at least 1 such that every node is reachable from at least one of them through a path.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "893C-technique",
+      "type": "technique",
+      "problem_id": "893C",
+      "rating_group": "1200-1500",
+      "rank": 2,
+      "latency_s": 3.2012,
+      "top3": [
+        [
+          "839C",
+          0.5275397
+        ],
+        [
+          "893C",
+          0.49506792
+        ],
+        [
+          "743D",
+          0.45691055
+        ]
+      ],
+      "rewritten": "Given a graph with n nodes and edge weights representing the cost of spreading a rumor between connected nodes, compute the minimum total cost to spread the rumor to all nodes starting from one node.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "893C-exact",
+      "type": "exact",
+      "problem_id": "893C",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 6.0278,
+      "top3": [
+        [
+          "893C",
+          0.61715657
+        ],
+        [
+          "1319D",
+          0.5122811
+        ],
+        [
+          "1141G",
+          0.49393302
+        ]
+      ],
+      "rewritten": "Given a graph of n nodes (characters) with m edges (friendships), and a cost ci for each node to start spreading a rumor, find the minimum total cost to select a subset of nodes such that the rumor spreads to all nodes through friendships.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "893C-typo",
+      "type": "typo",
+      "problem_id": "893C",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 4.3408,
+      "top3": [
+        [
+          "893C",
+          0.4587268
+        ],
+        [
+          "743D",
+          0.420141
+        ],
+        [
+          "730A",
+          0.40339667
+        ]
+      ],
+      "rewritten": "Given a graph of 100 nodes representing employees with edges indicating friendship, and a cost associated with each node, find the minimum total cost to bribe a subset of nodes such that the update spreads to all nodes through friendship connections.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1927E-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1927E",
+      "rating_group": "1200-1500",
+      "rank": 10,
+      "latency_s": 5.9891,
+      "top3": [
+        [
+          "1746C",
+          0.55670553
+        ],
+        [
+          "1895D",
+          0.5487449
+        ],
+        [
+          "1265B",
+          0.5391596
+        ]
+      ],
+      "rewritten": "Generate a permutation of integers from 1 to 2,000,000 such that the absolute difference between the sum of any consecutive segment of 1,000,000 elements and the sum of any other consecutive segment of 1,000,000 elements is at most 1.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1927E-vague",
+      "type": "vague",
+      "problem_id": "1927E",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 2.2988,
+      "top3": [
+        [
+          "1927E",
+          0.55396795
+        ],
+        [
+          "1473C",
+          0.53779596
+        ],
+        [
+          "1743B",
+          0.527533
+        ]
+      ],
+      "rewritten": "Generate a permutation of length n with exactly k distinct levels, where k is even and satisfies 2 ≤ k ≤ n.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1927E-technique",
+      "type": "technique",
+      "problem_id": "1927E",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 3.0309,
+      "top3": [
+        [
+          "1927E",
+          0.56474113
+        ],
+        [
+          "1833B",
+          0.5535273
+        ],
+        [
+          "854B",
+          0.54389286
+        ]
+      ],
+      "rewritten": "Given integers n and k, construct a permutation of length n such that the difference between the maximum and minimum sums of any k consecutive elements is at most 1.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1927E-exact",
+      "type": "exact",
+      "problem_id": "1927E",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 6.3657,
+      "top3": [
+        [
+          "1927E",
+          0.5975915
+        ],
+        [
+          "1833B",
+          0.5555053
+        ],
+        [
+          "1473C",
+          0.5411822
+        ]
+      ],
+      "rewritten": "Given integers n and k (with k even and k ≤ n), construct a permutation of length n such that the sums of all contiguous subarrays of length k differ by at most 1.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1927E-typo",
+      "type": "typo",
+      "problem_id": "1927E",
+      "rating_group": "1200-1500",
+      "rank": null,
+      "latency_s": 5.1104,
+      "top3": [
+        [
+          "1746C",
+          0.5881099
+        ],
+        [
+          "1265B",
+          0.55818176
+        ],
+        [
+          "1895D",
+          0.5559711
+        ]
+      ],
+      "rewritten": "Generate a permutation of integers from 1 to 2,000,000 such that the sum of any consecutive segment of 1,000,000 elements differs by at most 1.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "964B-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "964B",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 5.7004,
+      "top3": [
+        [
+          "964B",
+          0.57778794
+        ],
+        [
+          "1800C1",
+          0.55833703
+        ],
+        [
+          "756B",
+          0.54675746
+        ]
+      ],
+      "rewritten": "Given n concerts with announcement times and durations, each concert has an initial price that decreases by 1 dollar per minute it is not attended, and a 10-dollar bonus for each attended concert; compute the maximum possible bank account balance after T minutes if all concerts are attended within T minutes.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "964B-vague",
+      "type": "vague",
+      "problem_id": "964B",
+      "rating_group": "1200-1500",
+      "rank": 10,
+      "latency_s": 2.1709,
+      "top3": [
+        [
+          "756B",
+          0.4936638
+        ],
+        [
+          "822C",
+          0.4484027
+        ],
+        [
+          "1468D",
+          0.4463528
+        ]
+      ],
+      "rewritten": "Given a sequence of messages with associated costs over time, compute the total cost incurred over a specified time interval.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "964B-technique",
+      "type": "technique",
+      "problem_id": "964B",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 4.282,
+      "top3": [
+        [
+          "964B",
+          0.50589883
+        ],
+        [
+          "1791G2",
+          0.48817587
+        ],
+        [
+          "756B",
+          0.48473135
+        ]
+      ],
+      "rewritten": "Given an array of arrival times and costs for messages, and a time limit T, compute the maximum amount of money that can be accumulated in a bank account by processing messages with given costs and a bonus for unread messages within the time limit.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "964B-exact",
+      "type": "exact",
+      "problem_id": "964B",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 6.7535,
+      "top3": [
+        [
+          "964B",
+          0.6571279
+        ],
+        [
+          "1791G2",
+          0.52785337
+        ],
+        [
+          "1730A",
+          0.51065314
+        ]
+      ],
+      "rewritten": "Given n messages arriving at times ti, each with initial cost A that decreases by B per minute, and a bonus C per received but unread message each minute, determine the maximum total money in Vasya's account after T minutes, ensuring all messages are read by time T.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "964B-typo",
+      "type": "typo",
+      "problem_id": "964B",
+      "rating_group": "1200-1500",
+      "rank": 2,
+      "latency_s": 5.7505,
+      "top3": [
+        [
+          "1800C1",
+          0.5430044
+        ],
+        [
+          "964B",
+          0.53319514
+        ],
+        [
+          "1800C2",
+          0.5226182
+        ]
+      ],
+      "rewritten": "Given n concerts scheduled within 1000 minutes, each starting T minutes after announcement and initially priced at some value that decreases by 1 dollar per minute of non-attendance, compute the maximum possible bonus in the bank account if all concerts are attended within T minutes.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "954B-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "954B",
+      "rating_group": "1200-1500",
+      "rank": null,
+      "latency_s": 5.183,
+      "top3": [
+        [
+          "1553C",
+          0.42080903
+        ],
+        [
+          "1791C",
+          0.415429
+        ],
+        [
+          "1746B",
+          0.39685553
+        ]
+      ],
+      "rewritten": "Given a batch of 100 identical items to be arranged on a line, determine the minimum number of steps required if each step consists of placing a subset of items together and then copying that subset to fill the remaining space.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "954B-vague",
+      "type": "vague",
+      "problem_id": "954B",
+      "rating_group": "1200-1500",
+      "rank": 5,
+      "latency_s": 3.4584,
+      "top3": [
+        [
+          "1607A",
+          0.64694357
+        ],
+        [
+          "1272C",
+          0.54668874
+        ],
+        [
+          "1799C",
+          0.5330622
+        ]
+      ],
+      "rewritten": "Given a target string and a keyboard layout, compute the minimum number of key presses required to type the string, considering that each character must be pressed once and the keyboard layout defines the distance between characters.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "954B-technique",
+      "type": "technique",
+      "problem_id": "954B",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 2.668,
+      "top3": [
+        [
+          "954B",
+          0.6532364
+        ],
+        [
+          "1132F",
+          0.59644884
+        ],
+        [
+          "1799C",
+          0.58964646
+        ]
+      ],
+      "rewritten": "Given a string of lowercase Latin letters, compute the minimum number of operations required to type the entire string from an empty state.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "954B-exact",
+      "type": "exact",
+      "problem_id": "954B",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 5.5247,
+      "top3": [
+        [
+          "954B",
+          0.7050322
+        ],
+        [
+          "1791C",
+          0.5978044
+        ],
+        [
+          "1326D2",
+          0.5629771
+        ]
+      ],
+      "rewritten": "Given a string of length n, compute the minimum number of operations to type it by appending characters one by one or once copying the current string and appending it to itself.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "954B-typo",
+      "type": "typo",
+      "problem_id": "954B",
+      "rating_group": "1200-1500",
+      "rank": null,
+      "latency_s": 4.7649,
+      "top3": [
+        [
+          "1791C",
+          0.44967327
+        ],
+        [
+          "1553C",
+          0.44772664
+        ],
+        [
+          "964A",
+          0.447478
+        ]
+      ],
+      "rewritten": "Given 100 items to place on a line, where each step either places one item individually or copies a subset of items to fill the remaining space, find the minimum number of steps to place all items.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1738C-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1738C",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 5.2091,
+      "top3": [
+        [
+          "1738C",
+          0.5206264
+        ],
+        [
+          "975B",
+          0.49719933
+        ],
+        [
+          "1728A",
+          0.46060175
+        ]
+      ],
+      "rewritten": "Given a sequence of integers representing energy signatures of runes, determine the winner of a turn-based game where players alternately select runes, and Lyra wins if the sum of her selected runes is even; both players play optimally.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1738C-vague",
+      "type": "vague",
+      "problem_id": "1738C",
+      "rating_group": "1200-1500",
+      "rank": 2,
+      "latency_s": 2.8527,
+      "top3": [
+        [
+          "1168B",
+          0.44947702
+        ],
+        [
+          "1738C",
+          0.43377733
+        ],
+        [
+          "630R",
+          0.38783693
+        ]
+      ],
+      "rewritten": "Determine the winning condition in a two-player game where players alternate moves, and the outcome depends on the parity of the sequence length.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1738C-technique",
+      "type": "technique",
+      "problem_id": "1738C",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 4.0396,
+      "top3": [
+        [
+          "1738C",
+          0.6338031
+        ],
+        [
+          "1728A",
+          0.54361945
+        ],
+        [
+          "975B",
+          0.52072847
+        ]
+      ],
+      "rewritten": "Given an array of integers, two players alternate removing elements; determine whether the sum of the elements removed by Alice is even or odd, with Alice winning if even and Bob winning if odd.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1738C-exact",
+      "type": "exact",
+      "problem_id": "1738C",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 5.6101,
+      "top3": [
+        [
+          "1738C",
+          0.6119108
+        ],
+        [
+          "975B",
+          0.515256
+        ],
+        [
+          "797B",
+          0.48941687
+        ]
+      ],
+      "rewritten": "Given a sequence of integers, determine whether Alice wins a game where she and Bob alternately remove elements, and Alice wins if the sum of the elements she removes is even, assuming both play optimally.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1738C-typo",
+      "type": "typo",
+      "problem_id": "1738C",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 5.6522,
+      "top3": [
+        [
+          "1738C",
+          0.52378476
+        ],
+        [
+          "1382B",
+          0.47835785
+        ],
+        [
+          "975B",
+          0.46570173
+        ]
+      ],
+      "rewritten": "Given a sequence of energy signatures, determine the winner of a turn-based game where two players alternately select elements, and the first player wins if the sum of her selected elements is even; otherwise, the second player wins, assuming both play optimally.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1692E-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1692E",
+      "rating_group": "1200-1500",
+      "rank": 2,
+      "latency_s": 5.5953,
+      "top3": [
+        [
+          "729E",
+          0.53713715
+        ],
+        [
+          "1692E",
+          0.5254672
+        ],
+        [
+          "978D",
+          0.51907325
+        ]
+      ],
+      "rewritten": "Given a sequence of n binary values and a target sum s, find the minimum number of operations (removing the first or last element) to reduce the sequence such that the sum of remaining elements equals s, or determine if it is impossible.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1692E-vague",
+      "type": "vague",
+      "problem_id": "1692E",
+      "rating_group": "1200-1500",
+      "rank": null,
+      "latency_s": 3.0417,
+      "top3": [
+        [
+          "821C",
+          0.50447786
+        ],
+        [
+          "1168B",
+          0.49447235
+        ],
+        [
+          "1791C",
+          0.4448526
+        ]
+      ],
+      "rewritten": "Given a binary array and a target sum, determine the minimum number of operations to remove elements from the ends of the array to achieve the target sum.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1692E-technique",
+      "type": "technique",
+      "problem_id": "1692E",
+      "rating_group": "1200-1500",
+      "rank": 2,
+      "latency_s": 3.5507,
+      "top3": [
+        [
+          "978D",
+          0.60912585
+        ],
+        [
+          "1692E",
+          0.5458812
+        ],
+        [
+          "1040A",
+          0.5337737
+        ]
+      ],
+      "rewritten": "Given a binary array and a target sum, compute the minimum number of operations (removing the first or last element) to achieve the target sum, or -1 if impossible.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1692E-exact",
+      "type": "exact",
+      "problem_id": "1692E",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 6.2527,
+      "top3": [
+        [
+          "1692E",
+          0.6255476
+        ],
+        [
+          "978D",
+          0.57127374
+        ],
+        [
+          "1611F",
+          0.52905536
+        ]
+      ],
+      "rewritten": "Given an array of zeroes and ones, and a target sum s, determine the minimum number of operations (removing first or last element) needed to achieve a subarray with sum s; return -1 if impossible.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1692E-typo",
+      "type": "typo",
+      "problem_id": "1692E",
+      "rating_group": "1200-1500",
+      "rank": 3,
+      "latency_s": 5.6881,
+      "top3": [
+        [
+          "729E",
+          0.5619837
+        ],
+        [
+          "978D",
+          0.53963435
+        ],
+        [
+          "1692E",
+          0.5369957
+        ]
+      ],
+      "rewritten": "Given a sequence of n integers each 0 or 1, and a target sum s, find the minimum number of operations (removing the first or last element) to reduce the sequence such that the sum of remaining elements equals s, or determine if it is impossible.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1800D-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1800D",
+      "rating_group": "1200-1500",
+      "rank": null,
+      "latency_s": 3.8774,
+      "top3": [
+        [
+          "991E",
+          0.48067218
+        ],
+        [
+          "1389C",
+          0.47223437
+        ],
+        [
+          "1400D",
+          0.4712316
+        ]
+      ],
+      "rewritten": "Given a 6-digit code book containing 4-digit codes with unique digits, compute the total number of unique 4-digit codes formed by removing two consecutive digits from each code.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1800D-vague",
+      "type": "vague",
+      "problem_id": "1800D",
+      "rating_group": "1200-1500",
+      "rank": null,
+      "latency_s": 2.5812,
+      "top3": [
+        [
+          "1251A",
+          0.57162535
+        ],
+        [
+          "1702D",
+          0.5540335
+        ],
+        [
+          "666A",
+          0.5345378
+        ]
+      ],
+      "rewritten": "Given a string of lowercase Latin letters and a set of substrings to remove, compute the resulting string after removing all occurrences of each substring.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1800D-technique",
+      "type": "technique",
+      "problem_id": "1800D",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 2.4669,
+      "top3": [
+        [
+          "1800D",
+          0.62450874
+        ],
+        [
+          "666A",
+          0.6178166
+        ],
+        [
+          "1917B",
+          0.60980266
+        ]
+      ],
+      "rewritten": "Given a string of lowercase Latin letters, compute the number of distinct strings that can be formed by removing any two consecutive characters.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1800D-exact",
+      "type": "exact",
+      "problem_id": "1800D",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 4.5699,
+      "top3": [
+        [
+          "1800D",
+          0.6223996
+        ],
+        [
+          "1168B",
+          0.6076473
+        ],
+        [
+          "1917B",
+          0.6060624
+        ]
+      ],
+      "rewritten": "Given a string of length n, count the number of distinct strings obtained by removing two consecutive characters.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1800D-typo",
+      "type": "typo",
+      "problem_id": "1800D",
+      "rating_group": "1200-1500",
+      "rank": 9,
+      "latency_s": 3.6794,
+      "top3": [
+        [
+          "991E",
+          0.5070654
+        ],
+        [
+          "1389C",
+          0.50084215
+        ],
+        [
+          "666A",
+          0.49146637
+        ]
+      ],
+      "rewritten": "Given a 6-digit code book containing 4-digit codes with unique digits, each code is modified by removing two consecutive digits; compute the total number of unique resulting codes.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "904A-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "904A",
+      "rating_group": "1200-1500",
+      "rank": null,
+      "latency_s": 8.1936,
+      "top3": [
+        [
+          "1221C",
+          0.46620724
+        ],
+        [
+          "1945A",
+          0.45303857
+        ],
+        [
+          "1760F",
+          0.4522081
+        ]
+      ],
+      "rewritten": "Given that a person with capacity a can fit into a backpack of capacity b if and only if a ≤ b, and prefers it if and only if a ≤ b and 2a ≥ b, and knowing the preferences and fitting relationships of four individuals with capacities assigned to three backpacks (with one individual, Lila, mentioned twice), determine all possible integer non-negative capacity values for the three backpacks.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "904A-vague",
+      "type": "vague",
+      "problem_id": "904A",
+      "rating_group": "1200-1500",
+      "rank": null,
+      "latency_s": 1.844,
+      "top3": [
+        [
+          "1315B",
+          0.3756487
+        ],
+        [
+          "1796A",
+          0.3665132
+        ],
+        [
+          "1619A",
+          0.35794455
+        ]
+      ],
+      "rewritten": "Given a sequence of tokens, determine if it contains the substring \"bear\".",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "904A-technique",
+      "type": "technique",
+      "problem_id": "904A",
+      "rating_group": "1200-1500",
+      "rank": null,
+      "latency_s": 7.1933,
+      "top3": [
+        [
+          "1511B",
+          0.5792826
+        ],
+        [
+          "989C",
+          0.5731876
+        ],
+        [
+          "1187A",
+          0.5272869
+        ]
+      ],
+      "rewritten": "Given four positive integers a, b, c, d representing the sizes of four characters, find three triples of non-negative integers (x, y, z) such that for each character size s in {a, b, c, d}, s ≤ x or s ≤ y or s ≤ z, and 2s ≥ x or 2s ≥ y or 2s ≥ z.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "904A-exact",
+      "type": "exact",
+      "problem_id": "904A",
+      "rating_group": "1200-1500",
+      "rank": 1,
+      "latency_s": 13.2851,
+      "top3": [
+        [
+          "904A",
+          0.8282129
+        ],
+        [
+          "743C",
+          0.6713297
+        ],
+        [
+          "1945A",
+          0.66316354
+        ]
+      ],
+      "rewritten": "Given four integers V1, V2, V3, Vm with V1 > V2 > V3, find three integers C1, C2, C3 such that V1 ≤ C1, V2 ≤ C2, V3 ≤ C3, Vm ≤ C1, Vm ≤ C2, Vm ≤ C3, and 2*V1 ≥ C1, 2*V2 ≥ C2, 2*V3 ≥ C3, 2*Vm ≥ C1, 2*Vm ≥ C2, 2*Vm ≥ C3; if no such integers exist, return -1.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "904A-typo",
+      "type": "typo",
+      "problem_id": "904A",
+      "rating_group": "1200-1500",
+      "rank": null,
+      "latency_s": 8.088,
+      "top3": [
+        [
+          "989C",
+          0.49315214
+        ],
+        [
+          "1355C",
+          0.45849627
+        ],
+        [
+          "1859D",
+          0.45700645
+        ]
+      ],
+      "rewritten": "Given four individuals with capacities a, b, c, d and constraints that a person with capacity x can fit into a backpack of capacity y if and only if x ≤ y, and prefers it if and only if x ≤ y and 2x ≥ y, determine all possible integer non-negative capacities for four backpacks such that each person can fit into one and prefers the one they are assigned to.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "615C-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "615C",
+      "rating_group": "1600-2000",
+      "rank": null,
+      "latency_s": 3.8955,
+      "top3": [
+        [
+          "1950E",
+          0.53505933
+        ],
+        [
+          "1367E",
+          0.49202728
+        ],
+        [
+          "1948D",
+          0.47798103
+        ]
+      ],
+      "rewritten": "Given a target flavor sequence and an infinite supply of flavor blocks with a repeating sequence, determine the minimum number of flavor blocks needed to form the target sequence.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "615C-vague",
+      "type": "vague",
+      "problem_id": "615C",
+      "rating_group": "1600-2000",
+      "rank": 7,
+      "latency_s": 1.7309,
+      "top3": [
+        [
+          "1203D2",
+          0.5350087
+        ],
+        [
+          "1989B",
+          0.5190785
+        ],
+        [
+          "1137B",
+          0.50947356
+        ]
+      ],
+      "rewritten": "Given two strings s and t, determine if t is a subsequence of s.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "615C-technique",
+      "type": "technique",
+      "problem_id": "615C",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 3.2715,
+      "top3": [
+        [
+          "615C",
+          0.63573396
+        ],
+        [
+          "1137B",
+          0.62672985
+        ],
+        [
+          "1834C",
+          0.60856885
+        ]
+      ],
+      "rewritten": "Given two strings s and t, determine the minimum number of substrings from s (allowing reversal and flipping) that, when appended in order, form t.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "615C-exact",
+      "type": "exact",
+      "problem_id": "615C",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 8.794,
+      "top3": [
+        [
+          "615C",
+          0.77505577
+        ],
+        [
+          "1015B",
+          0.6710769
+        ],
+        [
+          "748B",
+          0.6692402
+        ]
+      ],
+      "rewritten": "Given two strings s and t, find the minimum number of substrings of s (with optional reversal) that, when concatenated in order, form t. If impossible, return -1; otherwise, output the number of substrings and the start and end indices of each substring in s, indicating whether it is used in original or reversed order.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "615C-typo",
+      "type": "typo",
+      "problem_id": "615C",
+      "rating_group": "1600-2000",
+      "rank": null,
+      "latency_s": 4.3277,
+      "top3": [
+        [
+          "1950E",
+          0.55515134
+        ],
+        [
+          "1367E",
+          0.50661194
+        ],
+        [
+          "1624D",
+          0.50246793
+        ]
+      ],
+      "rewritten": "Given a target flavor sequence and an infinite supply of flavor blocks with the same sequence but varying lengths, determine the minimum number of flavor blocks needed to form the target sequence.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "747E-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "747E",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 4.8293,
+      "top3": [
+        [
+          "747E",
+          0.6452907
+        ],
+        [
+          "898C",
+          0.46902883
+        ],
+        [
+          "928C",
+          0.46796727
+        ]
+      ],
+      "rewritten": "Given a string representing a hierarchy of locations with their adjacent connections, parse the structure to determine the number of levels and output the locations level by level in the order they appear, with each level listed in the order specified in the input.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "747E-vague",
+      "type": "vague",
+      "problem_id": "747E",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 2.4733,
+      "top3": [
+        [
+          "747E",
+          0.7191473
+        ],
+        [
+          "770D",
+          0.4901964
+        ],
+        [
+          "723B",
+          0.47841012
+        ]
+      ],
+      "rewritten": "Given a string representing a nested comment structure, compute the maximum depth of nesting and output the level order of comments at that depth.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "747E-technique",
+      "type": "technique",
+      "problem_id": "747E",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 4.578,
+      "top3": [
+        [
+          "747E",
+          0.704075
+        ],
+        [
+          "723B",
+          0.48577726
+        ],
+        [
+          "1305B",
+          0.4293117
+        ]
+      ],
+      "rewritten": "Given a string with comments in the format \"text,num_replies,comment1,...,commentN\", parse it to determine the maximum nesting depth and extract all comments at each nesting level, outputting the depth followed by the comments at each level separated by spaces.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "747E-exact",
+      "type": "exact",
+      "problem_id": "747E",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 8.4952,
+      "top3": [
+        [
+          "747E",
+          0.69862294
+        ],
+        [
+          "723B",
+          0.47127008
+        ],
+        [
+          "1305B",
+          0.43400478
+        ]
+      ],
+      "rewritten": "Given a string representing a tree-structured comments feed in the format of text, count, and child sequences, parse it to determine the maximum nesting depth and output the depth followed by the comments at each nesting level in input order, separated by spaces.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "747E-typo",
+      "type": "typo",
+      "problem_id": "747E",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 5.0506,
+      "top3": [
+        [
+          "747E",
+          0.65587777
+        ],
+        [
+          "1675D",
+          0.5053019
+        ],
+        [
+          "928C",
+          0.49171966
+        ]
+      ],
+      "rewritten": "Given a string representing a hierarchy of locations with their adjacent connections, parse it to build a directed graph, then output the number of levels in the hierarchy and each level's locations in the order they appear, separated by spaces.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1955G-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1955G",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 4.3286,
+      "top3": [
+        [
+          "1955G",
+          0.6165686
+        ],
+        [
+          "1731D",
+          0.45476165
+        ],
+        [
+          "1359B",
+          0.45453742
+        ]
+      ],
+      "rewritten": "Given a grid of dimensions x by y with integers in each cell, find the maximum possible greatest common divisor of a path from the top-left to the bottom-right cell using only right and down moves.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1955G-vague",
+      "type": "vague",
+      "problem_id": "1955G",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 3.7154,
+      "top3": [
+        [
+          "1955G",
+          0.63198364
+        ],
+        [
+          "1731D",
+          0.43846822
+        ],
+        [
+          "1619D",
+          0.43410763
+        ]
+      ],
+      "rewritten": "Given a grid of integers, find the maximum greatest common divisor (GCD) among all paths from the top-left to the bottom-right cell, where each path consists of moving only right or down.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1955G-technique",
+      "type": "technique",
+      "problem_id": "1955G",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 3.483,
+      "top3": [
+        [
+          "1955G",
+          0.65323913
+        ],
+        [
+          "1619D",
+          0.4957704
+        ],
+        [
+          "1731D",
+          0.47999835
+        ]
+      ],
+      "rewritten": "Given an n x m grid of integers, compute the maximum possible greatest common divisor of any path from the top-left to the bottom-right cell, allowing only down and right moves.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1955G-exact",
+      "type": "exact",
+      "problem_id": "1955G",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 6.7791,
+      "top3": [
+        [
+          "1955G",
+          0.6149684
+        ],
+        [
+          "1731D",
+          0.4647907
+        ],
+        [
+          "1619D",
+          0.46172452
+        ]
+      ],
+      "rewritten": "Given an n × m grid of integers, find the maximum greatest common divisor of any sequence of values along a path from the top-left to the bottom-right cell, moving only right or down.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1955G-typo",
+      "type": "typo",
+      "problem_id": "1955G",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 5.4035,
+      "top3": [
+        [
+          "1955G",
+          0.61925364
+        ],
+        [
+          "1266C",
+          0.4413998
+        ],
+        [
+          "1731D",
+          0.43513727
+        ]
+      ],
+      "rewritten": "Given a grid of dimensions x by y with unique integers in each cell, find the maximum greatest common divisor of any path from the top-left to the bottom-right cell, moving only right or down.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1796D-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1796D",
+      "rating_group": "1600-2000",
+      "rank": null,
+      "latency_s": 6.3764,
+      "top3": [
+        [
+          "1251D",
+          0.4632287
+        ],
+        [
+          "1041D",
+          0.46148437
+        ],
+        [
+          "1629A",
+          0.4526208
+        ]
+      ],
+      "rewritten": "Given a sequence of segment weights and two values (hub and tuning), adjust exactly hub segments by adding or subtracting tuning, and find the maximum total weight of any contiguous subsequence after the adjustment.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1796D-vague",
+      "type": "vague",
+      "problem_id": "1796D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 4.3635,
+      "top3": [
+        [
+          "1796D",
+          0.6481925
+        ],
+        [
+          "1389B",
+          0.5836878
+        ],
+        [
+          "1832B",
+          0.5701167
+        ]
+      ],
+      "rewritten": "Given an array of integers, a value x, and a number k, compute the maximum sum of a contiguous subarray after adding x to exactly k elements and subtracting x from the remaining elements.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1796D-technique",
+      "type": "technique",
+      "problem_id": "1796D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 4.4583,
+      "top3": [
+        [
+          "1796D",
+          0.64387053
+        ],
+        [
+          "721D",
+          0.5740881
+        ],
+        [
+          "1629A",
+          0.5672304
+        ]
+      ],
+      "rewritten": "Given an array of integers, and two integers k and x, compute the maximum possible sum of a subarray after adding x to exactly k distinct positions and subtracting x from all other positions.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1796D-exact",
+      "type": "exact",
+      "problem_id": "1796D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 7.7642,
+      "top3": [
+        [
+          "1796D",
+          0.68931854
+        ],
+        [
+          "1832B",
+          0.60895526
+        ],
+        [
+          "1155D",
+          0.60516477
+        ]
+      ],
+      "rewritten": "Given an array of n integers, and integers k and x, perform exactly one operation: add x to exactly k positions and subtract x from all others, then compute the maximum possible sum of any contiguous subarray (including empty) of the resulting array.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1796D-typo",
+      "type": "typo",
+      "problem_id": "1796D",
+      "rating_group": "1600-2000",
+      "rank": null,
+      "latency_s": 6.0746,
+      "top3": [
+        [
+          "1629A",
+          0.4528151
+        ],
+        [
+          "1832B",
+          0.44632208
+        ],
+        [
+          "1637B",
+          0.4403438
+        ]
+      ],
+      "rewritten": "Given a sequence of segment weights, a hub value specifying how many segments to adjust, and a tuning value specifying the amount to add or subtract, compute the maximum total weight of any contiguous subsequence after exactly one adjustment to a subset of the specified size.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "961D-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "961D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 3.8275,
+      "top3": [
+        [
+          "961D",
+          0.47591227
+        ],
+        [
+          "1559D1",
+          0.45638764
+        ],
+        [
+          "1009D",
+          0.44714844
+        ]
+      ],
+      "rewritten": "Given 104 distinct points in the plane with integer coordinates, determine whether two distinct graphs can be formed such that every point lies on both graphs.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "961D-vague",
+      "type": "vague",
+      "problem_id": "961D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 2.1079,
+      "top3": [
+        [
+          "961D",
+          0.47138464
+        ],
+        [
+          "1850C",
+          0.41899204
+        ],
+        [
+          "1200C",
+          0.39707977
+        ]
+      ],
+      "rewritten": "Given a set of lines in the Cartesian plane, determine whether each line passes through all lattice points.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "961D-technique",
+      "type": "technique",
+      "problem_id": "961D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 3.0464,
+      "top3": [
+        [
+          "961D",
+          0.58246005
+        ],
+        [
+          "1850G",
+          0.47633523
+        ],
+        [
+          "1163C1",
+          0.46886116
+        ]
+      ],
+      "rewritten": "Given n distinct points on the Cartesian plane, determine whether there exist two straight lines such that every point lies on at least one of the lines.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "961D-exact",
+      "type": "exact",
+      "problem_id": "961D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 4.295,
+      "top3": [
+        [
+          "961D",
+          0.5583695
+        ],
+        [
+          "1850G",
+          0.4508983
+        ],
+        [
+          "1163C1",
+          0.43414357
+        ]
+      ],
+      "rewritten": "Given n distinct lattice points on the Cartesian plane, determine if there exist two straight lines such that every point lies on at least one of the two lines.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "961D-typo",
+      "type": "typo",
+      "problem_id": "961D",
+      "rating_group": "1600-2000",
+      "rank": 2,
+      "latency_s": 3.3825,
+      "top3": [
+        [
+          "1850G",
+          0.4657789
+        ],
+        [
+          "961D",
+          0.45722798
+        ],
+        [
+          "1651D",
+          0.42826775
+        ]
+      ],
+      "rewritten": "Given 104 distinct points in the plane with integer coordinates, determine whether two distinct paths can be formed such that they intersect at every crystal node.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "765D-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "765D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 6.5549,
+      "top3": [
+        [
+          "765D",
+          0.55697197
+        ],
+        [
+          "1650D",
+          0.42313716
+        ],
+        [
+          "1530D",
+          0.40747827
+        ]
+      ],
+      "rewritten": "Given a function f mapping integers from 1 to 100,000, find a positive integer m and two functions g and h such that h(g(x)) = x and g(h(y)) = f(y) for all integers x and y in the domain 1 to 100,000.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "765D-vague",
+      "type": "vague",
+      "problem_id": "765D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 2.0654,
+      "top3": [
+        [
+          "765D",
+          0.37844205
+        ],
+        [
+          "1400C",
+          0.32910937
+        ],
+        [
+          "1895D",
+          0.29949814
+        ]
+      ],
+      "rewritten": "Given a function, compute its inverse function and determine the image of a specified input under the original function.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "765D-technique",
+      "type": "technique",
+      "problem_id": "765D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 6.4079,
+      "top3": [
+        [
+          "765D",
+          0.5355919
+        ],
+        [
+          "1413B",
+          0.4148271
+        ],
+        [
+          "1530D",
+          0.40056854
+        ]
+      ],
+      "rewritten": "Given a function f from [n] to [n], determine if there exist functions g from [n] to [m] and h from [m] to [n] such that h composed with g is the identity on [m] and h composed with g equals f on [n], and if so, find positive integers m and such functions.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "765D-exact",
+      "type": "exact",
+      "problem_id": "765D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 11.194,
+      "top3": [
+        [
+          "765D",
+          0.77087975
+        ],
+        [
+          "1650D",
+          0.59741724
+        ],
+        [
+          "1611C",
+          0.59413487
+        ]
+      ],
+      "rewritten": "Given a function f: [n] → [n], determine if there exist positive integers m ≤ 10^6 and functions g: [n] → [m], h: [m] → [n] such that g(h(x)) = x for all x in [m] and h(g(x)) = f(x) for all x in [n]; if yes, output m, g(1)..g(n), and h(1)..h(m), otherwise output -1.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "765D-typo",
+      "type": "typo",
+      "problem_id": "765D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 7.319,
+      "top3": [
+        [
+          "765D",
+          0.54419684
+        ],
+        [
+          "1650D",
+          0.41543812
+        ],
+        [
+          "1743B",
+          0.3988276
+        ]
+      ],
+      "rewritten": "Given a mapping function f that maps integers from 1 to 100,000, find a positive integer m and two functions g and h such that h(g(x)) = x and g(h(y)) = f(y) for all integers x and y in the range 1 to 100,000.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "803F-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "803F",
+      "rating_group": "1600-2000",
+      "rank": 7,
+      "latency_s": 3.7394,
+      "top3": [
+        [
+          "1613D",
+          0.65090543
+        ],
+        [
+          "1369D",
+          0.63828456
+        ],
+        [
+          "1534C",
+          0.63815343
+        ]
+      ],
+      "rewritten": "Given a list of 100,000 distinct integers, compute the number of unique subsets modulo 10^9 + 7.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "803F-vague",
+      "type": "vague",
+      "problem_id": "803F",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 3.2535,
+      "top3": [
+        [
+          "803F",
+          0.79776305
+        ],
+        [
+          "1061C",
+          0.74400604
+        ],
+        [
+          "1210C",
+          0.6685178
+        ]
+      ],
+      "rewritten": "Given an array of positive integers, count the number of subsequences where all elements are pairwise coprime, and return the result modulo 10^9 + 7.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "803F-technique",
+      "type": "technique",
+      "problem_id": "803F",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 3.0043,
+      "top3": [
+        [
+          "803F",
+          0.77586085
+        ],
+        [
+          "1061C",
+          0.70877254
+        ],
+        [
+          "1210C",
+          0.65789473
+        ]
+      ],
+      "rewritten": "Given a sequence of positive integers, compute the number of subsequences whose elements are pairwise coprime, modulo 10^9 + 7.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "803F-exact",
+      "type": "exact",
+      "problem_id": "803F",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 5.8924,
+      "top3": [
+        [
+          "803F",
+          0.7693662
+        ],
+        [
+          "1061C",
+          0.73448634
+        ],
+        [
+          "1613D",
+          0.6881312
+        ]
+      ],
+      "rewritten": "Given an array of n positive integers, count the number of non-empty subsequences whose elements have a greatest common divisor of 1, where subsequences are defined by distinct indices, and return the result modulo 10^9 + 7.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "803F-typo",
+      "type": "typo",
+      "problem_id": "803F",
+      "rating_group": "1600-2000",
+      "rank": 8,
+      "latency_s": 4.3306,
+      "top3": [
+        [
+          "1764D",
+          0.68369967
+        ],
+        [
+          "1528B",
+          0.6474614
+        ],
+        [
+          "1534C",
+          0.64729416
+        ]
+      ],
+      "rewritten": "Given a list of 100,000 distinct numbers, compute the number of unique pairs that can be formed modulo 10^9 + 7.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "730A-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "730A",
+      "rating_group": "1600-2000",
+      "rank": 2,
+      "latency_s": 5.5164,
+      "top3": [
+        [
+          "1552B",
+          0.5201824
+        ],
+        [
+          "730A",
+          0.48949966
+        ],
+        [
+          "1406B",
+          0.48417705
+        ]
+      ],
+      "rewritten": "Given 100 positive integers representing energy ratings, and the ability to form teams of size 2 to 5 and reduce each member's rating by 1 when a team loses, determine the maximum possible equal rating achievable through a sequence of team battles.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "730A-vague",
+      "type": "vague",
+      "problem_id": "730A",
+      "rating_group": "1600-2000",
+      "rank": 2,
+      "latency_s": 2.9218,
+      "top3": [
+        [
+          "807A",
+          0.34737855
+        ],
+        [
+          "730A",
+          0.30842856
+        ],
+        [
+          "659B",
+          0.3009147
+        ]
+      ],
+      "rewritten": "Design an algorithm that equalizes player ratings in a tournament with team formation and match loss rules, where player ratings are updated based on match outcomes and team composition.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "730A-technique",
+      "type": "technique",
+      "problem_id": "730A",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 3.6188,
+      "top3": [
+        [
+          "730A",
+          0.57536864
+        ],
+        [
+          "1530D",
+          0.532977
+        ],
+        [
+          "1552B",
+          0.5058079
+        ]
+      ],
+      "rewritten": "Given an array of n integers representing initial ratings of friends, compute the maximum achievable equal rating, the number of matches needed to reach it, and a string specifying which friends play in each match.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "730A-exact",
+      "type": "exact",
+      "problem_id": "730A",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 9.5041,
+      "top3": [
+        [
+          "730A",
+          0.6831942
+        ],
+        [
+          "1552B",
+          0.6413788
+        ],
+        [
+          "1032C",
+          0.5476487
+        ]
+      ],
+      "rewritten": "Given initial ratings of n friends, compute the maximum possible equal rating R that all friends can achieve by organizing matches where any subset of 2 to 5 friends loses, each decreasing their rating by 1 (without going below 0), and output R and a sequence of match participation indicators with at most 10^4 matches.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "730A-typo",
+      "type": "typo",
+      "problem_id": "730A",
+      "rating_group": "1600-2000",
+      "rank": 2,
+      "latency_s": 5.5112,
+      "top3": [
+        [
+          "1552B",
+          0.49541163
+        ],
+        [
+          "730A",
+          0.4743137
+        ],
+        [
+          "1133E",
+          0.4611057
+        ]
+      ],
+      "rewritten": "Given 100 students with initial energy ratings, form teams of size 2 to 5, and allow multiple team battles where each loss reduces each member's rating by 1; determine the maximum possible equal rating achievable through such battles.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "926F-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "926F",
+      "rating_group": "1600-2000",
+      "rank": 3,
+      "latency_s": 5.8459,
+      "top3": [
+        [
+          "893D",
+          0.4493475
+        ],
+        [
+          "713A",
+          0.42857587
+        ],
+        [
+          "926F",
+          0.41531944
+        ]
+      ],
+      "rewritten": "Given a daily charge of 100 rubles for 12 months and 8 specific days with additional deposits of ti rubles on day di, determine how many days in the 12-month period result in a negative account balance after the daily charge is applied.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "926F-vague",
+      "type": "vague",
+      "problem_id": "926F",
+      "rating_group": "1600-2000",
+      "rank": null,
+      "latency_s": 2.5022,
+      "top3": [
+        [
+          "1159A",
+          0.5009316
+        ],
+        [
+          "1426D",
+          0.47421646
+        ],
+        [
+          "893D",
+          0.46028212
+        ]
+      ],
+      "rewritten": "Given a sequence of daily deposits and payments to a mobile phone account, determine the number of days the account balance goes below zero.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "926F-technique",
+      "type": "technique",
+      "problem_id": "926F",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 4.0728,
+      "top3": [
+        [
+          "926F",
+          0.58015144
+        ],
+        [
+          "893D",
+          0.5315032
+        ],
+        [
+          "1015C",
+          0.5035256
+        ]
+      ],
+      "rewritten": "Given an array of n events (day, amount) representing top-ups, and a daily payment of 1, compute the number of days from 1 to m where the account balance becomes negative after the payment.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "926F-exact",
+      "type": "exact",
+      "problem_id": "926F",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 7.8318,
+      "top3": [
+        [
+          "926F",
+          0.6250542
+        ],
+        [
+          "893D",
+          0.5286615
+        ],
+        [
+          "787B",
+          0.47541398
+        ]
+      ],
+      "rewritten": "Given a daily payment amount p, a sequence of top-up events on days di with amounts ti, and a total period of m days, compute how many days from 1 to m have a negative account balance after the daily payment, starting from zero and with all top-ups occurring before the daily payment.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "926F-typo",
+      "type": "typo",
+      "problem_id": "926F",
+      "rating_group": "1600-2000",
+      "rank": 6,
+      "latency_s": 6.9097,
+      "top3": [
+        [
+          "893D",
+          0.4095869
+        ],
+        [
+          "713A",
+          0.3745915
+        ],
+        [
+          "1159A",
+          0.37371933
+        ]
+      ],
+      "rewritten": "Given a daily charge of 100 rupees and 8 specific days in 12 months when an additional deposit of tti rupees is made, determine how many days from the 1st to the 12th result in the account balance becoming negative after the daily charge is applied.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1251D-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1251D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 4.9347,
+      "top3": [
+        [
+          "1251D",
+          0.6492525
+        ],
+        [
+          "1566A",
+          0.56574315
+        ],
+        [
+          "1201C",
+          0.47040883
+        ]
+      ],
+      "rewritten": "Given a budget s, a list of n engineers with salary ranges [l_i, r_i], and n being odd, assign salaries such that the middle engineer's salary is maximized while the total sum of salaries does not exceed s.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1251D-vague",
+      "type": "vague",
+      "problem_id": "1251D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 2.9605,
+      "top3": [
+        [
+          "1251D",
+          0.5434337
+        ],
+        [
+          "1201C",
+          0.52039254
+        ],
+        [
+          "1566A",
+          0.48024178
+        ]
+      ],
+      "rewritten": "Given a list of salary ranges for each of k employees (where k is odd) and a total budget, assign salaries within their ranges to maximize the median salary.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1251D-technique",
+      "type": "technique",
+      "problem_id": "1251D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 3.5696,
+      "top3": [
+        [
+          "1251D",
+          0.5705694
+        ],
+        [
+          "1566A",
+          0.47247055
+        ],
+        [
+          "1201C",
+          0.43672213
+        ]
+      ],
+      "rewritten": "Given a list of non-overlapping intervals representing acceptable salary ranges and a total budget, compute the maximum possible median salary that can be achieved when assigning salaries to employees within these ranges.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1251D-exact",
+      "type": "exact",
+      "problem_id": "1251D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 6.5564,
+      "top3": [
+        [
+          "1251D",
+          0.5738554
+        ],
+        [
+          "1566A",
+          0.5718778
+        ],
+        [
+          "1201C",
+          0.46897605
+        ]
+      ],
+      "rewritten": "Given n (odd) employees, each with a minimum and maximum salary constraint, and a total budget s, distribute salaries to maximize the median salary when the salaries are sorted.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1251D-typo",
+      "type": "typo",
+      "problem_id": "1251D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 5.2852,
+      "top3": [
+        [
+          "1251D",
+          0.68032444
+        ],
+        [
+          "1566A",
+          0.56180376
+        ],
+        [
+          "572B",
+          0.4765192
+        ]
+      ],
+      "rewritten": "Given a budget s, a number n of engineers (odd), and salary ranges [l_i, r_i] for each engineer, allocate salaries such that the middle engineer(s) receive the maximum possible total salary while the sum of all salaries does not exceed s.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1279D-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1279D",
+      "rating_group": "1600-2000",
+      "rank": 3,
+      "latency_s": 6.889,
+      "top3": [
+        [
+          "1530D",
+          0.38309845
+        ],
+        [
+          "1391C",
+          0.37933227
+        ],
+        [
+          "1279D",
+          0.37891
+        ]
+      ],
+      "rewritten": "Given 10^6 applicants, each requesting a random number of gifts (up to 10^-6) from a pool of 10^6 unique gifts, compute the probability that a randomly selected recipient, gift, and final recipient form a valid decision where the final recipient is one of the initial applicants who requested the same gift.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1279D-vague",
+      "type": "vague",
+      "problem_id": "1279D",
+      "rating_group": "1600-2000",
+      "rank": null,
+      "latency_s": 2.0178,
+      "top3": [
+        [
+          "1735D",
+          0.3667765
+        ],
+        [
+          "1850C",
+          0.35702315
+        ],
+        [
+          "886D",
+          0.35208327
+        ]
+      ],
+      "rewritten": "Given a set of search terms, identify and classify the most relevant computational problem associated with them.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1279D-technique",
+      "type": "technique",
+      "problem_id": "1279D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 4.0359,
+      "top3": [
+        [
+          "1279D",
+          0.63484883
+        ],
+        [
+          "1670C",
+          0.56737816
+        ],
+        [
+          "1764D",
+          0.56547767
+        ]
+      ],
+      "rewritten": "Given two arrays, one of integers and one of arrays of integers, compute the probability that a decision is valid, expressed as a fraction modulo 998244353.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1279D-exact",
+      "type": "exact",
+      "problem_id": "1279D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 11.0272,
+      "top3": [
+        [
+          "1279D",
+          0.70215374
+        ],
+        [
+          "1401D",
+          0.62032753
+        ],
+        [
+          "1670C",
+          0.6068549
+        ]
+      ],
+      "rewritten": "Given n kids and for each kid a list of desired items, compute the probability that a randomly chosen triple (x, y, z) — where x and z are uniformly random kids and y is a uniformly random item from kid x's list — results in kid z wanting item y; output this probability as x * y^{-1} mod 998244353.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1279D-typo",
+      "type": "typo",
+      "problem_id": "1279D",
+      "rating_group": "1600-2000",
+      "rank": 5,
+      "latency_s": 7.0002,
+      "top3": [
+        [
+          "1530D",
+          0.4025306
+        ],
+        [
+          "1969A",
+          0.38913265
+        ],
+        [
+          "1210A",
+          0.38826993
+        ]
+      ],
+      "rewritten": "Given 10^6 applicants, each requesting a random number of gifts (up to 10^6) from a pool of 10^6 unique gifts, compute the probability that a randomly selected recipient and gift pair results in a valid decision where the final recipient is one of the initial applicants who requested the same gift.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "904C-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "904C",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 3.8198,
+      "top3": [
+        [
+          "904C",
+          0.5005219
+        ],
+        [
+          "729E",
+          0.43749297
+        ],
+        [
+          "821C",
+          0.42383838
+        ]
+      ],
+      "rewritten": "Given a set of ingredients and a process where one is eliminated and identified through guesses and hints, determine the minimum number of warnings required when the eliminated ingredient becomes uniquely determined.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "904C-vague",
+      "type": "vague",
+      "problem_id": "904C",
+      "rating_group": "1600-2000",
+      "rank": 8,
+      "latency_s": 2.6725,
+      "top3": [
+        [
+          "1553C",
+          0.40277255
+        ],
+        [
+          "778B",
+          0.38514665
+        ],
+        [
+          "1535D",
+          0.37258172
+        ]
+      ],
+      "rewritten": "Given a sequence of guesses and corresponding electric shock responses, determine the optimal strategy to identify a hidden value through a series of guesses and shock outcomes.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "904C-technique",
+      "type": "technique",
+      "problem_id": "904C",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 2.0463,
+      "top3": [
+        [
+          "904C",
+          0.57515556
+        ],
+        [
+          "821C",
+          0.54178405
+        ],
+        [
+          "713A",
+          0.536137
+        ]
+      ],
+      "rewritten": "Given a sequence of actions, compute the total number of excessive electric shocks received by a subject.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "904C-exact",
+      "type": "exact",
+      "problem_id": "904C",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 7.0434,
+      "top3": [
+        [
+          "904C",
+          0.61708546
+        ],
+        [
+          "975A",
+          0.55035895
+        ],
+        [
+          "1166A",
+          0.5177327
+        ]
+      ],
+      "rewritten": "Given a sequence of actions involving word pronouncements and letter guesses, determine the number of electric shocks that occurred after the selected letter became uniquely determined.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "904C-typo",
+      "type": "typo",
+      "problem_id": "904C",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 5.1023,
+      "top3": [
+        [
+          "904C",
+          0.51879203
+        ],
+        [
+          "975A",
+          0.49042267
+        ],
+        [
+          "1166A",
+          0.44110337
+        ]
+      ],
+      "rewritten": "Given a set of ingredients and a subset of ingredients that are eliminated, determine the minimum number of warnings required when the eliminated ingredient can be uniquely determined, considering both incorrect guesses and dish pronunciations that contain the eliminated ingredient.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1176D-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1176D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 3.5534,
+      "top3": [
+        [
+          "1176D",
+          0.64597905
+        ],
+        [
+          "1740A",
+          0.5792979
+        ],
+        [
+          "749A",
+          0.55520964
+        ]
+      ],
+      "rewritten": "Given a shuffled list of 1 million integers, determine which integers are prime and output the sequence of prime numbers in ascending order.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1176D-vague",
+      "type": "vague",
+      "problem_id": "1176D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 3.5603,
+      "top3": [
+        [
+          "1176D",
+          0.639462
+        ],
+        [
+          "1332B",
+          0.54857534
+        ],
+        [
+          "842C",
+          0.54595083
+        ]
+      ],
+      "rewritten": "Given a sequence of prime numbers and a sequence of their greatest divisors, and a known sequence of prime numbers, reconstruct the original array that maps each prime to its corresponding greatest divisor.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1176D-technique",
+      "type": "technique",
+      "problem_id": "1176D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 5.1103,
+      "top3": [
+        [
+          "1176D",
+          0.76652765
+        ],
+        [
+          "1991D",
+          0.60714364
+        ],
+        [
+          "749A",
+          0.60190964
+        ]
+      ],
+      "rewritten": "Given an array b of 2n integers, each either a prime or the greatest proper divisor of a corresponding integer in the original array a, recover the original array a of 2n integers where each element is between 2 and 2×10^5.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1176D-exact",
+      "type": "exact",
+      "problem_id": "1176D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 9.6348,
+      "top3": [
+        [
+          "1176D",
+          0.7146063
+        ],
+        [
+          "1712B",
+          0.57560134
+        ],
+        [
+          "1991D",
+          0.5657806
+        ]
+      ],
+      "rewritten": "Given a shuffled array b of length 2n, recover any array a of length n such that each element a_i is between 2 and 2*10^5, and b is formed by appending to a the a_i-th prime if a_i is prime, otherwise the greatest proper divisor of a_i, then shuffling the resulting array.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1176D-typo",
+      "type": "typo",
+      "problem_id": "1176D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 4.0657,
+      "top3": [
+        [
+          "1176D",
+          0.6362001
+        ],
+        [
+          "749A",
+          0.5338479
+        ],
+        [
+          "1991D",
+          0.51771307
+        ]
+      ],
+      "rewritten": "Given a shuffled sequence of 1 million integers, determine which integers are prime and reconstruct the original sequence of prime numbers in ascending order.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "999F-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "999F",
+      "rating_group": "1600-2000",
+      "rank": null,
+      "latency_s": 6.4837,
+      "top3": [
+        [
+          "730A",
+          0.50240123
+        ],
+        [
+          "1552B",
+          0.48017213
+        ],
+        [
+          "1728A",
+          0.46797952
+        ]
+      ],
+      "rewritten": "Given 5 towns with unique favorite color numbers and a shipment of 10^4 balls each labeled with a town's favorite color, distribute the balls equally among the towns to maximize the sum of joy levels, where each town's joy level is the number of balls it receives with its favorite color, or zero if none.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "999F-vague",
+      "type": "vague",
+      "problem_id": "999F",
+      "rating_group": "1600-2000",
+      "rank": 2,
+      "latency_s": 3.6006,
+      "top3": [
+        [
+          "1511C",
+          0.41514498
+        ],
+        [
+          "999F",
+          0.41504723
+        ],
+        [
+          "1530D",
+          0.4025119
+        ]
+      ],
+      "rewritten": "Given a sequence of card values and a set of favorite numbers, assign cards to players to maximize the number of players who receive at least one card with a favorite number, while maintaining a valid distribution.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "999F-technique",
+      "type": "technique",
+      "problem_id": "999F",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 4.7631,
+      "top3": [
+        [
+          "999F",
+          0.5524364
+        ],
+        [
+          "1210B",
+          0.48415434
+        ],
+        [
+          "1365C",
+          0.462772
+        ]
+      ],
+      "rewritten": "Given two arrays of integers, one representing players' favorite numbers and the other representing cards on the table, compute the maximum total joy level achieved by assigning each card to a player such that each card is assigned to a player whose favorite number matches the card value.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "999F-exact",
+      "type": "exact",
+      "problem_id": "999F",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 8.3427,
+      "top3": [
+        [
+          "999F",
+          0.6769295
+        ],
+        [
+          "1735D",
+          0.49333632
+        ],
+        [
+          "1593C",
+          0.48891982
+        ]
+      ],
+      "rewritten": "Given n players with favorite numbers f_j, k*n cards with values c_i, and a sequence h_t defining joy levels for having t cards with favorite numbers, distribute all cards so each player gets exactly k cards and maximize the total joy level sum.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "999F-typo",
+      "type": "typo",
+      "problem_id": "999F",
+      "rating_group": "1600-2000",
+      "rank": null,
+      "latency_s": 7.7021,
+      "top3": [
+        [
+          "1552B",
+          0.5186697
+        ],
+        [
+          "730A",
+          0.50412023
+        ],
+        [
+          "1728A",
+          0.48107493
+        ]
+      ],
+      "rewritten": "Given 5 towns, each with a favorite color represented by a unique number between 1 and 10^5, and 10^4 colored balls each labeled with a town's favorite color, distribute the balls equally among the towns to maximize the sum of joy levels, where each town's joy level is the count of balls with its favorite color if any, otherwise zero.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1910C-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1910C",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 6.475,
+      "top3": [
+        [
+          "1910C",
+          0.5168117
+        ],
+        [
+          "554B",
+          0.49982733
+        ],
+        [
+          "1549B",
+          0.49292067
+        ]
+      ],
+      "rewritten": "Given a 2 × n grid where each cell is either occupied or empty, and each Luminari starts on an occupied cell, determine the maximum number of Luminari that can move to an adjacent cell without being consumed by moving to an empty cell or moving toward another Luminari.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1910C-vague",
+      "type": "vague",
+      "problem_id": "1910C",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 3.2161,
+      "top3": [
+        [
+          "1910C",
+          0.45074132
+        ],
+        [
+          "1850C",
+          0.39918977
+        ],
+        [
+          "554B",
+          0.36674666
+        ]
+      ],
+      "rewritten": "Given a grid of cells, each containing a lily pad, determine the optimal path for a frog to survive by moving across lily pads while avoiding hazards, maximizing survival duration.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1910C-technique",
+      "type": "technique",
+      "problem_id": "1910C",
+      "rating_group": "1600-2000",
+      "rank": 2,
+      "latency_s": 3.0757,
+      "top3": [
+        [
+          "1549B",
+          0.48453355
+        ],
+        [
+          "1910C",
+          0.47924092
+        ],
+        [
+          "554B",
+          0.44594085
+        ]
+      ],
+      "rewritten": "Given a 2×n grid representing positions of frogs, determine the maximum number of frogs that can survive after one move in a specified direction.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1910C-exact",
+      "type": "exact",
+      "problem_id": "1910C",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 8.1555,
+      "top3": [
+        [
+          "1910C",
+          0.55222225
+        ],
+        [
+          "1549B",
+          0.4978888
+        ],
+        [
+          "991D",
+          0.46103075
+        ]
+      ],
+      "rewritten": "Given a 2×n grid with exactly one lily pad per column (one '*' per column), determine the maximum number of frogs that can jump to a lily pad in one move without overlapping or stepping outside the grid, such that no two frogs swap positions.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1910C-typo",
+      "type": "typo",
+      "problem_id": "1910C",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 7.0663,
+      "top3": [
+        [
+          "1910C",
+          0.52379835
+        ],
+        [
+          "1549B",
+          0.5177231
+        ],
+        [
+          "554B",
+          0.50928426
+        ]
+      ],
+      "rewritten": "Given a 2×n grid where each cell is either occupied or empty, and each Luminari starts at the top row of an occupied cell, determine the maximum number of Luminari that can move to an adjacent cell without being consumed by moving to an empty cell or moving toward another Luminari from an adjacent cell.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "813B-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "813B",
+      "rating_group": "1600-2000",
+      "rank": null,
+      "latency_s": 7.8173,
+      "top3": [
+        [
+          "749A",
+          0.53796995
+        ],
+        [
+          "1609C",
+          0.5214528
+        ],
+        [
+          "1872C",
+          0.51716894
+        ]
+      ],
+      "rewritten": "Given a range of years from a to b, determine the maximum length of a consecutive subinterval within that range where no year's numerical value is expressible as (p1 * k1) + (p2 * k2) for distinct primes p1, p2 and non-zero integers k1, k2.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "813B-vague",
+      "type": "vague",
+      "problem_id": "813B",
+      "rating_group": "1600-2000",
+      "rank": 2,
+      "latency_s": 4.0976,
+      "top3": [
+        [
+          "1108A",
+          0.62862754
+        ],
+        [
+          "813B",
+          0.5933694
+        ],
+        [
+          "1028C",
+          0.5848899
+        ]
+      ],
+      "rewritten": "Given four integers x, y, l, r, determine the maximum length of a golden age defined by the interval [l, r] that includes points (x, y).",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "813B-technique",
+      "type": "technique",
+      "problem_id": "813B",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 5.7847,
+      "top3": [
+        [
+          "813B",
+          0.65683407
+        ],
+        [
+          "992B",
+          0.62144756
+        ],
+        [
+          "1055C",
+          0.585348
+        ]
+      ],
+      "rewritten": "Given two non-negative integers x and y, and a range [l, r], compute the maximum length of a subinterval within [l, r] that contains no integer expressible as x*a + y*b for non-negative integers a and b.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "813B-exact",
+      "type": "exact",
+      "problem_id": "813B",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 7.6699,
+      "top3": [
+        [
+          "813B",
+          0.66900766
+        ],
+        [
+          "992B",
+          0.56256527
+        ],
+        [
+          "1055C",
+          0.5127956
+        ]
+      ],
+      "rewritten": "Given integers x, y, l, r, determine the maximum length of a consecutive interval of years within [l, r] that does not contain any year representable as n = x^a + y^b for non-negative integers a and b; return 0 if all years in [l, r] are unlucky.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "813B-typo",
+      "type": "typo",
+      "problem_id": "813B",
+      "rating_group": "1600-2000",
+      "rank": null,
+      "latency_s": 5.4232,
+      "top3": [
+        [
+          "749A",
+          0.5296756
+        ],
+        [
+          "1740A",
+          0.5071999
+        ],
+        [
+          "1609C",
+          0.48529363
+        ]
+      ],
+      "rewritten": "Given a range of years from a to b, determine the maximum length of a consecutive subsequence of years that contains no year whose numerical representation is the sum of two distinct prime numbers multiplied by non-zero integers.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1891F-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1891F",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 5.2649,
+      "top3": [
+        [
+          "1891F",
+          0.6106887
+        ],
+        [
+          "1535D",
+          0.52101135
+        ],
+        [
+          "713A",
+          0.51918817
+        ]
+      ],
+      "rewritten": "Given a sequence of operations that either adds a new botanist to an existing one or adds flowers to all botanists in a subtree, compute the final number of flowers for each botanist in the community.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1891F-vague",
+      "type": "vague",
+      "problem_id": "1891F",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 3.6395,
+      "top3": [
+        [
+          "1891F",
+          0.6056528
+        ],
+        [
+          "1797D",
+          0.51477355
+        ],
+        [
+          "1791F",
+          0.49983516
+        ]
+      ],
+      "rewritten": "Given a tree with nodes and dynamic updates (edge weights or node values), and queries about subtree sums or node values, provide test cases that cover insertion, deletion, and range queries on the tree structure.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1891F-technique",
+      "type": "technique",
+      "problem_id": "1891F",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 5.0667,
+      "top3": [
+        [
+          "1891F",
+          0.6768982
+        ],
+        [
+          "1791F",
+          0.58410597
+        ],
+        [
+          "1209G1",
+          0.56570125
+        ]
+      ],
+      "rewritten": "Given a sequence of queries to a rooted tree starting with a single vertex, where each query either adds a child to an existing vertex or updates the numerical value of all vertices in a subtree, compute the final numerical value of each vertex in the tree.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1891F-exact",
+      "type": "exact",
+      "problem_id": "1891F",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 6.3558,
+      "top3": [
+        [
+          "1891F",
+          0.67212605
+        ],
+        [
+          "1791F",
+          0.5995837
+        ],
+        [
+          "1209G1",
+          0.55598307
+        ]
+      ],
+      "rewritten": "Given a sequence of queries that build a tree by adding children and update subtree values, compute the final numerical value of each vertex in the resulting tree.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1891F-typo",
+      "type": "typo",
+      "problem_id": "1891F",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 5.2867,
+      "top3": [
+        [
+          "1891F",
+          0.6769136
+        ],
+        [
+          "1797D",
+          0.5609065
+        ],
+        [
+          "1209G1",
+          0.5577805
+        ]
+      ],
+      "rewritten": "Given a sequence of queries that either add a new botanist to an existing one or add flowers to all botanists in a subtree, compute the final number of flowers for each botanist in a tree structure.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1266D-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1266D",
+      "rating_group": "1600-2000",
+      "rank": 4,
+      "latency_s": 4.7174,
+      "top3": [
+        [
+          "1552B",
+          0.47977522
+        ],
+        [
+          "730A",
+          0.42347434
+        ],
+        [
+          "1283C",
+          0.42249626
+        ]
+      ],
+      "rewritten": "Given 5000 individuals identified by unique numbers from 1 to 5000, and a record of borrowing and returning of items with no direct compensation, determine the net flow of items among participants.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1266D-vague",
+      "type": "vague",
+      "problem_id": "1266D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 2.8428,
+      "top3": [
+        [
+          "1266D",
+          0.50625825
+        ],
+        [
+          "893C",
+          0.49105862
+        ],
+        [
+          "743D",
+          0.47597298
+        ]
+      ],
+      "rewritten": "Given a set of people and their debts to each other, determine the minimum total debt after applying consolidation rules that allow merging debts while preserving net balances.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1266D-technique",
+      "type": "technique",
+      "problem_id": "1266D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 2.9013,
+      "top3": [
+        [
+          "1266D",
+          0.4764852
+        ],
+        [
+          "898C",
+          0.44353274
+        ],
+        [
+          "928C",
+          0.42299187
+        ]
+      ],
+      "rewritten": "Given a set of debt entries between people, apply consolidation rules to minimize total debt and output the number of remaining debts and their amounts.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1266D-exact",
+      "type": "exact",
+      "problem_id": "1266D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 10.8125,
+      "top3": [
+        [
+          "1266D",
+          0.69953537
+        ],
+        [
+          "893C",
+          0.5908358
+        ],
+        [
+          "928C",
+          0.55470693
+        ]
+      ],
+      "rewritten": "Given a directed graph of debts between n people with m edges, apply any number of consolidation operations to reduce the total sum of debts as much as possible, and output the minimal total debt with a list of non-zero debts represented as pairs (u, v) and amounts d, ensuring no duplicate pairs and all values are positive.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1266D-typo",
+      "type": "typo",
+      "problem_id": "1266D",
+      "rating_group": "1600-2000",
+      "rank": 2,
+      "latency_s": 4.9104,
+      "top3": [
+        [
+          "1552B",
+          0.45689145
+        ],
+        [
+          "1266D",
+          0.38989684
+        ],
+        [
+          "730A",
+          0.38980696
+        ]
+      ],
+      "rewritten": "Given 5000 individuals uniquely identified by numbers 1 to 5000, model a system where each person may borrow items from others and return them later, and determine the net flow of items among participants.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1036D-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1036D",
+      "rating_group": "1600-2000",
+      "rank": 5,
+      "latency_s": 4.6315,
+      "top3": [
+        [
+          "1968B",
+          0.5432633
+        ],
+        [
+          "1989B",
+          0.5203404
+        ],
+        [
+          "1326D2",
+          0.5157334
+        ]
+      ],
+      "rewritten": "Given two sequences of positive integers, merge consecutive elements by summing them to reduce the length of each sequence, such that both sequences have the same length and the corresponding elements are equal; find the maximum possible length of the resulting sequences.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1036D-vague",
+      "type": "vague",
+      "problem_id": "1036D",
+      "rating_group": "1600-2000",
+      "rank": null,
+      "latency_s": 2.6116,
+      "top3": [
+        [
+          "1458A",
+          0.49518126
+        ],
+        [
+          "1629A",
+          0.4381568
+        ],
+        [
+          "1547C",
+          0.4358077
+        ]
+      ],
+      "rewritten": "Given two arrays of integers, merge overlapping or adjacent subarrays by combining them into a single element, and output the resulting merged array.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1036D-technique",
+      "type": "technique",
+      "problem_id": "1036D",
+      "rating_group": "1600-2000",
+      "rank": 3,
+      "latency_s": 3.4397,
+      "top3": [
+        [
+          "1968B",
+          0.58406633
+        ],
+        [
+          "1492C",
+          0.5267755
+        ],
+        [
+          "1036D",
+          0.5188222
+        ]
+      ],
+      "rewritten": "Given two arrays A and B of lengths n and m, compute the maximum possible length of arrays after collapsing consecutive segments into single elements such that the resulting arrays are identical.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1036D-exact",
+      "type": "exact",
+      "problem_id": "1036D",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 8.1284,
+      "top3": [
+        [
+          "1036D",
+          0.6895748
+        ],
+        [
+          "1547C",
+          0.60004497
+        ],
+        [
+          "1473B",
+          0.5871464
+        ]
+      ],
+      "rewritten": "Given two arrays A and B of lengths n and m, with positive integers, determine the maximum possible length of arrays obtained by repeatedly replacing consecutive subsegments with their sum, such that the resulting arrays are equal; if no such equality is possible, return -1.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1036D-typo",
+      "type": "typo",
+      "problem_id": "1036D",
+      "rating_group": "1600-2000",
+      "rank": 5,
+      "latency_s": 4.8708,
+      "top3": [
+        [
+          "1968B",
+          0.5524639
+        ],
+        [
+          "1326D2",
+          0.52446306
+        ],
+        [
+          "1629A",
+          0.5169702
+        ]
+      ],
+      "rewritten": "Given two sequences of positive integers, merge consecutive elements in each sequence by replacing them with their sum, such that both resulting sequences have the same length and corresponding elements are equal; find the maximum possible length of the resulting sequences.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1995B2-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1995B2",
+      "rating_group": "1600-2000",
+      "rank": 3,
+      "latency_s": 5.6844,
+      "top3": [
+        [
+          "1995B1",
+          0.53496915
+        ],
+        [
+          "580D",
+          0.5183861
+        ],
+        [
+          "1995B2",
+          0.51319134
+        ]
+      ],
+      "rewritten": "Given n flower types, each with petal count k and available quantity, and a budget m, select flowers such that the petal counts differ by at most one across selected flowers and the total cost does not exceed m; compute the maximum total number of petals.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1995B2-vague",
+      "type": "vague",
+      "problem_id": "1995B2",
+      "rating_group": "1600-2000",
+      "rank": null,
+      "latency_s": 2.4816,
+      "top3": [
+        [
+          "1133E",
+          0.45494646
+        ],
+        [
+          "1139B",
+          0.44797438
+        ],
+        [
+          "930A",
+          0.43840355
+        ]
+      ],
+      "rewritten": "Given a set of flower bouquets with varying numbers of petals, determine the maximum number of petals possible in a bouquet under specified constraints.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1995B2-technique",
+      "type": "technique",
+      "problem_id": "1995B2",
+      "rating_group": "1600-2000",
+      "rank": 2,
+      "latency_s": 4.6014,
+      "top3": [
+        [
+          "1995B1",
+          0.53407145
+        ],
+        [
+          "1995B2",
+          0.5168452
+        ],
+        [
+          "580D",
+          0.47165948
+        ]
+      ],
+      "rewritten": "Given n flower types with petal counts and quantities, and a budget m, compute the maximum total petals that can be assembled such that no two selected flowers differ in petal count by more than one and the total cost is at most m.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1995B2-exact",
+      "type": "exact",
+      "problem_id": "1995B2",
+      "rating_group": "1600-2000",
+      "rank": 1,
+      "latency_s": 9.1502,
+      "top3": [
+        [
+          "1995B2",
+          0.516819
+        ],
+        [
+          "1995B1",
+          0.5061207
+        ],
+        [
+          "580D",
+          0.5013516
+        ]
+      ],
+      "rewritten": "Given n flower types with petal counts a_i and quantities c_i, and a budget m, select a subset of flowers such that the petal count of any selected flower differs by at most one, and the total cost (sum of petal counts) is maximized without exceeding m.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1995B2-typo",
+      "type": "typo",
+      "problem_id": "1995B2",
+      "rating_group": "1600-2000",
+      "rank": 5,
+      "latency_s": 6.4411,
+      "top3": [
+        [
+          "1995B1",
+          0.54962045
+        ],
+        [
+          "1735D",
+          0.54343784
+        ],
+        [
+          "1319D",
+          0.53985643
+        ]
+      ],
+      "rewritten": "Given n flower types, each with petal count k and available quantity, where each flower with k petals costs k coins, and a budget of m coins, find the maximum total number of petals that can be assembled such that the petal count of any two selected flowers differs by at most one.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1216A-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1216A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 5.3024,
+      "top3": [
+        [
+          "1216A",
+          0.70494676
+        ],
+        [
+          "1215C",
+          0.58997405
+        ],
+        [
+          "1204D1",
+          0.57619834
+        ]
+      ],
+      "rewritten": "Given a sequence of length n consisting of two elements 'a' and 'b', compute the minimum number of adjacent swaps needed to make the number of 'a' and 'b' equal, and provide the resulting sequence.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1216A-vague",
+      "type": "vague",
+      "problem_id": "1216A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 4.1831,
+      "top3": [
+        [
+          "1216A",
+          0.6193352
+        ],
+        [
+          "1428C",
+          0.6066224
+        ],
+        [
+          "1168B",
+          0.58187157
+        ]
+      ],
+      "rewritten": "Given a string of even length consisting only of 'a' and 'b', and a modification operation that changes one character at a time, determine the number of distinct strings that can be formed by applying a sequence of such operations.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1216A-technique",
+      "type": "technique",
+      "problem_id": "1216A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 4.7669,
+      "top3": [
+        [
+          "1216A",
+          0.78014565
+        ],
+        [
+          "1063A",
+          0.6190672
+        ],
+        [
+          "1316B",
+          0.58009124
+        ]
+      ],
+      "rewritten": "Given a string of even length with characters 'a' and 'b', compute the minimum number of character replacements such that every prefix of even length has an equal number of 'a' and 'b', and return both the count and the resulting string.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1216A-exact",
+      "type": "exact",
+      "problem_id": "1216A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 7.4077,
+      "top3": [
+        [
+          "1216A",
+          0.74513024
+        ],
+        [
+          "1168B",
+          0.6063107
+        ],
+        [
+          "835D",
+          0.58905536
+        ]
+      ],
+      "rewritten": "Given a string of even length n consisting of 'a' and 'b', compute the minimum number of character flips needed so that every prefix of even length has an equal number of 'a' and 'b' characters.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1216A-typo",
+      "type": "typo",
+      "problem_id": "1216A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 5.7032,
+      "top3": [
+        [
+          "1216A",
+          0.5426122
+        ],
+        [
+          "1204D1",
+          0.52100706
+        ],
+        [
+          "1082B",
+          0.50253004
+        ]
+      ],
+      "rewritten": "Given the total number of wafers and an initial arrangement of two types of wafers alternating between 'golden' and 'crimson', compute the minimum number of adjacent swaps needed to achieve an equal number of each type, and output the final balanced arrangement.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1669F-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1669F",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 5.3263,
+      "top3": [
+        [
+          "1168B",
+          0.47259247
+        ],
+        [
+          "1479B1",
+          0.4661886
+        ],
+        [
+          "1352E",
+          0.4543488
+        ]
+      ],
+      "rewritten": "Given a sequence of weights from 1 to 10,000 grams, determine the maximum number of elements that can be selected such that one subset is taken in forward order and the other in reverse order, both having the same total sum.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1669F-vague",
+      "type": "vague",
+      "problem_id": "1669F",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 4.5382,
+      "top3": [
+        [
+          "1426E",
+          0.4792365
+        ],
+        [
+          "1294A",
+          0.47329476
+        ],
+        [
+          "1634B",
+          0.47105253
+        ]
+      ],
+      "rewritten": "Given a list of tuples (alice, bob, candy), where alice and bob are integers representing the number of candies each person eats, and candy is the total number of candies, determine whether the distribution is valid such that alice and bob together eat exactly the given candy amount.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1669F-technique",
+      "type": "technique",
+      "problem_id": "1669F",
+      "rating_group": "800-1100",
+      "rank": 7,
+      "latency_s": 3.7983,
+      "top3": [
+        [
+          "1251D",
+          0.459324
+        ],
+        [
+          "1139B",
+          0.43236488
+        ],
+        [
+          "1728A",
+          0.43089196
+        ]
+      ],
+      "rewritten": "Given an array of integers representing candy weights, determine the maximum total weight that can be split equally between two individuals, respecting the constraint that each individual eats a subset of the candies.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1669F-exact",
+      "type": "exact",
+      "problem_id": "1669F",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 7.313,
+      "top3": [
+        [
+          "1669F",
+          0.50937575
+        ],
+        [
+          "1479B1",
+          0.5071269
+        ],
+        [
+          "1326D2",
+          0.49211013
+        ]
+      ],
+      "rewritten": "Given an array of n positive integers representing candy weights, find the maximum number of candies that can be eaten in total by two players, one taking a contiguous prefix from the left and the other a contiguous suffix from the right, such that both eat equal total weight.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1669F-typo",
+      "type": "typo",
+      "problem_id": "1669F",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 5.5794,
+      "top3": [
+        [
+          "1168B",
+          0.472867
+        ],
+        [
+          "1479B1",
+          0.45821851
+        ],
+        [
+          "1352E",
+          0.44956902
+        ]
+      ],
+      "rewritten": "Given a sequence of weights from 1 to 10,000 grams, determine the maximum number of elements that can be selected such that one sequence is taken in forward order and the other in reverse order, and both sequences have the same total sum.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "975A-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "975A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 2.3828,
+      "top3": [
+        [
+          "975A",
+          0.74205244
+        ],
+        [
+          "1166A",
+          0.6960331
+        ],
+        [
+          "1800F",
+          0.6042805
+        ]
+      ],
+      "rewritten": "Given a list of words, compute the number of distinct words in the list.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "975A-vague",
+      "type": "vague",
+      "problem_id": "975A",
+      "rating_group": "800-1100",
+      "rank": 2,
+      "latency_s": 1.5848,
+      "top3": [
+        [
+          "666A",
+          0.5521573
+        ],
+        [
+          "975A",
+          0.52975994
+        ],
+        [
+          "1844D",
+          0.51760435
+        ]
+      ],
+      "rewritten": "Find all permutations of Arabic language roots based on given input and constraints.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "975A-technique",
+      "type": "technique",
+      "problem_id": "975A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 2.4334,
+      "top3": [
+        [
+          "975A",
+          0.792277
+        ],
+        [
+          "1166A",
+          0.6210011
+        ],
+        [
+          "666A",
+          0.61198574
+        ]
+      ],
+      "rewritten": "Given a set of words, compute the number of distinct roots (words with no repeated letters) among them.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "975A-exact",
+      "type": "exact",
+      "problem_id": "975A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 5.4302,
+      "top3": [
+        [
+          "975A",
+          0.74606097
+        ],
+        [
+          "666A",
+          0.58283097
+        ],
+        [
+          "1166A",
+          0.57791364
+        ]
+      ],
+      "rewritten": "Given n words composed of lowercase Latin letters, compute the number of distinct objects represented by their roots, where the root of a word is the unique permutation of its distinct letters.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "975A-typo",
+      "type": "typo",
+      "problem_id": "975A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 3.2434,
+      "top3": [
+        [
+          "975A",
+          0.64797205
+        ],
+        [
+          "1166A",
+          0.6010274
+        ],
+        [
+          "1800F",
+          0.5448269
+        ]
+      ],
+      "rewritten": "Given a list of words, compute the number of distinct essences represented, where each word corresponds to a unique essence.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1642A-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1642A",
+      "rating_group": "800-1100",
+      "rank": 3,
+      "latency_s": 4.6091,
+      "top3": [
+        [
+          "1421D",
+          0.5594908
+        ],
+        [
+          "814D",
+          0.43114334
+        ],
+        [
+          "1642A",
+          0.42602372
+        ]
+      ],
+      "rewritten": "Given six vertices of a hexagon at non-negative integer coordinates, compute the total length of border segments that lie strictly above the line y = 0, rounded to 10 decimal places.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1642A-vague",
+      "type": "vague",
+      "problem_id": "1642A",
+      "rating_group": "800-1100",
+      "rank": 3,
+      "latency_s": 3.5734,
+      "top3": [
+        [
+          "1190D",
+          0.542984
+        ],
+        [
+          "1920A",
+          0.4998244
+        ],
+        [
+          "1642A",
+          0.48580468
+        ]
+      ],
+      "rewritten": "Given a triangular shape defined by integer coordinates with non-negative vertices and a line y = 0, determine the number of safe points that lie on the line y = 0 and within the triangle.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1642A-technique",
+      "type": "technique",
+      "problem_id": "1642A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 3.9472,
+      "top3": [
+        [
+          "1642A",
+          0.5323385
+        ],
+        [
+          "1190D",
+          0.49328962
+        ],
+        [
+          "814D",
+          0.4505852
+        ]
+      ],
+      "rewritten": "Given three vertices of a triangle, compute the total length of the segments of its boundary that lie above the line y = 0 and are not directly connected to it without crossing the interior of the triangle.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1642A-exact",
+      "type": "exact",
+      "problem_id": "1642A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 7.3199,
+      "top3": [
+        [
+          "1642A",
+          0.5850246
+        ],
+        [
+          "1190D",
+          0.50198144
+        ],
+        [
+          "1886B",
+          0.50175494
+        ]
+      ],
+      "rewritten": "Given three vertices of a triangle with integer non-negative coordinates, not collinear, compute the total length of segments on the triangle's border that are not reachable from the line y = 0 by a straight line path without entering the triangle's interior.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1642A-typo",
+      "type": "typo",
+      "problem_id": "1642A",
+      "rating_group": "800-1100",
+      "rank": 4,
+      "latency_s": 5.2155,
+      "top3": [
+        [
+          "1421D",
+          0.53175926
+        ],
+        [
+          "1107D",
+          0.42752457
+        ],
+        [
+          "1413C",
+          0.38533074
+        ]
+      ],
+      "rewritten": "Given six vertices of a hexagon at non-negative integer coordinates, compute the total length of border segments that are not reachable from the line y = 0 via a straight line path, rounded to 10 decimal places.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1932B-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1932B",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 3.5203,
+      "top3": [
+        [
+          "1932B",
+          0.56778383
+        ],
+        [
+          "742A",
+          0.5342655
+        ],
+        [
+          "755A",
+          0.51002085
+        ]
+      ],
+      "rewritten": "Given n positive integers c_i representing the periodicity of n celestial events, compute the year when the last event occurs if each event starts immediately after the previous one ends.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1932B-vague",
+      "type": "vague",
+      "problem_id": "1932B",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 1.4567,
+      "top3": [
+        [
+          "1204D1",
+          0.4256714
+        ],
+        [
+          "1850C",
+          0.42053592
+        ],
+        [
+          "747E",
+          0.40389252
+        ]
+      ],
+      "rewritten": "Find information about a problem titled \"sequential signs of apocalypse\".",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1932B-technique",
+      "type": "technique",
+      "problem_id": "1932B",
+      "rating_group": "800-1100",
+      "rank": 6,
+      "latency_s": 1.9549,
+      "top3": [
+        [
+          "1552B",
+          0.45218298
+        ],
+        [
+          "742A",
+          0.4392476
+        ],
+        [
+          "978D",
+          0.43144327
+        ]
+      ],
+      "rewritten": "Given an array of integers, determine the year when the last event in the array occurs.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1932B-exact",
+      "type": "exact",
+      "problem_id": "1932B",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 5.7868,
+      "top3": [
+        [
+          "1932B",
+          0.6031041
+        ],
+        [
+          "1487B",
+          0.49647334
+        ],
+        [
+          "755A",
+          0.49327073
+        ]
+      ],
+      "rewritten": "Given n signs with periodicities a_i, compute the year when the n-th sign occurs sequentially, starting from the first sign's occurrence and waiting one year after each sign before the next begins.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1932B-typo",
+      "type": "typo",
+      "problem_id": "1932B",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 3.5695,
+      "top3": [
+        [
+          "1932B",
+          0.60898715
+        ],
+        [
+          "930A",
+          0.5401925
+        ],
+        [
+          "1905D",
+          0.50792634
+        ]
+      ],
+      "rewritten": "Given n events with periodicities c_i, where each event starts immediately after the previous one ends, compute the total duration until the last event completes.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1015C-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1015C",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 5.1955,
+      "top3": [
+        [
+          "1015C",
+          0.52167714
+        ],
+        [
+          "1995B1",
+          0.5161147
+        ],
+        [
+          "1468D",
+          0.50798124
+        ]
+      ],
+      "rewritten": "Given an array of seed values a_i and compressed values b_i, with a total budget m, find the minimum number of seeds to compress so that the sum of the resulting values is at most m.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1015C-vague",
+      "type": "vague",
+      "problem_id": "1015C",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 2.8955,
+      "top3": [
+        [
+          "1119B",
+          0.4749961
+        ],
+        [
+          "965D",
+          0.45782787
+        ],
+        [
+          "1011B",
+          0.439848
+        ]
+      ],
+      "rewritten": "Given a flash drive with a fixed capacity and a list of songs with their file sizes, determine the minimum number of songs that can be stored without exceeding the capacity.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1015C-technique",
+      "type": "technique",
+      "problem_id": "1015C",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 4.1246,
+      "top3": [
+        [
+          "1015C",
+          0.60350627
+        ],
+        [
+          "1995B1",
+          0.587932
+        ],
+        [
+          "1468D",
+          0.559584
+        ]
+      ],
+      "rewritten": "Given n songs with initial sizes a_i and compressed sizes b_i, and a flash drive capacity m, determine the minimum number of songs to compress such that the sum of their compressed sizes is at most m.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1015C-exact",
+      "type": "exact",
+      "problem_id": "1015C",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 8.0246,
+      "top3": [
+        [
+          "1015C",
+          0.7268379
+        ],
+        [
+          "1118D1",
+          0.6624662
+        ],
+        [
+          "1036D",
+          0.6489273
+        ]
+      ],
+      "rewritten": "Given n songs with initial sizes a_i and compressed sizes b_i, and a flash drive of capacity m, determine the minimum number of songs to compress so that the sum of their sizes (after compression) is at most m; if no such compression exists, return -1.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1015C-typo",
+      "type": "typo",
+      "problem_id": "1015C",
+      "rating_group": "800-1100",
+      "rank": 5,
+      "latency_s": 5.9165,
+      "top3": [
+        [
+          "1227D2",
+          0.5651252
+        ],
+        [
+          "1132B",
+          0.55500966
+        ],
+        [
+          "1253C",
+          0.52228487
+        ]
+      ],
+      "rewritten": "Given an array of seed values a_i and a target budget m, find the minimum number of seeds to compress (from a_i to b_i, where b_i < a_i) such that the sum of the compressed values is at most m.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1807D-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1807D",
+      "rating_group": "800-1100",
+      "rank": 2,
+      "latency_s": 4.6498,
+      "top3": [
+        [
+          "1968F",
+          0.65746945
+        ],
+        [
+          "1807D",
+          0.60466087
+        ],
+        [
+          "914D",
+          0.59864175
+        ]
+      ],
+      "rewritten": "Given an array of integers and multiple queries, each specifying a range [l, r], determine whether the XOR of the elements in that range changes parity (odd or even) when updated.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1807D-vague",
+      "type": "vague",
+      "problem_id": "1807D",
+      "rating_group": "800-1100",
+      "rank": 4,
+      "latency_s": 3.0538,
+      "top3": [
+        [
+          "713A",
+          0.5843898
+        ],
+        [
+          "1562D1",
+          0.5674366
+        ],
+        [
+          "1744B",
+          0.5532543
+        ]
+      ],
+      "rewritten": "Support queries for the sum of elements in a range and updates that modify a range of elements, with a parity check on the final sum.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1807D-technique",
+      "type": "technique",
+      "problem_id": "1807D",
+      "rating_group": "800-1100",
+      "rank": 5,
+      "latency_s": 4.5621,
+      "top3": [
+        [
+          "1728A",
+          0.5476827
+        ],
+        [
+          "797B",
+          0.5017082
+        ],
+        [
+          "975B",
+          0.4776193
+        ]
+      ],
+      "rewritten": "Given an array of integers, a range [l, r], and a target value, determine whether setting all elements in the range to the target value results in an odd total sum of the array.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1807D-exact",
+      "type": "exact",
+      "problem_id": "1807D",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 7.1836,
+      "top3": [
+        [
+          "1807D",
+          0.6822476
+        ],
+        [
+          "713A",
+          0.55432165
+        ],
+        [
+          "1728A",
+          0.54274416
+        ]
+      ],
+      "rewritten": "For each query (l, r, k), determine if changing all elements in the range [l, r] of the array to k makes the total sum of the array odd.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1807D-typo",
+      "type": "typo",
+      "problem_id": "1807D",
+      "rating_group": "800-1100",
+      "rank": 3,
+      "latency_s": 3.724,
+      "top3": [
+        [
+          "713A",
+          0.6358658
+        ],
+        [
+          "1744B",
+          0.59780616
+        ],
+        [
+          "1807D",
+          0.59163374
+        ]
+      ],
+      "rewritten": "Given an array of integers, answer queries about whether updating a range of elements changes the parity of the total sum of the array.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1903A-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1903A",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 2.8968,
+      "top3": [
+        [
+          "1558C",
+          0.48315692
+        ],
+        [
+          "1743B",
+          0.46867236
+        ],
+        [
+          "1552B",
+          0.464989
+        ]
+      ],
+      "rewritten": "Given a permutation of 50 elements, determine whether it can be sorted by repeatedly swapping any three adjacent elements.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1903A-vague",
+      "type": "vague",
+      "problem_id": "1903A",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 2.8995,
+      "top3": [
+        [
+          "1760E",
+          0.5576303
+        ],
+        [
+          "821C",
+          0.5196301
+        ],
+        [
+          "1638C",
+          0.50383055
+        ]
+      ],
+      "rewritten": "Given a sequence of boxes and a limit on the number of reversals allowed, determine the minimum number of reversals needed to sort the sequence in ascending order.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1903A-technique",
+      "type": "technique",
+      "problem_id": "1903A",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 3.5247,
+      "top3": [
+        [
+          "1299A",
+          0.49111828
+        ],
+        [
+          "1558C",
+          0.4821396
+        ],
+        [
+          "1204D1",
+          0.4790761
+        ]
+      ],
+      "rewritten": "Given an array of integers and a maximum possible reverse length, determine if the array can be sorted in non-decreasing order through reverse operations of length at most the given value.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1903A-exact",
+      "type": "exact",
+      "problem_id": "1903A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 6.7475,
+      "top3": [
+        [
+          "1903A",
+          0.52011085
+        ],
+        [
+          "1862B",
+          0.47600472
+        ],
+        [
+          "1856C",
+          0.4684402
+        ]
+      ],
+      "rewritten": "Given an array of n integers and a maximum subarray length k, determine if the array can be sorted in non-decreasing order using any number of reversals of subarrays of length at most k.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1903A-typo",
+      "type": "typo",
+      "problem_id": "1903A",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 3.2075,
+      "top3": [
+        [
+          "1558C",
+          0.46428084
+        ],
+        [
+          "1552B",
+          0.45561087
+        ],
+        [
+          "1743B",
+          0.44321078
+        ]
+      ],
+      "rewritten": "Given a permutation of 50 distinct elements, determine whether it can be sorted using only operations that swap three adjacent elements.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1776A-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1776A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 5.3946,
+      "top3": [
+        [
+          "1776A",
+          0.49300095
+        ],
+        [
+          "722A",
+          0.42825097
+        ],
+        [
+          "816A",
+          0.39750785
+        ]
+      ],
+      "rewritten": "Given a set of time intervals representing Pixel's play sessions, each requiring 120 consecutive minutes, determine if Zara can send messages at 100 distinct times (before or after any session) while ensuring at least two play sessions occur within the day.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1776A-vague",
+      "type": "vague",
+      "problem_id": "1776A",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 2.2726,
+      "top3": [
+        [
+          "948A",
+          0.358287
+        ],
+        [
+          "1220C",
+          0.35818416
+        ],
+        [
+          "1850C",
+          0.3431918
+        ]
+      ],
+      "rewritten": "Extract and analyze messages from the SWERC Discord server that contain the term \"boy walks dog\".",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1776A-technique",
+      "type": "technique",
+      "problem_id": "1776A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 3.9639,
+      "top3": [
+        [
+          "1776A",
+          0.5667672
+        ],
+        [
+          "722A",
+          0.45630273
+        ],
+        [
+          "1932B",
+          0.42513812
+        ]
+      ],
+      "rewritten": "Given an array of non-decreasing integers representing message send times, determine if there exist two non-overlapping intervals of length 120 minutes such that no message is sent during either interval.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1776A-exact",
+      "type": "exact",
+      "problem_id": "1776A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 7.1524,
+      "top3": [
+        [
+          "1776A",
+          0.5222837
+        ],
+        [
+          "722A",
+          0.4546088
+        ],
+        [
+          "1776H",
+          0.42301142
+        ]
+      ],
+      "rewritten": "Given n sorted message times between 0 and 1440, determine if it is possible to schedule two non-overlapping walks of 120 minutes each such that no message is sent during a walk.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1776A-typo",
+      "type": "typo",
+      "problem_id": "1776A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 5.3625,
+      "top3": [
+        [
+          "1776A",
+          0.45535716
+        ],
+        [
+          "722A",
+          0.40621507
+        ],
+        [
+          "816A",
+          0.3711398
+        ]
+      ],
+      "rewritten": "Given specific intervals for play sessions that require 120 consecutive minutes of uninterrupted time, determine if a contestant can send messages for 100 different times before or after these sessions, while ensuring at least two play sessions occur within the day.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1033A-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1033A",
+      "rating_group": "800-1100",
+      "rank": 4,
+      "latency_s": 7.099,
+      "top3": [
+        [
+          "1200C",
+          0.5424326
+        ],
+        [
+          "1797A",
+          0.53653646
+        ],
+        [
+          "1679C",
+          0.52300006
+        ]
+      ],
+      "rewritten": "Given two points (n_x, n_y) and (p_x, p_y) on a 1000x1000 grid, determine if there exists a path from (n_x, n_y) to (p_x, p_y) that avoids a forbidden region containing a point (m_x, m_y).",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1033A-vague",
+      "type": "vague",
+      "problem_id": "1033A",
+      "rating_group": "800-1100",
+      "rank": 4,
+      "latency_s": 2.7493,
+      "top3": [
+        [
+          "1679C",
+          0.43018138
+        ],
+        [
+          "1220C",
+          0.39038795
+        ],
+        [
+          "1200C",
+          0.38287455
+        ]
+      ],
+      "rewritten": "Given the dimensions of a chessboard and the positions of a queen and a king, determine the winning condition for the player with the queen and king.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1033A-technique",
+      "type": "technique",
+      "problem_id": "1033A",
+      "rating_group": "800-1100",
+      "rank": 2,
+      "latency_s": 4.2057,
+      "top3": [
+        [
+          "1679C",
+          0.4891529
+        ],
+        [
+          "1033A",
+          0.43648034
+        ],
+        [
+          "1200C",
+          0.43187493
+        ]
+      ],
+      "rewritten": "Given two points on an n x n grid representing a queen and a king, and a target point, determine if there exists a path from the king to the target such that the king is never in check by the queen.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1033A-exact",
+      "type": "exact",
+      "problem_id": "1033A",
+      "rating_group": "800-1100",
+      "rank": 2,
+      "latency_s": 9.5444,
+      "top3": [
+        [
+          "1679C",
+          0.46136516
+        ],
+        [
+          "1033A",
+          0.41608992
+        ],
+        [
+          "1200C",
+          0.3994323
+        ]
+      ],
+      "rewritten": "Given the dimensions of a chessboard, the position of a queen and the start and target positions of a king, determine if the king can move from its starting position to the target position without ever being in check, where a king is in check if it shares a row, column, or diagonal with the queen.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1033A-typo",
+      "type": "typo",
+      "problem_id": "1033A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 6.8926,
+      "top3": [
+        [
+          "1033A",
+          0.53188694
+        ],
+        [
+          "1679C",
+          0.5301837
+        ],
+        [
+          "1200C",
+          0.5212475
+        ]
+      ],
+      "rewritten": "Given two points (n_x, n_y) and (p_x, p_y) on a 1000x1000 grid, determine if a path exists from (n_x, n_y) to (p_x, p_y) without passing through a forbidden location.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "964A-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "964A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 3.8512,
+      "top3": [
+        [
+          "964A",
+          0.54272866
+        ],
+        [
+          "996A",
+          0.5329073
+        ],
+        [
+          "749A",
+          0.52127004
+        ]
+      ],
+      "rewritten": "Given a total number of coins, count how many distinct values can appear as the first term in a non-decreasing sequence of positive integers that sums to the total.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "964A-vague",
+      "type": "vague",
+      "problem_id": "964A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 3.3384,
+      "top3": [
+        [
+          "964A",
+          0.56924176
+        ],
+        [
+          "899C",
+          0.51605165
+        ],
+        [
+          "749A",
+          0.5149287
+        ]
+      ],
+      "rewritten": "Given a positive integer n, compute all sequences of nonincreasing positive integers that sum to n, where the first element equals the number of repeated elements in the sequence.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "964A-technique",
+      "type": "technique",
+      "problem_id": "964A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 2.5509,
+      "top3": [
+        [
+          "964A",
+          0.6543616
+        ],
+        [
+          "1553A",
+          0.5472458
+        ],
+        [
+          "930A",
+          0.51243657
+        ]
+      ],
+      "rewritten": "Given a positive integer n, compute the number of distinct non-increasing sequences of positive integers that sum to n.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "964A-exact",
+      "type": "exact",
+      "problem_id": "964A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 5.8659,
+      "top3": [
+        [
+          "964A",
+          0.6183944
+        ],
+        [
+          "1352E",
+          0.52162445
+        ],
+        [
+          "930A",
+          0.50233245
+        ]
+      ],
+      "rewritten": "For a given integer n, compute the number of distinct weights across all nonincreasing sequences of positive integers that sum to n, where the weight is the count of elements equal to the first element in the sequence.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "964A-typo",
+      "type": "typo",
+      "problem_id": "964A",
+      "rating_group": "800-1100",
+      "rank": 2,
+      "latency_s": 4.0957,
+      "top3": [
+        [
+          "996A",
+          0.50085974
+        ],
+        [
+          "964A",
+          0.49308872
+        ],
+        [
+          "1606C",
+          0.4848435
+        ]
+      ],
+      "rewritten": "Given a total number of coins, count how many distinct values the first knight can receive when the coins are distributed as a non-decreasing sequence of positive integers.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "998A-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "998A",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 4.304,
+      "top3": [
+        [
+          "899C",
+          0.45071086
+        ],
+        [
+          "1352E",
+          0.43083814
+        ],
+        [
+          "1728A",
+          0.4270131
+        ]
+      ],
+      "rewritten": "Partition a set of integers from 1 to 1000 into two non-empty subsets such that the sum of one subset is not equal to the sum of the other.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "998A-vague",
+      "type": "vague",
+      "problem_id": "998A",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 2.4627,
+      "top3": [
+        [
+          "899C",
+          0.46740443
+        ],
+        [
+          "1566A",
+          0.4535342
+        ],
+        [
+          "1679A",
+          0.4521979
+        ]
+      ],
+      "rewritten": "Given a list of balloon packets and constraints on distribution, determine how to divide the balloons between two individuals to satisfy all constraints.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "998A-technique",
+      "type": "technique",
+      "problem_id": "998A",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 2.8558,
+      "top3": [
+        [
+          "899C",
+          0.5253799
+        ],
+        [
+          "1859A",
+          0.46708047
+        ],
+        [
+          "1753A1",
+          0.464465
+        ]
+      ],
+      "rewritten": "Partition a list of positive integers into two non-empty groups such that the sums of the groups are different and neither group contains all elements.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "998A-exact",
+      "type": "exact",
+      "problem_id": "998A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 6.7032,
+      "top3": [
+        [
+          "998A",
+          0.61998135
+        ],
+        [
+          "1793C",
+          0.5897158
+        ],
+        [
+          "1138B",
+          0.5608866
+        ]
+      ],
+      "rewritten": "Given n packets with a_i balloons each, partition the packets into two non-empty groups such that the total balloons in each group are unequal; output the indices of packets assigned to one group, or -1 if no such partition exists.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "998A-typo",
+      "type": "typo",
+      "problem_id": "998A",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 5.8,
+      "top3": [
+        [
+          "899C",
+          0.41697955
+        ],
+        [
+          "1753A1",
+          0.40683496
+        ],
+        [
+          "1753A2",
+          0.40296385
+        ]
+      ],
+      "rewritten": "Given a set of packets with seaweed strands from 1 to 1000, partition the set into two non-empty subsets such that neither subset contains only one packet, every packet is assigned, and the total strands in both subsets are unequal.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1113A-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1113A",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 5.2217,
+      "top3": [
+        [
+          "1211B",
+          0.5286671
+        ],
+        [
+          "930A",
+          0.5174227
+        ],
+        [
+          "756B",
+          0.51223373
+        ]
+      ],
+      "rewritten": "Given 100 ruins numbered 1 to 100, where visiting ruin i costs i Essence Units to replenish, determine the minimum total Essence Units required to visit all ruins once.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1113A-vague",
+      "type": "vague",
+      "problem_id": "1113A",
+      "rating_group": "800-1100",
+      "rank": 9,
+      "latency_s": 3.1418,
+      "top3": [
+        [
+          "1791G2",
+          0.47273958
+        ],
+        [
+          "756B",
+          0.44473705
+        ],
+        [
+          "1211B",
+          0.4395085
+        ]
+      ],
+      "rewritten": "Given a sequence of n cities with fuel prices and a vehicle with fixed tank capacity, compute the minimum total fuel cost to visit all cities in order, starting from the first.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1113A-technique",
+      "type": "technique",
+      "problem_id": "1113A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 5.21,
+      "top3": [
+        [
+          "1113A",
+          0.59826994
+        ],
+        [
+          "1791G2",
+          0.45854175
+        ],
+        [
+          "756B",
+          0.45607165
+        ]
+      ],
+      "rewritten": "Given n cities, a tank capacity v, and fuel prices that increase by 1 dollar per kilometer for each subsequent city, compute the minimum cost to travel from city 1 to city n with at most v liters of fuel in the tank at any time.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1113A-exact",
+      "type": "exact",
+      "problem_id": "1113A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 8.6835,
+      "top3": [
+        [
+          "1113A",
+          0.582528
+        ],
+        [
+          "729C",
+          0.42816144
+        ],
+        [
+          "756B",
+          0.42471462
+        ]
+      ],
+      "rewritten": "Given n cities on a line numbered 1 to n and a car with tank capacity v liters that consumes 1 liter per kilometer, with fuel price i dollars per liter in city i, find the minimum total cost to travel from city 1 to city n when the tank starts empty and can hold at most v liters at any time.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1113A-typo",
+      "type": "typo",
+      "problem_id": "1113A",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 6.4825,
+      "top3": [
+        [
+          "1606C",
+          0.5009196
+        ],
+        [
+          "919B",
+          0.47098383
+        ],
+        [
+          "756B",
+          0.47010776
+        ]
+      ],
+      "rewritten": "Given 100 ruins numbered 1 to 100, where visiting each ruin costs an amount of Essence Units equal to its number, and a total Energy Tank capacity, compute the minimum initial Essence Units required to visit all ruins.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1832A-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1832A",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 4.5532,
+      "top3": [
+        [
+          "666A",
+          0.5306601
+        ],
+        [
+          "1251A",
+          0.50568455
+        ],
+        [
+          "1688C",
+          0.5033665
+        ]
+      ],
+      "rewritten": "Given a string of 2 to 50 distinct lowercase letters, determine if there exists a permutation of the string that is different from the original and still forms a valid sequence.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1832A-vague",
+      "type": "vague",
+      "problem_id": "1832A",
+      "rating_group": "800-1100",
+      "rank": 3,
+      "latency_s": 1.8162,
+      "top3": [
+        [
+          "1063A",
+          0.6079849
+        ],
+        [
+          "1326D2",
+          0.59427965
+        ],
+        [
+          "1832A",
+          0.52886295
+        ]
+      ],
+      "rewritten": "Given two strings, determine if one can be rearranged to form a palindrome.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1832A-technique",
+      "type": "technique",
+      "problem_id": "1832A",
+      "rating_group": "800-1100",
+      "rank": 3,
+      "latency_s": 1.9084,
+      "top3": [
+        [
+          "1063A",
+          0.64818376
+        ],
+        [
+          "1326D2",
+          0.59434944
+        ],
+        [
+          "1832A",
+          0.5496206
+        ]
+      ],
+      "rewritten": "Given a string, determine if its characters can be rearranged to form a different palindrome.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1832A-exact",
+      "type": "exact",
+      "problem_id": "1832A",
+      "rating_group": "800-1100",
+      "rank": 5,
+      "latency_s": 4.1947,
+      "top3": [
+        [
+          "1063A",
+          0.6190587
+        ],
+        [
+          "1326D2",
+          0.6141178
+        ],
+        [
+          "666A",
+          0.5214654
+        ]
+      ],
+      "rewritten": "Given a string s that is a palindrome, determine if there exists another distinct palindrome that can be formed by rearranging its characters.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1832A-typo",
+      "type": "typo",
+      "problem_id": "1832A",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 4.5349,
+      "top3": [
+        [
+          "666A",
+          0.50569016
+        ],
+        [
+          "1688C",
+          0.46640778
+        ],
+        [
+          "1379A",
+          0.45960838
+        ]
+      ],
+      "rewritten": "Given a string of 2 to 50 distinct lowercase letters representing star colors, determine if there exists a different permutation of the string that also forms a valid sequence.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1902B-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1902B",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 7.1852,
+      "top3": [
+        [
+          "1902B",
+          0.3604533
+        ],
+        [
+          "630K",
+          0.35744902
+        ],
+        [
+          "1732D1",
+          0.34537742
+        ]
+      ],
+      "rewritten": "Given a 60-day period, with at most 2 tasks per day, each task earning 200 points and each lecture earning 150 points, and new segments accessible every 7 days, determine the maximum number of days that can be allocated to rest while achieving at least 50000 points.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1902B-vague",
+      "type": "vague",
+      "problem_id": "1902B",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 3.1459,
+      "top3": [
+        [
+          "1439A2",
+          0.45905912
+        ],
+        [
+          "1956C",
+          0.44340667
+        ],
+        [
+          "1750C",
+          0.43332124
+        ]
+      ],
+      "rewritten": "Generate a set of input-output pairs for a programming problem involving monocarp's study, where each test case consists of a valid input and the corresponding expected output.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1902B-technique",
+      "type": "technique",
+      "problem_id": "1902B",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 3.8462,
+      "top3": [
+        [
+          "1902B",
+          0.5023557
+        ],
+        [
+          "1760F",
+          0.46245688
+        ],
+        [
+          "1055C",
+          0.43735942
+        ]
+      ],
+      "rewritten": "Given the total days, minimum required points, points earned per lesson, and points earned per task, determine the maximum number of days that can pass without accumulating at least the minimum required points.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1902B-exact",
+      "type": "exact",
+      "problem_id": "1902B",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 10.6632,
+      "top3": [
+        [
+          "1902B",
+          0.6411759
+        ],
+        [
+          "1415C",
+          0.5001544
+        ],
+        [
+          "926F",
+          0.45137954
+        ]
+      ],
+      "rewritten": "Given the number of days n, minimum required points P, lesson points l, and task points t, determine the maximum number of days Monocarp can rest while earning at least P points by attending lessons and completing tasks, where tasks become available weekly (on days 1, 8, 15, ...) and each study day allows at most 2 completed tasks.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1902B-typo",
+      "type": "typo",
+      "problem_id": "1902B",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 8.9369,
+      "top3": [
+        [
+          "1902B",
+          0.3822204
+        ],
+        [
+          "813B",
+          0.35832018
+        ],
+        [
+          "1732D1",
+          0.3555251
+        ]
+      ],
+      "rewritten": "Given a 60-day period, with at most 2 tasks per day, each task earning 200 points and each lecture earning 150 points, and new segments of a resource becoming accessible every 7 days, determine the maximum number of days that can be allocated to rest while completing at least 50000 points of tasks and lectures.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1744B-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1744B",
+      "rating_group": "800-1100",
+      "rank": 2,
+      "latency_s": 5.865,
+      "top3": [
+        [
+          "713A",
+          0.5726316
+        ],
+        [
+          "1744B",
+          0.5522648
+        ],
+        [
+          "1373C",
+          0.5427403
+        ]
+      ],
+      "rewritten": "For each test case, given the number of students, their IDs, and a sequence of commands that add points to even- or odd-numbered students, compute the total museum points after each command and output the total rounded to the nearest integer.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1744B-vague",
+      "type": "vague",
+      "problem_id": "1744B",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 5.2201,
+      "top3": [
+        [
+          "1744B",
+          0.6770793
+        ],
+        [
+          "1891F",
+          0.59943473
+        ],
+        [
+          "1791F",
+          0.5861176
+        ]
+      ],
+      "rewritten": "Given an array of integers and a sequence of queries, each query adds a value to all even-indexed or odd-indexed elements depending on the query type, update the array accordingly, and compute the sum of the final array using a language that supports 64-bit integers.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1744B-technique",
+      "type": "technique",
+      "problem_id": "1744B",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 4.4206,
+      "top3": [
+        [
+          "1744B",
+          0.6777063
+        ],
+        [
+          "713A",
+          0.6159021
+        ],
+        [
+          "1891F",
+          0.5908159
+        ]
+      ],
+      "rewritten": "Given an array of integers, process a series of queries each specifying an operation (add a value to all even or all odd elements), and after each operation, compute and return the sum of the array elements.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1744B-exact",
+      "type": "exact",
+      "problem_id": "1744B",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 7.9313,
+      "top3": [
+        [
+          "1744B",
+          0.7558311
+        ],
+        [
+          "1891F",
+          0.6413392
+        ],
+        [
+          "1791F",
+          0.6240238
+        ]
+      ],
+      "rewritten": "Given an array of n integers and q queries, each query either adds a value to all even-valued elements or to all odd-valued elements of the array; after each query, compute and output the sum of the array elements.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1744B-typo",
+      "type": "typo",
+      "problem_id": "1744B",
+      "rating_group": "800-1100",
+      "rank": 8,
+      "latency_s": 5.258,
+      "top3": [
+        [
+          "713A",
+          0.48739544
+        ],
+        [
+          "1373C",
+          0.47916067
+        ],
+        [
+          "1728A",
+          0.47728682
+        ]
+      ],
+      "rewritten": "Given a list of student IDs and a sequence of commands that either add points to even- or odd-numbered students, compute the total museum points after each command and round the result to the nearest integer.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1980B-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1980B",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 4.9424,
+      "top3": [
+        [
+          "1743B",
+          0.4737202
+        ],
+        [
+          "858D",
+          0.46883893
+        ],
+        [
+          "919B",
+          0.43679008
+        ]
+      ],
+      "rewritten": "For each of the 1000 permutations of numbers 1 to 1000, determine if the number 527 appears in the first 300 positions after sorting in descending order.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1980B-vague",
+      "type": "vague",
+      "problem_id": "1980B",
+      "rating_group": "800-1100",
+      "rank": 4,
+      "latency_s": 2.5057,
+      "top3": [
+        [
+          "1679C",
+          0.3757543
+        ],
+        [
+          "1260C",
+          0.3732892
+        ],
+        [
+          "1709A",
+          0.3707
+        ]
+      ],
+      "rewritten": "Given a set of cube removal test cases, determine which scenarios result in favorable placement of cubes based on specified criteria.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1980B-technique",
+      "type": "technique",
+      "problem_id": "1980B",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 4.5245,
+      "top3": [
+        [
+          "1980B",
+          0.6032535
+        ],
+        [
+          "1481B",
+          0.47331855
+        ],
+        [
+          "1260C",
+          0.44727722
+        ]
+      ],
+      "rewritten": "Given integers n, f, and k, determine the removal status of the cube at index f when the first k cubes are removed, based on whether the cubes are sorted in non-increasing order.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1980B-exact",
+      "type": "exact",
+      "problem_id": "1980B",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 8.8548,
+      "top3": [
+        [
+          "1980B",
+          0.5368511
+        ],
+        [
+          "1481B",
+          0.45585293
+        ],
+        [
+          "1735D",
+          0.4235068
+        ]
+      ],
+      "rewritten": "Given n cubes with values a_i, a favorite cube at index f (1-based), and a number k of cubes to remove from the sorted non-increasing sequence, determine if the favorite cube is removed in all possible arrangements, not removed in any, or depends on arrangement.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1980B-typo",
+      "type": "typo",
+      "problem_id": "1980B",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 5.4195,
+      "top3": [
+        [
+          "1743B",
+          0.46729267
+        ],
+        [
+          "858D",
+          0.45920885
+        ],
+        [
+          "919B",
+          0.43249017
+        ]
+      ],
+      "rewritten": "For each of the 1000 permutations of numbers 1 to 1000, determine if the number 527 is among the first 300 elements after sorting the sequence in descending order.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1760E-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1760E",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 3.7837,
+      "top3": [
+        [
+          "1760E",
+          0.59928834
+        ],
+        [
+          "1743D",
+          0.58003217
+        ],
+        [
+          "1204D1",
+          0.5800107
+        ]
+      ],
+      "rewritten": "Given a binary array of length n, determine the maximum number of positions where the value differs from a target state, by flipping at most one element in the array.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1760E-vague",
+      "type": "vague",
+      "problem_id": "1760E",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 1.9404,
+      "top3": [
+        [
+          "1760E",
+          0.68680835
+        ],
+        [
+          "1204D1",
+          0.56299746
+        ],
+        [
+          "1638C",
+          0.5382478
+        ]
+      ],
+      "rewritten": "Given a binary array, compute the maximum number of inversions possible by rearranging its elements.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1760E-technique",
+      "type": "technique",
+      "problem_id": "1760E",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 2.4107,
+      "top3": [
+        [
+          "1760E",
+          0.66805923
+        ],
+        [
+          "1204D1",
+          0.5494509
+        ],
+        [
+          "1743D",
+          0.5235332
+        ]
+      ],
+      "rewritten": "Given a binary array, determine the maximum number of inversions that can be achieved by flipping at most one element.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1760E-exact",
+      "type": "exact",
+      "problem_id": "1760E",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 5.5364,
+      "top3": [
+        [
+          "1760E",
+          0.6757073
+        ],
+        [
+          "1204D1",
+          0.54969096
+        ],
+        [
+          "1743D",
+          0.5359912
+        ]
+      ],
+      "rewritten": "Given a binary array of length n, determine the maximum number of inversions possible after flipping at most one element.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1760E-typo",
+      "type": "typo",
+      "problem_id": "1760E",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 3.9989,
+      "top3": [
+        [
+          "1760E",
+          0.6394361
+        ],
+        [
+          "1743D",
+          0.6019312
+        ],
+        [
+          "554B",
+          0.59888846
+        ]
+      ],
+      "rewritten": "Given a binary array of length n, determine the maximum number of positions where the value differs from its intended state, by flipping at most one element.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1230A-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1230A",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 3.7795,
+      "top3": [
+        [
+          "1187A",
+          0.47813767
+        ],
+        [
+          "1790B",
+          0.47746968
+        ],
+        [
+          "1722C",
+          0.45999455
+        ]
+      ],
+      "rewritten": "Given three chests with gems numbered 1, 2, 3, assign each to one of two recipients such that the sum of gems each recipient gets is equal.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1230A-vague",
+      "type": "vague",
+      "problem_id": "1230A",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 2.6989,
+      "top3": [
+        [
+          "1735D",
+          0.5617629
+        ],
+        [
+          "1147A",
+          0.52605134
+        ],
+        [
+          "1475C",
+          0.5077263
+        ]
+      ],
+      "rewritten": "Find the number of ways to distribute n identical candies to k distinct groups such that the sum of candies in each group is unequal.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1230A-technique",
+      "type": "technique",
+      "problem_id": "1230A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 3.4604,
+      "top3": [
+        [
+          "1230A",
+          0.6350432
+        ],
+        [
+          "1294A",
+          0.47576553
+        ],
+        [
+          "1211D",
+          0.44506213
+        ]
+      ],
+      "rewritten": "Given four integers representing the candy counts in four bags, determine if the candies can be split between two friends such that each receives an equal total number of candies.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1230A-exact",
+      "type": "exact",
+      "problem_id": "1230A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 4.4508,
+      "top3": [
+        [
+          "1230A",
+          0.6076658
+        ],
+        [
+          "1294A",
+          0.45234767
+        ],
+        [
+          "975B",
+          0.44260794
+        ]
+      ],
+      "rewritten": "Given four positive integers representing the number of candies in each bag, determine if the candies can be partitioned into two subsets with equal total sum.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1230A-typo",
+      "type": "typo",
+      "problem_id": "1230A",
+      "rating_group": "800-1100",
+      "rank": null,
+      "latency_s": 3.2672,
+      "top3": [
+        [
+          "899C",
+          0.46127126
+        ],
+        [
+          "1566A",
+          0.44502902
+        ],
+        [
+          "823A",
+          0.4339798
+        ]
+      ],
+      "rewritten": "Given k chests where the i-th chest contains i gems, assign each chest to one of two people such that both receive equal total gems.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1945A-paraphrase",
+      "type": "paraphrase",
+      "problem_id": "1945A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 4.6601,
+      "top3": [
+        [
+          "1945A",
+          0.6600394
+        ],
+        [
+          "1040A",
+          0.54040974
+        ],
+        [
+          "1552B",
+          0.5211457
+        ]
+      ],
+      "rewritten": "Given counts of three types of astronauts (Alpha, Beta, Gamma) with distinct accommodation requirements, compute the minimum number of modules needed to satisfy all preferences, or return -1 if fulfillment is impossible.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1945A-vague",
+      "type": "vague",
+      "problem_id": "1945A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 3.8007,
+      "top3": [
+        [
+          "1945A",
+          0.46212006
+        ],
+        [
+          "1166A",
+          0.42901942
+        ],
+        [
+          "1920A",
+          0.4235658
+        ]
+      ],
+      "rewritten": "Given groups of hikers with introverts requiring solo tents, extroverts requiring paired tents, and universals requiring any arrangement, compute the minimum number of tents needed to accommodate all hikers.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1945A-technique",
+      "type": "technique",
+      "problem_id": "1945A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 3.857,
+      "top3": [
+        [
+          "1945A",
+          0.664178
+        ],
+        [
+          "1187A",
+          0.62936324
+        ],
+        [
+          "1221C",
+          0.5896354
+        ]
+      ],
+      "rewritten": "Given three integers representing the counts of introverts, extroverts, and universals, compute the minimum number of tents needed such that each tent holds at most 3 people.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1945A-exact",
+      "type": "exact",
+      "problem_id": "1945A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 9.5599,
+      "top3": [
+        [
+          "1945A",
+          0.6865579
+        ],
+        [
+          "904A",
+          0.5046178
+        ],
+        [
+          "743C",
+          0.4963253
+        ]
+      ],
+      "rewritten": "Given the counts of introverts (a), extroverts (b), and universals (c), determine the minimum number of tents needed such that each introvert is in a tent alone, each extrovert is in a tent of exactly three people, and universals can be placed in any configuration; return -1 if accommodation is impossible.",
+      "rewrite_status": "ok"
+    },
+    {
+      "qid": "1945A-typo",
+      "type": "typo",
+      "problem_id": "1945A",
+      "rating_group": "800-1100",
+      "rank": 1,
+      "latency_s": 5.3846,
+      "top3": [
+        [
+          "1945A",
+          0.65516305
+        ],
+        [
+          "1040A",
+          0.52677995
+        ],
+        [
+          "1552B",
+          0.5066733
+        ]
+      ],
+      "rewritten": "Given counts of three types of astronauts (Alpha, Beta, Gamma) with accommodation constraints, compute the minimum number of modules needed to satisfy all preferences; return -1 if fulfillment is impossible.",
+      "rewrite_status": "ok"
+    }
+  ]
+}

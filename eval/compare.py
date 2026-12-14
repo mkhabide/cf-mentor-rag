@@ -68,10 +68,15 @@ def main() -> None:
             type_rows.append((t, len(bt), b3, n3, rel))
     lat_b, lat_n = base["metrics"]["latency"]["p95"], new["metrics"]["latency"]["p95"]
 
-    verdict = ("✅ **Goal reached**: gain ≥ +30% and larger than natural variation."
-               if reached else
-               ("⚠️ **Real gain, but below +30%.**" if real else
-                "❌ **No reliable gain**: the interval includes zero (could be luck)."))
+    worse = hit["diff_ci"][1] < 0
+    if reached:
+        verdict = "✅ **Goal reached**: gain ≥ +30% and larger than natural variation."
+    elif real:
+        verdict = "⚠️ **Real gain, but below +30%.**"
+    elif worse:
+        verdict = "❌ **Significantly worse than the base**: the whole 95% interval of the change is below zero."
+    else:
+        verdict = "❌ **No reliable change**: the 95% interval includes zero (could be luck)."
 
     lines = [
         f"### Comparison: `{args.new}` vs `{args.base}`", "",

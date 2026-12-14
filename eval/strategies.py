@@ -28,11 +28,13 @@ class Strategy:
         self.retriever = retriever
         self.last_extra_latency = 0.0   # LLM time taken from the cache (not part of the wall time)
         self.last_rewritten: str | None = None
+        self.last_status: str | None = None
 
     def search(self, query: str, k: int = 10) -> list[tuple[str, float]]:
         hits, self.last_rewritten = self.retriever.search_hits(query, k)
         rw = self.retriever.rewriter
         self.last_extra_latency = rw.last_seconds if (rw is not None and rw.last_from_cache) else 0.0
+        self.last_status = rw.last_status if rw is not None else None
         return [(h.payload["problem_id"], h.score) for h in hits]
 
 
@@ -44,7 +46,6 @@ def build(name: str, qdrant_url: str = "http://localhost:6333", collection: str 
     store = QdrantStore(url=qdrant_url, collection=collection, vector_name="dense", dim=embedder.dim)
     rewriter = None
     if mode != "dense":
-        from core.llm import OllamaLLM
-        from core.query_rewriter import QueryRewriter
-        rewriter = QueryRewriter(OllamaLLM())
+        from core.query_rewriter import QueryRewriter, make_rewrite_llm
+        rewriter = QueryRewriter(make_rewrite_llm())
     return Strategy(name, Retriever(embedder, store, rewriter=rewriter, mode=mode))

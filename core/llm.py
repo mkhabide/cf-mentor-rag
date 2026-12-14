@@ -81,8 +81,9 @@ class OllamaLLM:
                 "num_ctx": self.num_ctx,
             },
         )
-        if self.think is not None:
-            kwargs["think"] = self.think
+        think = params.get("think", self.think)   # a single call can override the default
+        if think is not None:
+            kwargs["think"] = think
 
         for attempt in range(1, self.max_retries + 1):
             start = time.perf_counter()

@@ -243,101 +243,105 @@ Commands: `python3 -m eval.run_eval` and a second identical run
 `python3 -m eval.run_eval --name baseline_run2` (stability check). The generated results follow.
 
 <!-- auto:results-baseline:start -->
+
 ### Results: `baseline`
 
 Strategy `baseline` · 300 questions · 2026-12-14 23:12
 
 **Main metrics** (questions in the user's own language: paraphrase + vague + typo, n = 180)
 
-| Metric | Value | 95% interval |
-|---|:---:|:---:|
-| **Hit Rate@3** | **0.60** | 0.53 – 0.67 |
-| **MRR@10** | **0.52** | 0.45 – 0.58 |
+| Metric         |  Value   | 95% interval |
+| -------------- | :------: | :----------: |
+| **Hit Rate@3** | **0.60** | 0.53 – 0.67  |
+| **MRR@10**     | **0.52** | 0.45 – 0.58  |
 
 Natural variation: Hit Rate@3 on two random halves of the questions = 0.61 and 0.59.  
 Original kick-off set (paraphrase + vague + technique, n = 180): Hit Rate@3 = 0.70, MRR@10 = 0.62.
 
 **By question type**
 
-| Type | n | Hit@1 | Hit@3 | Hit@5 | Hit@10 | MRR@10 |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|
-| paraphrase (main) | 60 | 0.43 | 0.65 | 0.68 | 0.78 | 0.55 |
-| vague (main) | 60 | 0.37 | 0.52 | 0.60 | 0.70 | 0.46 |
-| typo (main) | 60 | 0.42 | 0.63 | 0.73 | 0.80 | 0.54 |
-| technique (check) | 60 | 0.80 | 0.93 | 0.93 | 0.97 | 0.86 |
-| exact (check) | 60 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| Type              |  n  | Hit@1 | Hit@3 | Hit@5 | Hit@10 | MRR@10 |
+| ----------------- | :-: | :---: | :---: | :---: | :----: | :----: |
+| paraphrase (main) | 60  | 0.43  | 0.65  | 0.68  |  0.78  |  0.55  |
+| vague (main)      | 60  | 0.37  | 0.52  | 0.60  |  0.70  |  0.46  |
+| typo (main)       | 60  | 0.42  | 0.63  | 0.73  |  0.80  |  0.54  |
+| technique (check) | 60  | 0.80  | 0.93  | 0.93  |  0.97  |  0.86  |
+| exact (check)     | 60  | 1.00  | 1.00  | 1.00  |  1.00  |  1.00  |
 
 **By problem difficulty** (main questions)
 
-| Rating | n | Hit@3 | MRR@10 |
-|---|:---:|:---:|:---:|
-| 1200-1500 | 60 | 0.57 | 0.53 |
-| 1600-2000 | 60 | 0.65 | 0.57 |
-| 800-1100 | 60 | 0.58 | 0.45 |
+| Rating    |  n  | Hit@3 | MRR@10 |
+| --------- | :-: | :---: | :----: |
+| 1200-1500 | 60  | 0.57  |  0.53  |
+| 1600-2000 | 60  | 0.65  |  0.57  |
+| 800-1100  | 60  | 0.58  |  0.45  |
 
 **Search time:** median 241 ms · 95th percentile 632 ms
 
 **Examples of misses** (72 main questions missed the top 3; first 8 shown)
 
-| Question | Right problem | Place | Found instead (top 3) |
-|---|---|:---:|---|
-| 1776H-vague | 1776H | 5 | 807A, 722A, 1220C |
-| 930A-vague | 930A | >10 | 1910C, 1553C, 1389C |
-| 1136C-paraphrase | 1136C | 6 | 1703E, 1534A, 1863D |
-| 1136C-vague | 1136C | 8 | 1413B, 1986B, 1439A2 |
-| 1136C-typo | 1136C | >10 | 1703E, 1534A, 1863D |
-| 1553D-paraphrase | 1553D | 10 | 1397A, 1759A, 765B |
-| 1553D-vague | 1553D | 5 | 1137B, 1203D2, 825D |
-| 1553D-typo | 1553D | 8 | 1397A, 1759A, 765B |
+| Question         | Right problem | Place | Found instead (top 3) |
+| ---------------- | ------------- | :---: | --------------------- |
+| 1776H-vague      | 1776H         |   5   | 807A, 722A, 1220C     |
+| 930A-vague       | 930A          |  >10  | 1910C, 1553C, 1389C   |
+| 1136C-paraphrase | 1136C         |   6   | 1703E, 1534A, 1863D   |
+| 1136C-vague      | 1136C         |   8   | 1413B, 1986B, 1439A2  |
+| 1136C-typo       | 1136C         |  >10  | 1703E, 1534A, 1863D   |
+| 1553D-paraphrase | 1553D         |  10   | 1397A, 1759A, 765B    |
+| 1553D-vague      | 1553D         |   5   | 1137B, 1203D2, 825D   |
+| 1553D-typo       | 1553D         |   8   | 1397A, 1759A, 765B    |
+
 <!-- auto:results-baseline:end -->
 
 <!-- auto:results-baseline_run2:start -->
+
 ### Results: `baseline_run2`
 
 Strategy `baseline` · 300 questions · 2026-12-14 23:14
 
 **Main metrics** (questions in the user's own language: paraphrase + vague + typo, n = 180)
 
-| Metric | Value | 95% interval |
-|---|:---:|:---:|
-| **Hit Rate@3** | **0.60** | 0.53 – 0.67 |
-| **MRR@10** | **0.52** | 0.45 – 0.58 |
+| Metric         |  Value   | 95% interval |
+| -------------- | :------: | :----------: |
+| **Hit Rate@3** | **0.60** | 0.53 – 0.67  |
+| **MRR@10**     | **0.52** | 0.45 – 0.58  |
 
 Natural variation: Hit Rate@3 on two random halves of the questions = 0.61 and 0.59.  
 Original kick-off set (paraphrase + vague + technique, n = 180): Hit Rate@3 = 0.70, MRR@10 = 0.62.
 
 **By question type**
 
-| Type | n | Hit@1 | Hit@3 | Hit@5 | Hit@10 | MRR@10 |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|
-| paraphrase (main) | 60 | 0.43 | 0.65 | 0.68 | 0.78 | 0.55 |
-| vague (main) | 60 | 0.37 | 0.52 | 0.60 | 0.70 | 0.46 |
-| typo (main) | 60 | 0.42 | 0.63 | 0.73 | 0.80 | 0.54 |
-| technique (check) | 60 | 0.80 | 0.93 | 0.93 | 0.97 | 0.86 |
-| exact (check) | 60 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| Type              |  n  | Hit@1 | Hit@3 | Hit@5 | Hit@10 | MRR@10 |
+| ----------------- | :-: | :---: | :---: | :---: | :----: | :----: |
+| paraphrase (main) | 60  | 0.43  | 0.65  | 0.68  |  0.78  |  0.55  |
+| vague (main)      | 60  | 0.37  | 0.52  | 0.60  |  0.70  |  0.46  |
+| typo (main)       | 60  | 0.42  | 0.63  | 0.73  |  0.80  |  0.54  |
+| technique (check) | 60  | 0.80  | 0.93  | 0.93  |  0.97  |  0.86  |
+| exact (check)     | 60  | 1.00  | 1.00  | 1.00  |  1.00  |  1.00  |
 
 **By problem difficulty** (main questions)
 
-| Rating | n | Hit@3 | MRR@10 |
-|---|:---:|:---:|:---:|
-| 1200-1500 | 60 | 0.57 | 0.53 |
-| 1600-2000 | 60 | 0.65 | 0.57 |
-| 800-1100 | 60 | 0.58 | 0.45 |
+| Rating    |  n  | Hit@3 | MRR@10 |
+| --------- | :-: | :---: | :----: |
+| 1200-1500 | 60  | 0.57  |  0.53  |
+| 1600-2000 | 60  | 0.65  |  0.57  |
+| 800-1100  | 60  | 0.58  |  0.45  |
 
 **Search time:** median 242 ms · 95th percentile 645 ms
 
 **Examples of misses** (72 main questions missed the top 3; first 8 shown)
 
-| Question | Right problem | Place | Found instead (top 3) |
-|---|---|:---:|---|
-| 1776H-vague | 1776H | 5 | 807A, 722A, 1220C |
-| 930A-vague | 930A | >10 | 1910C, 1553C, 1389C |
-| 1136C-paraphrase | 1136C | 6 | 1703E, 1534A, 1863D |
-| 1136C-vague | 1136C | 8 | 1413B, 1986B, 1439A2 |
-| 1136C-typo | 1136C | >10 | 1703E, 1534A, 1863D |
-| 1553D-paraphrase | 1553D | 10 | 1397A, 1759A, 765B |
-| 1553D-vague | 1553D | 5 | 1137B, 1203D2, 825D |
-| 1553D-typo | 1553D | 8 | 1397A, 1759A, 765B |
+| Question         | Right problem | Place | Found instead (top 3) |
+| ---------------- | ------------- | :---: | --------------------- |
+| 1776H-vague      | 1776H         |   5   | 807A, 722A, 1220C     |
+| 930A-vague       | 930A          |  >10  | 1910C, 1553C, 1389C   |
+| 1136C-paraphrase | 1136C         |   6   | 1703E, 1534A, 1863D   |
+| 1136C-vague      | 1136C         |   8   | 1413B, 1986B, 1439A2  |
+| 1136C-typo       | 1136C         |  >10  | 1703E, 1534A, 1863D   |
+| 1553D-paraphrase | 1553D         |  10   | 1397A, 1759A, 765B    |
+| 1553D-vague      | 1553D         |   5   | 1137B, 1203D2, 825D   |
+| 1553D-typo       | 1553D         |   8   | 1397A, 1759A, 765B    |
+
 <!-- auto:results-baseline_run2:end -->
 
 ### 2.3 What the full baseline showed
@@ -442,6 +446,363 @@ python3 -m eval.compare --base baseline --new rewrite_fusion
 ```
 
 The generated results and comparisons follow.
+
+<!-- auto:results-rewrite:start -->
+
+### Results: `rewrite`
+
+Strategy `rewrite` · 300 questions · 2026-12-15 00:39
+
+**Main metrics** (questions in the user's own language: paraphrase + vague + typo, n = 180)
+
+| Metric         |  Value   | 95% interval |
+| -------------- | :------: | :----------: |
+| **Hit Rate@3** | **0.44** | 0.36 – 0.51  |
+| **MRR@10**     | **0.40** | 0.33 – 0.46  |
+
+Natural variation: Hit Rate@3 on two random halves of the questions = 0.44 and 0.43.  
+Original kick-off set (paraphrase + vague + technique, n = 180): Hit Rate@3 = 0.59, MRR@10 = 0.54.
+
+**By question type**
+
+| Type              |  n  | Hit@1 | Hit@3 | Hit@5 | Hit@10 | MRR@10 |
+| ----------------- | :-: | :---: | :---: | :---: | :----: | :----: |
+| paraphrase (main) | 60  | 0.32  | 0.47  | 0.55  |  0.63  |  0.40  |
+| vague (main)      | 60  | 0.35  | 0.50  | 0.58  |  0.65  |  0.44  |
+| typo (main)       | 60  | 0.27  | 0.35  | 0.43  |  0.55  |  0.34  |
+| technique (check) | 60  | 0.72  | 0.82  | 0.88  |  0.93  |  0.78  |
+| exact (check)     | 60  | 0.92  | 0.98  | 0.98  |  0.98  |  0.95  |
+
+**By problem difficulty** (main questions)
+
+| Rating    |  n  | Hit@3 | MRR@10 |
+| --------- | :-: | :---: | :----: |
+| 1200-1500 | 60  | 0.45  |  0.41  |
+| 1600-2000 | 60  | 0.48  |  0.43  |
+| 800-1100  | 60  | 0.38  |  0.34  |
+
+**Search time:** median 11710 ms · 95th percentile 18747 ms
+
+**Examples of rewritten questions**
+
+| Question         | Rewritten for search                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Place |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---: |
+| 1776H-paraphrase | Okay, let's try to figure out this problem. The user wants me to rewrite their text as the core computational task in one or two sentences, following the rules. First, the original text talks about a city called Azura, the Council of Sages, guild members with unique IDs representing ranks. When a new member joins, their ID is inserted in descending order based on previous ranking. Then there are two lists: morning list sorted by morning rankings and evening list sorted by evening rankings. The Council wants to find the minimum number of members active between 10:00 and 2. No two members online at the same time, and no members online when the lists are updated. Hmm, the key points here are the two lists |   1   |
+| 1776H-vague      | Okay, let's tackle this problem. The user mentioned a "SwerChat group chat problem with Beppa opening twice and observing members in different orders at 9:00 and 22:00". Hmm, first I need to parse this. First, "SwerChat" is probably a group chat name, so that's a name of a group. "Beppa" is a name here, maybe a person. The key points are "opening twice" and "observing members in different orders at 9:00 and 22:...". Wait, the time is 9:00 and 22:00, which is 9 AM and 10 PM. The                                                                                                                                                                                                                                      |   7   |
+| 1776H-typo       | Okay, let's tackle this problem. The user wants me to rewrite their text into a core computational task following specific rules. First, I need to understand what they're asking. The original text is a bit messy with typos. Let me read through it again. It talks about a city called Azura, the Council of ages, gulid members (probably "guild" members?), unique IDs representing rank. When a new member joins, their ID is inserted into the list in descending order based on previous ranking. Then there are two lists: morning list sorted by morning ranking, evening list sorted by evening ranking. The Council wants the minimum number of members active between 10:00 and 2:00 (wait, the                           |   1   |
+| 930A-paraphrase  | Okay, let's tackle this problem. The user wants me to rewrite their text as the core computational task in one or two sentences, following specific rules. First, I need to remove all the story elements. The original text talks about a "mystical Forest of Whispers," "ancient Tree of Life," "50,000 nodes," "glowing crystal," "radiate energy," "shift in a predetermined sequence," "collecting crystals," "extinguish each other when two or more in the same node," and "calculate the total number of crystals collected from the first node during the annual Harvest of the Ancients." So, the key points here are: there are 50,0.00                                                                                      |  >10  |
+| 930A-vague       | Okay, let's see. The user wrote: "apple tree rolling down branches annihilating apples". Hmm, I need to rewrite this as the core computational task in one or two sentences. First, I should remove all the story elements. So "apple tree", "rolling down branches", "annihilating apples" – these are all part of a story. The task is to find the abstract input and what must be computed. Wait, the problem says to fix spelling mistakes. Let me check the original text. The user's text is "apple tree rolling down branches annihilating apples". Maybe "annihilating" is a typo? Like maybe "annihilating" should be "annihilating" but in competitive programming terms, perhaps                                             |  >10  |
+
+**Examples of misses** (101 main questions missed the top 3; first 8 shown)
+
+| Question         | Right problem | Place | Found instead (top 3) |
+| ---------------- | ------------- | :---: | --------------------- |
+| 1776H-vague      | 1776H         |   7   | 722A, 1493B, 807A     |
+| 930A-paraphrase  | 930A          |  >10  | 904C, 747E, 713A      |
+| 930A-vague       | 930A          |  >10  | 1251A, 1688C, 1560E   |
+| 930A-typo        | 930A          |   8   | 1107B, 747E, 1811E    |
+| 1136C-typo       | 1136C         |  >10  | 1703E, 1534A, 1881C   |
+| 1195D1-typo      | 1195D1        |   7   | 1573A, 1932E, 991E    |
+| 1553D-paraphrase | 1553D         |  >10  | 1537E1, 1251A, 774K   |
+| 1553D-typo       | 1553D         |  >10  | 1251A, 1389C, 1840A   |
+
+<!-- auto:results-rewrite:end -->
+
+<!-- auto:compare-rewrite-vs-baseline:start -->
+
+### Comparison: `rewrite` vs `baseline`
+
+| Main metric                       | Base | New  | Change | Relative | 95% interval of change |
+| --------------------------------- | :--: | :--: | :----: | :------: | :--------------------: |
+| **Hit Rate@3**                    | 0.60 | 0.44 | -0.16  | **-27%** |     -0.23 … -0.10      |
+| MRR@10                            | 0.52 | 0.40 | -0.12  |   -23%   |     -0.17 … -0.07      |
+| Hit Rate@3, original kick-off set | 0.70 | 0.59 | -0.11  |   -15%   |     -0.16 … -0.05      |
+
+Main metric = questions in the user's own language (paraphrase + vague + typo).
+
+Relative gain of Hit Rate@3, 95% interval: -37% … -17%. Share of bootstrap samples with no gain: 1.000.
+
+Questions moved into the top 3: **7** · moved out of the top 3: **36** (of 180).
+
+❌ **Significantly worse than the base**: the whole 95% interval of the change is below zero.
+
+**By question type (Hit Rate@3)**
+
+| Type       |  n  | Base | New  | Relative |
+| ---------- | :-: | :--: | :--: | :------: |
+| paraphrase | 60  | 0.65 | 0.47 |   -28%   |
+| vague      | 60  | 0.52 | 0.50 |   -3%    |
+| typo       | 60  | 0.63 | 0.35 |   -45%   |
+| technique  | 60  | 0.93 | 0.82 |   -12%   |
+| exact      | 60  | 1.00 | 0.98 |   -2%    |
+
+**Search time p95:** 632 ms → 18747 ms
+
+<!-- auto:compare-rewrite-vs-baseline:end -->
+
+### 3.2 Why iteration 1 failed
+
+**Result.** Hit Rate@3 on the main questions dropped from **0.60 to 0.44 (−27%)**. The whole 95%
+interval of the change (−0.23 … −0.10) is below zero, so the system became **reliably worse**,
+not just unlucky. 36 questions dropped out of the top 3, and only 7 moved in. The average
+rewrite took **12 s**.
+
+**Cause: an implementation defect, not the idea.** I read the rewritten questions stored for all
+302 rewrites. **Every one of them** was the beginning of the model's own reasoning instead of a
+task description, for example:
+
+| User question (start)                                                                      | What was used for search                                                                                                                                                              |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| _In the mystical Forest of Whispers, the ancient Tree of Life produces a glowing crystal…_ | _Okay, let's tackle this problem. The user wants me to rewrite their text as the core computational task in one or two sentences, following specific rules. First, I need to remove…_ |
+| _On the planet Zoravth, the infamous Timekeeer Zehpyr…_ (typo)                             | _We are given a text that describes a problem on a planet. We need to extract the core computational task. Steps: 1. Remove all story elements…_                                      |
+
+`qwen3:4b` has a "thinking" mode. It was not switched off for this call, so the model started
+reasoning in plain text, and the 150-token limit cut it before any answer. The search then
+looked for problems similar to _"Okay, let's tackle this problem…"_. This also explains the 12 s
+per rewrite: the model was generating long reasoning.
+
+This explains the pattern of the results:
+
+- **typo** lost the most (−45%): the reasoning text copies the misspelled story, and the
+  original wording that still worked partly was replaced;
+- **exact** barely changed (1.00 → 0.98): reasoning about a full statement quotes a lot of it,
+  so the right problem was still found.
+
+The second variant of iteration 1 (`rewrite_fusion`) was stopped once the defect was found: it
+reuses the same stored rewrites, so it would only measure the broken text again.
+
+**So iteration 1 did not test the hypothesis**: the search never received a task description.
+The evidence for the idea from the baseline is unchanged: questions written as task
+descriptions are found in **93%** of cases.
+
+**What I learned for the next attempt**
+
+1. The output of an LLM step must be **checked before it is used**. One look at a few rewrites
+   would have shown the problem before the full run.
+2. A rewrite must **never be worse than no rewrite**: if the output is not a valid task, the
+   original question should be used.
+
+### 3.3 Iteration 2: query rewriting, fixed
+
+**First fix attempt (v2), stopped after 3 rewrites.** I switched thinking off (`think=False` and
+`/no_think`), required a one-line answer `TASK: …`, added an output check and a fallback to the
+original question. Before running the full test, I inspected the first rewrites, as planned in
+3.2. They were still reasoning text. The check even accepted `TASK: <the task description>`, a
+placeholder the model copied from my instruction while reasoning about it.
+
+**Real cause.** In Ollama, `qwen3:4b` is the **thinking-only** model Qwen3-4B-Thinking-2507. It
+always reasons before answering and ignores both switches. So the problem was the **choice of
+model** for this step, not the instruction.
+
+**Final fix (v3)** (`core/query_rewriter.py`)
+
+| Problem                             | Fix                                                                                                                                                  |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| thinking-only model                 | rewriting uses the **non-thinking** `qwen3:4b-instruct-2507-q4_K_M` (same size, answers directly). The hint generator is unchanged                   |
+| free-form answer                    | the answer must be one line `TASK: …`; the instruction includes an example                                                                           |
+| no output check                     | the answer is validated: no reasoning text ("Okay, let's…", "We are given…"), no placeholders like `<task description>`, not empty, at most 80 words |
+| a bad rewrite replaced the question | **fallback:** if the check fails, the original question is used                                                                                      |
+
+The validator rejects **all 302** stored v1 outputs and the v2 placeholders. Every result now also
+reports how many questions fell back to the original. The rewriting model (Qwen) is still
+different from the model that wrote the test questions (`llama3.2:3b`).
+
+The approach, the two variants (`rewrite`, `rewrite_fusion`), the eval set and the metrics are
+unchanged from 3.1, so the results are directly comparable.
+
+**Commands**
+
+```bash
+ollama pull qwen3:4b-instruct-2507-q4_K_M
+python3 -m eval.run_eval --strategy rewrite --name rewrite_v3
+python3 -m eval.compare --base baseline --new rewrite_v3
+python3 -m eval.run_eval --strategy rewrite_fusion --name rewrite_fusion_v3
+python3 -m eval.compare --base baseline --new rewrite_fusion_v3
+```
+
+The generated results and comparisons follow.
+
+<!-- auto:results-rewrite_v3:start -->
+### Results: `rewrite_v3`
+
+Strategy `rewrite` · 300 questions · 2026-12-15 01:22
+
+**Main metrics** (questions in the user's own language: paraphrase + vague + typo, n = 180)
+
+| Metric | Value | 95% interval |
+|---|:---:|:---:|
+| **Hit Rate@3** | **0.58** | 0.51 – 0.65 |
+| **MRR@10** | **0.52** | 0.45 – 0.58 |
+
+Natural variation: Hit Rate@3 on two random halves of the questions = 0.53 and 0.62.  
+Original kick-off set (paraphrase + vague + technique, n = 180): Hit Rate@3 = 0.69, MRR@10 = 0.62.
+
+**By question type**
+
+| Type | n | Hit@1 | Hit@3 | Hit@5 | Hit@10 | MRR@10 |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| paraphrase (main) | 60 | 0.45 | 0.63 | 0.68 | 0.72 | 0.54 |
+| vague (main) | 60 | 0.40 | 0.53 | 0.62 | 0.73 | 0.50 |
+| typo (main) | 60 | 0.42 | 0.57 | 0.65 | 0.73 | 0.51 |
+| technique (check) | 60 | 0.75 | 0.90 | 0.92 | 0.95 | 0.83 |
+| exact (check) | 60 | 0.92 | 0.98 | 1.00 | 1.00 | 0.95 |
+
+**By problem difficulty** (main questions)
+
+| Rating | n | Hit@3 | MRR@10 |
+|---|:---:|:---:|:---:|
+| 1200-1500 | 60 | 0.60 | 0.53 |
+| 1600-2000 | 60 | 0.63 | 0.57 |
+| 800-1100 | 60 | 0.50 | 0.45 |
+
+**Search time:** median 4305 ms · 95th percentile 8350 ms
+
+**Rewriter:** 300 questions rewritten · 0 fell back to the original question · statuses: ok 300
+
+**Examples of rewritten questions**
+
+| Question | Rewritten for search | Place |
+|---|---|:---:|
+| 1776H-paraphrase | Given two sorted lists of IDs representing morning and evening rankings, find the minimum number of distinct IDs that appear in both lists, assuming no member is online at the same time and lists are updated only at specific times. | 1 |
+| 1776H-vague | Given two observation sequences of members in a group chat at two different times, determine if the same member opened the chat twice and identify the order of members observed at each time. | 4 |
+| 1776H-typo | Given two sorted lists of IDs representing member rankings at morning and evening, find the minimum number of distinct members present in both lists, assuming no member is online at the same time and lists are updated only when members are active. | 1 |
+| 930A-paraphrase | Given a sequence of 50,000 node states, each initially containing one crystal, determine the total number of crystals that remain after pairwise annihilation when two or more crystals occupy the same node, focusing only on the first node's final crystal count. | 1 |
+| 930A-vague | Given a sequence of apples on a tree branch, each second one apple is removed and the branch rolls down; determine the number of apples that survive until the end of the process. | 1 |
+
+**Examples of misses** (76 main questions missed the top 3; first 8 shown)
+
+| Question | Right problem | Place | Found instead (top 3) |
+|---|---|:---:|---|
+| 1776H-vague | 1776H | 4 | 807A, 1681A, 1220C |
+| 1136C-paraphrase | 1136C | >10 | 1703E, 1534A, 1863D |
+| 1136C-vague | 1136C | 7 | 1413B, 1986B, 1439A2 |
+| 1136C-typo | 1136C | 9 | 1863D, 1703E, 1534A |
+| 1553D-paraphrase | 1553D | >10 | 1688C, 1537E1, 1095A |
+| 1553D-vague | 1553D | 8 | 1005B, 1203D2, 1137B |
+| 1553D-typo | 1553D | >10 | 1688C, 1537E1, 1095A |
+| 1316B-vague | 1316B | 7 | 1616B, 1805B, 1063A |
+<!-- auto:results-rewrite_v3:end -->
+
+<!-- auto:compare-rewrite_v3-vs-baseline:start -->
+### Comparison: `rewrite_v3` vs `baseline`
+
+| Main metric | Base | New | Change | Relative | 95% interval of change |
+|---|:---:|:---:|:---:|:---:|:---:|
+| **Hit Rate@3** | 0.60 | 0.58 | -0.02 | **-4%** | -0.08 … +0.03 |
+| MRR@10 | 0.52 | 0.52 | +0.00 | +0% | -0.05 … +0.05 |
+| Hit Rate@3, original kick-off set | 0.70 | 0.69 | -0.01 | -2% | -0.06 … +0.03 |
+
+Main metric = questions in the user's own language (paraphrase + vague + typo).
+
+Relative gain of Hit Rate@3, 95% interval: -13% … +6%. Share of bootstrap samples with no gain: 0.788.
+
+Questions moved into the top 3: **15** · moved out of the top 3: **19** (of 180).
+
+❌ **No reliable change**: the 95% interval includes zero (could be luck).
+
+**By question type (Hit Rate@3)**
+
+| Type | n | Base | New | Relative |
+|---|:---:|:---:|:---:|:---:|
+| paraphrase | 60 | 0.65 | 0.63 | -3% |
+| vague | 60 | 0.52 | 0.53 | +3% |
+| typo | 60 | 0.63 | 0.57 | -11% |
+| technique | 60 | 0.93 | 0.90 | -4% |
+| exact | 60 | 1.00 | 0.98 | -2% |
+
+**Search time p95:** 632 ms → 8350 ms
+<!-- auto:compare-rewrite_v3-vs-baseline:end -->
+
+<!-- auto:results-rewrite_fusion_v3:start -->
+### Results: `rewrite_fusion_v3`
+
+Strategy `rewrite_fusion` · 300 questions · 2026-12-15 01:27
+
+**Main metrics** (questions in the user's own language: paraphrase + vague + typo, n = 180)
+
+| Metric | Value | 95% interval |
+|---|:---:|:---:|
+| **Hit Rate@3** | **0.57** | 0.50 – 0.64 |
+| **MRR@10** | **0.53** | 0.46 – 0.59 |
+
+Natural variation: Hit Rate@3 on two random halves of the questions = 0.57 and 0.58.  
+Original kick-off set (paraphrase + vague + technique, n = 180): Hit Rate@3 = 0.68, MRR@10 = 0.63.
+
+**By question type**
+
+| Type | n | Hit@1 | Hit@3 | Hit@5 | Hit@10 | MRR@10 |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| paraphrase (main) | 60 | 0.43 | 0.60 | 0.68 | 0.77 | 0.54 |
+| vague (main) | 60 | 0.40 | 0.53 | 0.63 | 0.75 | 0.50 |
+| typo (main) | 60 | 0.45 | 0.58 | 0.70 | 0.78 | 0.55 |
+| technique (check) | 60 | 0.77 | 0.92 | 0.95 | 0.97 | 0.84 |
+| exact (check) | 60 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+
+**By problem difficulty** (main questions)
+
+| Rating | n | Hit@3 | MRR@10 |
+|---|:---:|:---:|:---:|
+| 1200-1500 | 60 | 0.58 | 0.50 |
+| 1600-2000 | 60 | 0.62 | 0.60 |
+| 800-1100 | 60 | 0.52 | 0.49 |
+
+**Search time:** median 4456 ms · 95th percentile 8883 ms
+
+**Rewriter:** 300 questions rewritten · 0 fell back to the original question · statuses: ok 300
+
+**Examples of rewritten questions**
+
+| Question | Rewritten for search | Place |
+|---|---|:---:|
+| 1776H-paraphrase | Given two sorted lists of IDs representing morning and evening rankings, find the minimum number of distinct IDs that appear in both lists, assuming no member is online at the same time and lists are updated only at specific times. | 1 |
+| 1776H-vague | Given two observation sequences of members in a group chat at two different times, determine if the same member opened the chat twice and identify the order of members observed at each time. | 3 |
+| 1776H-typo | Given two sorted lists of IDs representing member rankings at morning and evening, find the minimum number of distinct members present in both lists, assuming no member is online at the same time and lists are updated only when members are active. | 1 |
+| 930A-paraphrase | Given a sequence of 50,000 node states, each initially containing one crystal, determine the total number of crystals that remain after pairwise annihilation when two or more crystals occupy the same node, focusing only on the first node's final crystal count. | 1 |
+| 930A-vague | Given a sequence of apples on a tree branch, each second one apple is removed and the branch rolls down; determine the number of apples that survive until the end of the process. | 7 |
+
+**Examples of misses** (77 main questions missed the top 3; first 8 shown)
+
+| Question | Right problem | Place | Found instead (top 3) |
+|---|---|:---:|---|
+| 930A-vague | 930A | 7 | 1910C, 1428B, 1932E |
+| 1136C-paraphrase | 1136C | 10 | 1703E, 1534A, 1863D |
+| 1136C-vague | 1136C | 8 | 1413B, 1986B, 1439A2 |
+| 1136C-typo | 1136C | >10 | 1703E, 1863D, 1534A |
+| 1553D-paraphrase | 1553D | >10 | 1579A, 1397A, 1688C |
+| 1553D-vague | 1553D | 4 | 1137B, 1203D2, 825D |
+| 1553D-typo | 1553D | >10 | 1579A, 1397A, 1688C |
+| 1379B-typo | 1379B | 5 | 1511B, 1790B, 932B |
+<!-- auto:results-rewrite_fusion_v3:end -->
+
+<!-- auto:compare-rewrite_fusion_v3-vs-baseline:start -->
+### Comparison: `rewrite_fusion_v3` vs `baseline`
+
+| Main metric | Base | New | Change | Relative | 95% interval of change |
+|---|:---:|:---:|:---:|:---:|:---:|
+| **Hit Rate@3** | 0.60 | 0.57 | -0.03 | **-5%** | -0.08 … +0.02 |
+| MRR@10 | 0.52 | 0.53 | +0.01 | +2% | -0.03 … +0.04 |
+| Hit Rate@3, original kick-off set | 0.70 | 0.68 | -0.02 | -2% | -0.06 … +0.02 |
+
+Main metric = questions in the user's own language (paraphrase + vague + typo).
+
+Relative gain of Hit Rate@3, 95% interval: -13% … +4%. Share of bootstrap samples with no gain: 0.875.
+
+Questions moved into the top 3: **9** · moved out of the top 3: **14** (of 180).
+
+❌ **No reliable change**: the 95% interval includes zero (could be luck).
+
+**By question type (Hit Rate@3)**
+
+| Type | n | Base | New | Relative |
+|---|:---:|:---:|:---:|:---:|
+| paraphrase | 60 | 0.65 | 0.60 | -8% |
+| vague | 60 | 0.52 | 0.53 | +3% |
+| typo | 60 | 0.63 | 0.58 | -8% |
+| technique | 60 | 0.93 | 0.92 | -2% |
+| exact | 60 | 1.00 | 1.00 | +0% |
+
+**Search time p95:** 632 ms → 8883 ms
+<!-- auto:compare-rewrite_fusion_v3-vs-baseline:end -->
 
 ## Part 4. Conclusions
 

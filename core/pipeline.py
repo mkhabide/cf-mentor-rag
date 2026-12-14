@@ -91,7 +91,7 @@ def build_pipeline() -> RAGPipeline:
     RAG_RETRIEVAL_MODE (dense | rewrite | rewrite_fusion)."""
     from core.embeddings import QwenEmbedder
     from core.llm import OllamaLLM          # also loads .env
-    from core.query_rewriter import QueryRewriter
+    from core.query_rewriter import QueryRewriter, make_rewrite_llm
     from core.vector_store import QdrantStore
 
     llm = OllamaLLM()
@@ -108,7 +108,7 @@ def build_pipeline() -> RAGPipeline:
         embedder, store,
         top_k=int(os.getenv("RAG_TOP_K", "3")),
         min_score=float(os.getenv("RAG_MIN_SCORE", "0.25")),
-        rewriter=QueryRewriter(llm) if mode != "dense" else None,
+        rewriter=QueryRewriter(make_rewrite_llm()) if mode != "dense" else None,
         mode=mode,
     )
     return RAGPipeline(retriever, llm)

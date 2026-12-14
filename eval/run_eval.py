@@ -17,7 +17,7 @@ from __future__ import annotations
 import argparse
 import json
 import time
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
 
@@ -41,6 +41,7 @@ def run(strategy, questions: list[dict]) -> list[dict]:
             "qid": q["qid"], "type": q["type"], "problem_id": q["problem_id"],
             "rating_group": q["rating_group"], "rank": rank, "latency_s": round(latency, 4),
             "top3": results[:3], "rewritten": strategy.last_rewritten,
+            "rewrite_status": strategy.last_status,
         })
         if i % 50 == 0:
             print(f"  {i}/{len(questions)}")
@@ -114,6 +115,13 @@ def markdown(name: str, strategy: str, m: dict, rows: list[dict], n_questions: i
     lines += [
         "", f"**Search time:** median {lat['p50'] * 1000:.0f} ms · 95th percentile {lat['p95'] * 1000:.0f} ms", "",
     ]
+
+    statuses = Counter(r.get("rewrite_status") for r in rows if r.get("rewrite_status"))
+    if statuses:
+        fb = sum(v for k, v in statuses.items() if k.startswith("fallback"))
+        lines += [f"**Rewriter:** {sum(statuses.values())} questions rewritten · "
+                  f"{fb} fell back to the original question · statuses: "
+                  + ", ".join(f"{k} {v}" for k, v in statuses.most_common()), ""]
 
     rewrites = [r for r in rows if r.get("rewritten") and r["type"] in M.MAIN_TYPES]
     if rewrites:
