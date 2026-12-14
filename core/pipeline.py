@@ -46,6 +46,7 @@ class RAGPipeline:
         t0 = time.perf_counter()
         sources: list[RetrievedProblem] = []
         below = 0
+        rewritten = None
 
         if use_rag:
             # 1-3. embed the user input, search Qdrant, fetch editorials of the found problems
@@ -53,6 +54,7 @@ class RAGPipeline:
                 query, k=k, min_score=min_score, rating_min=rating_min, rating_max=rating_max, tags=tags
             )
             sources, below = result.problems, result.filtered_out
+            rewritten = result.rewritten_query
             context = (format_context([s.as_dict() for s in sources],
                                       self.max_statement_chars, self.max_editorial_chars)
                        if sources else NO_RESULTS_NOTE)
@@ -70,6 +72,8 @@ class RAGPipeline:
             sources=sources,
             debug={
                 "use_rag": use_rag,
+                "retrieval_mode": self.retriever.mode,
+                "rewritten_query": rewritten,
                 "retrieval_s": round(t1 - t0, 2),
                 "llm_s": round(t2 - t1, 2),
                 "found": len(sources),
@@ -83,10 +87,15 @@ class RAGPipeline:
 
 def build_pipeline() -> RAGPipeline:
     """Create the default pipeline: Qwen3 embeddings + Qdrant + local Ollama LLM.
-    Optional .env overrides: QDRANT_URL, QDRANT_COLLECTION, RAG_TOP_K, RAG_MIN_SCORE."""
+    Optional .env overrides: QDRANT_URL, QDRANT_COLLECTION, RAG_TOP_K, RAG_MIN_SCORE,
+    RAG_RETRIEVAL_MODE (dense | rewrite | rewrite_fusion)."""
     from core.embeddings import QwenEmbedder
     from core.llm import OllamaLLM          # also loads .env
+    from core.query_rewriter import QueryRewriter
     from core.vector_store import QdrantStore
+
+    llm = OllamaLLM()
+    mode = os.getenv("RAG_RETRIEVAL_MODE", "dense")
 
     embedder = QwenEmbedder()
     store = QdrantStore(
@@ -99,5 +108,7 @@ def build_pipeline() -> RAGPipeline:
         embedder, store,
         top_k=int(os.getenv("RAG_TOP_K", "3")),
         min_score=float(os.getenv("RAG_MIN_SCORE", "0.25")),
+        rewriter=QueryRewriter(llm) if mode != "dense" else None,
+        mode=mode,
     )
-    return RAGPipeline(retriever, OllamaLLM())
+    return RAGPipeline(retriever, llm)

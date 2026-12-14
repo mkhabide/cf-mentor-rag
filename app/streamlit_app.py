@@ -59,7 +59,8 @@ with st.sidebar:
     tags = st.multiselect("Only problems with tags (any)", TAGS, disabled=not use_rag)
 
     st.divider()
-    st.caption(f"Embeddings: `{rag.retriever.embedder.model_name}`  \n"
+    st.caption(f"Retrieval: `{rag.retriever.mode}`  \n"
+               f"Embeddings: `{rag.retriever.embedder.model_name}`  \n"
                f"Vector DB: `{rag.retriever.store.collection}`  \n"
                f"LLM: `{rag.llm.model}`")
     if st.button("Clear history"):
@@ -111,7 +112,10 @@ for item in st.session_state.history:
                    f"prompt {dbg['prompt_chars']} chars · tokens {dbg['usage']}")
 
         with st.expander("Debug: retrieved chunks and full prompt"):
-            st.write(f"Found: {dbg['found']} · below threshold: {dbg['below_min_score']}")
+            st.write(f"Retrieval mode: `{dbg.get('retrieval_mode', 'dense')}` · "
+                     f"found: {dbg['found']} · below threshold: {dbg['below_min_score']}")
+            if dbg.get("rewritten_query"):
+                st.markdown(f"**Rewritten query used for search:** {dbg['rewritten_query']}")
             for s in ans.sources:
                 st.markdown(f"**{s.problem_id}** (score {s.score:.3f})")
                 st.text(s.text[:800] + ("..." if len(s.text) > 800 else ""))
