@@ -7,6 +7,8 @@ runs on all of them.
     baseline        dense search over statement chunks with the user's text (original system)
     rewrite         E1: LLM rewrites the question into a story-free task, then dense search
     rewrite_fusion  E1b: dense search with the original AND the rewritten question, merged with RRF
+    rerank                 iteration 3: top 30 from dense search, re-ordered by a cross-encoder
+    rewrite_fusion_rerank  iteration 3b: top 30 from rewrite_fusion, re-ordered by a cross-encoder
 """
 
 from __future__ import annotations
@@ -15,10 +17,13 @@ from core.embeddings import QwenEmbedder
 from core.retriever import Retriever
 from core.vector_store import QdrantStore
 
+# name -> (retrieval mode, use reranker)
 STRATEGY_MODES = {
-    "baseline": "dense",
-    "rewrite": "rewrite",
-    "rewrite_fusion": "rewrite_fusion",
+    "baseline": ("dense", False),
+    "rewrite": ("rewrite", False),
+    "rewrite_fusion": ("rewrite_fusion", False),
+    "rerank": ("dense", True),
+    "rewrite_fusion_rerank": ("rewrite_fusion", True),
 }
 
 
@@ -38,14 +43,20 @@ class Strategy:
         return [(h.payload["problem_id"], h.score) for h in hits]
 
 
-def build(name: str, qdrant_url: str = "http://localhost:6333", collection: str = "cf_chunks") -> Strategy:
+def build(name: str, qdrant_url: str = "http://localhost:6333", collection: str = "cf_chunks",
+          depth: int = 30) -> Strategy:
     if name not in STRATEGY_MODES:
         raise SystemExit(f"Unknown strategy '{name}'. Available: {', '.join(STRATEGY_MODES)}")
-    mode = STRATEGY_MODES[name]
+    mode, use_reranker = STRATEGY_MODES[name]
     embedder = QwenEmbedder()
     store = QdrantStore(url=qdrant_url, collection=collection, vector_name="dense", dim=embedder.dim)
     rewriter = None
     if mode != "dense":
         from core.query_rewriter import QueryRewriter, make_rewrite_llm
         rewriter = QueryRewriter(make_rewrite_llm())
-    return Strategy(name, Retriever(embedder, store, rewriter=rewriter, mode=mode))
+    reranker = None
+    if use_reranker:
+        from core.reranker import CrossEncoderReranker
+        reranker = CrossEncoderReranker()
+    return Strategy(name, Retriever(embedder, store, rewriter=rewriter, mode=mode,
+                                    reranker=reranker, rerank_depth=depth))

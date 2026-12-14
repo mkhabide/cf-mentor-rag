@@ -5,6 +5,8 @@ Modes:
     dense            the original system: search with the user's text as it is
     rewrite          an LLM rewrites the text into a story-free task description, search with it
     rewrite_fusion   search with BOTH the original and the rewritten text, merge with RRF
+
+Optional for every mode: a cross-encoder reranker re-orders the top candidates.
 """
 
 from __future__ import annotations
@@ -41,7 +43,7 @@ class RetrievalResult:
 
 class Retriever:
     def __init__(self, embedder, store, top_k: int = 3, min_score: float = 0.25,
-                 rewriter=None, mode: str = "dense"):
+                 rewriter=None, mode: str = "dense", reranker=None, rerank_depth: int = 30):
         if mode not in MODES:
             raise ValueError(f"mode must be one of {MODES}")
         if mode != "dense" and rewriter is None:
@@ -52,12 +54,22 @@ class Retriever:
         self.min_score = min_score
         self.rewriter = rewriter
         self.mode = mode
+        self.reranker = reranker          # optional cross-encoder: re-orders the top candidates
+        self.rerank_depth = rerank_depth  # how many candidates the reranker reads
 
     def _search(self, text: str, k: int, **filters):
         return self.store.search_statements(self.embedder.embed_query(text), k=k, **filters)
 
     def search_hits(self, query: str, k: int, **filters):
-        """Ranked statement hits (one per problem) and the rewritten query (if any)."""
+        """Ranked statement hits (one per problem) and the rewritten query (if any).
+        With a reranker: take `rerank_depth` candidates, re-order them with the cross-encoder
+        (it reads the user's ORIGINAL question and each statement together), keep the top k."""
+        if self.reranker is None:
+            return self._candidates(query, k, **filters)
+        hits, rewritten = self._candidates(query, max(k, self.rerank_depth), **filters)
+        return self.reranker.rerank(query, hits)[:k], rewritten
+
+    def _candidates(self, query: str, k: int, **filters):
         if self.mode == "dense":
             return self._search(query, k, **filters), None
 
@@ -66,7 +78,8 @@ class Retriever:
             return self._search(rewritten, k, **filters), rewritten
 
         # rewrite_fusion: original wording (keeps unique story words) + rewritten task
-        lists = [self._search(query, FUSION_DEPTH, **filters), self._search(rewritten, FUSION_DEPTH, **filters)]
+        depth = max(FUSION_DEPTH, k)
+        lists = [self._search(query, depth, **filters), self._search(rewritten, depth, **filters)]
         best = {}
         for hits in lists:
             for h in hits:

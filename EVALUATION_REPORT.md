@@ -623,37 +623,38 @@ python3 -m eval.compare --base baseline --new rewrite_fusion_v3
 The generated results and comparisons follow.
 
 <!-- auto:results-rewrite_v3:start -->
+
 ### Results: `rewrite_v3`
 
 Strategy `rewrite` · 300 questions · 2026-12-15 01:22
 
 **Main metrics** (questions in the user's own language: paraphrase + vague + typo, n = 180)
 
-| Metric | Value | 95% interval |
-|---|:---:|:---:|
-| **Hit Rate@3** | **0.58** | 0.51 – 0.65 |
-| **MRR@10** | **0.52** | 0.45 – 0.58 |
+| Metric         |  Value   | 95% interval |
+| -------------- | :------: | :----------: |
+| **Hit Rate@3** | **0.58** | 0.51 – 0.65  |
+| **MRR@10**     | **0.52** | 0.45 – 0.58  |
 
 Natural variation: Hit Rate@3 on two random halves of the questions = 0.53 and 0.62.  
 Original kick-off set (paraphrase + vague + technique, n = 180): Hit Rate@3 = 0.69, MRR@10 = 0.62.
 
 **By question type**
 
-| Type | n | Hit@1 | Hit@3 | Hit@5 | Hit@10 | MRR@10 |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|
-| paraphrase (main) | 60 | 0.45 | 0.63 | 0.68 | 0.72 | 0.54 |
-| vague (main) | 60 | 0.40 | 0.53 | 0.62 | 0.73 | 0.50 |
-| typo (main) | 60 | 0.42 | 0.57 | 0.65 | 0.73 | 0.51 |
-| technique (check) | 60 | 0.75 | 0.90 | 0.92 | 0.95 | 0.83 |
-| exact (check) | 60 | 0.92 | 0.98 | 1.00 | 1.00 | 0.95 |
+| Type              |  n  | Hit@1 | Hit@3 | Hit@5 | Hit@10 | MRR@10 |
+| ----------------- | :-: | :---: | :---: | :---: | :----: | :----: |
+| paraphrase (main) | 60  | 0.45  | 0.63  | 0.68  |  0.72  |  0.54  |
+| vague (main)      | 60  | 0.40  | 0.53  | 0.62  |  0.73  |  0.50  |
+| typo (main)       | 60  | 0.42  | 0.57  | 0.65  |  0.73  |  0.51  |
+| technique (check) | 60  | 0.75  | 0.90  | 0.92  |  0.95  |  0.83  |
+| exact (check)     | 60  | 0.92  | 0.98  | 1.00  |  1.00  |  0.95  |
 
 **By problem difficulty** (main questions)
 
-| Rating | n | Hit@3 | MRR@10 |
-|---|:---:|:---:|:---:|
-| 1200-1500 | 60 | 0.60 | 0.53 |
-| 1600-2000 | 60 | 0.63 | 0.57 |
-| 800-1100 | 60 | 0.50 | 0.45 |
+| Rating    |  n  | Hit@3 | MRR@10 |
+| --------- | :-: | :---: | :----: |
+| 1200-1500 | 60  | 0.60  |  0.53  |
+| 1600-2000 | 60  | 0.63  |  0.57  |
+| 800-1100  | 60  | 0.50  |  0.45  |
 
 **Search time:** median 4305 ms · 95th percentile 8350 ms
 
@@ -661,36 +662,38 @@ Original kick-off set (paraphrase + vague + technique, n = 180): Hit Rate@3 = 0.
 
 **Examples of rewritten questions**
 
-| Question | Rewritten for search | Place |
-|---|---|:---:|
-| 1776H-paraphrase | Given two sorted lists of IDs representing morning and evening rankings, find the minimum number of distinct IDs that appear in both lists, assuming no member is online at the same time and lists are updated only at specific times. | 1 |
-| 1776H-vague | Given two observation sequences of members in a group chat at two different times, determine if the same member opened the chat twice and identify the order of members observed at each time. | 4 |
-| 1776H-typo | Given two sorted lists of IDs representing member rankings at morning and evening, find the minimum number of distinct members present in both lists, assuming no member is online at the same time and lists are updated only when members are active. | 1 |
-| 930A-paraphrase | Given a sequence of 50,000 node states, each initially containing one crystal, determine the total number of crystals that remain after pairwise annihilation when two or more crystals occupy the same node, focusing only on the first node's final crystal count. | 1 |
-| 930A-vague | Given a sequence of apples on a tree branch, each second one apple is removed and the branch rolls down; determine the number of apples that survive until the end of the process. | 1 |
+| Question         | Rewritten for search                                                                                                                                                                                                                                                 | Place |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---: |
+| 1776H-paraphrase | Given two sorted lists of IDs representing morning and evening rankings, find the minimum number of distinct IDs that appear in both lists, assuming no member is online at the same time and lists are updated only at specific times.                              |   1   |
+| 1776H-vague      | Given two observation sequences of members in a group chat at two different times, determine if the same member opened the chat twice and identify the order of members observed at each time.                                                                       |   4   |
+| 1776H-typo       | Given two sorted lists of IDs representing member rankings at morning and evening, find the minimum number of distinct members present in both lists, assuming no member is online at the same time and lists are updated only when members are active.              |   1   |
+| 930A-paraphrase  | Given a sequence of 50,000 node states, each initially containing one crystal, determine the total number of crystals that remain after pairwise annihilation when two or more crystals occupy the same node, focusing only on the first node's final crystal count. |   1   |
+| 930A-vague       | Given a sequence of apples on a tree branch, each second one apple is removed and the branch rolls down; determine the number of apples that survive until the end of the process.                                                                                   |   1   |
 
 **Examples of misses** (76 main questions missed the top 3; first 8 shown)
 
-| Question | Right problem | Place | Found instead (top 3) |
-|---|---|:---:|---|
-| 1776H-vague | 1776H | 4 | 807A, 1681A, 1220C |
-| 1136C-paraphrase | 1136C | >10 | 1703E, 1534A, 1863D |
-| 1136C-vague | 1136C | 7 | 1413B, 1986B, 1439A2 |
-| 1136C-typo | 1136C | 9 | 1863D, 1703E, 1534A |
-| 1553D-paraphrase | 1553D | >10 | 1688C, 1537E1, 1095A |
-| 1553D-vague | 1553D | 8 | 1005B, 1203D2, 1137B |
-| 1553D-typo | 1553D | >10 | 1688C, 1537E1, 1095A |
-| 1316B-vague | 1316B | 7 | 1616B, 1805B, 1063A |
+| Question         | Right problem | Place | Found instead (top 3) |
+| ---------------- | ------------- | :---: | --------------------- |
+| 1776H-vague      | 1776H         |   4   | 807A, 1681A, 1220C    |
+| 1136C-paraphrase | 1136C         |  >10  | 1703E, 1534A, 1863D   |
+| 1136C-vague      | 1136C         |   7   | 1413B, 1986B, 1439A2  |
+| 1136C-typo       | 1136C         |   9   | 1863D, 1703E, 1534A   |
+| 1553D-paraphrase | 1553D         |  >10  | 1688C, 1537E1, 1095A  |
+| 1553D-vague      | 1553D         |   8   | 1005B, 1203D2, 1137B  |
+| 1553D-typo       | 1553D         |  >10  | 1688C, 1537E1, 1095A  |
+| 1316B-vague      | 1316B         |   7   | 1616B, 1805B, 1063A   |
+
 <!-- auto:results-rewrite_v3:end -->
 
 <!-- auto:compare-rewrite_v3-vs-baseline:start -->
+
 ### Comparison: `rewrite_v3` vs `baseline`
 
-| Main metric | Base | New | Change | Relative | 95% interval of change |
-|---|:---:|:---:|:---:|:---:|:---:|
-| **Hit Rate@3** | 0.60 | 0.58 | -0.02 | **-4%** | -0.08 … +0.03 |
-| MRR@10 | 0.52 | 0.52 | +0.00 | +0% | -0.05 … +0.05 |
-| Hit Rate@3, original kick-off set | 0.70 | 0.69 | -0.01 | -2% | -0.06 … +0.03 |
+| Main metric                       | Base | New  | Change | Relative | 95% interval of change |
+| --------------------------------- | :--: | :--: | :----: | :------: | :--------------------: |
+| **Hit Rate@3**                    | 0.60 | 0.58 | -0.02  | **-4%**  |     -0.08 … +0.03      |
+| MRR@10                            | 0.52 | 0.52 | +0.00  |   +0%    |     -0.05 … +0.05      |
+| Hit Rate@3, original kick-off set | 0.70 | 0.69 | -0.01  |   -2%    |     -0.06 … +0.03      |
 
 Main metric = questions in the user's own language (paraphrase + vague + typo).
 
@@ -702,49 +705,51 @@ Questions moved into the top 3: **15** · moved out of the top 3: **19** (of 180
 
 **By question type (Hit Rate@3)**
 
-| Type | n | Base | New | Relative |
-|---|:---:|:---:|:---:|:---:|
-| paraphrase | 60 | 0.65 | 0.63 | -3% |
-| vague | 60 | 0.52 | 0.53 | +3% |
-| typo | 60 | 0.63 | 0.57 | -11% |
-| technique | 60 | 0.93 | 0.90 | -4% |
-| exact | 60 | 1.00 | 0.98 | -2% |
+| Type       |  n  | Base | New  | Relative |
+| ---------- | :-: | :--: | :--: | :------: |
+| paraphrase | 60  | 0.65 | 0.63 |   -3%    |
+| vague      | 60  | 0.52 | 0.53 |   +3%    |
+| typo       | 60  | 0.63 | 0.57 |   -11%   |
+| technique  | 60  | 0.93 | 0.90 |   -4%    |
+| exact      | 60  | 1.00 | 0.98 |   -2%    |
 
 **Search time p95:** 632 ms → 8350 ms
+
 <!-- auto:compare-rewrite_v3-vs-baseline:end -->
 
 <!-- auto:results-rewrite_fusion_v3:start -->
+
 ### Results: `rewrite_fusion_v3`
 
 Strategy `rewrite_fusion` · 300 questions · 2026-12-15 01:27
 
 **Main metrics** (questions in the user's own language: paraphrase + vague + typo, n = 180)
 
-| Metric | Value | 95% interval |
-|---|:---:|:---:|
-| **Hit Rate@3** | **0.57** | 0.50 – 0.64 |
-| **MRR@10** | **0.53** | 0.46 – 0.59 |
+| Metric         |  Value   | 95% interval |
+| -------------- | :------: | :----------: |
+| **Hit Rate@3** | **0.57** | 0.50 – 0.64  |
+| **MRR@10**     | **0.53** | 0.46 – 0.59  |
 
 Natural variation: Hit Rate@3 on two random halves of the questions = 0.57 and 0.58.  
 Original kick-off set (paraphrase + vague + technique, n = 180): Hit Rate@3 = 0.68, MRR@10 = 0.63.
 
 **By question type**
 
-| Type | n | Hit@1 | Hit@3 | Hit@5 | Hit@10 | MRR@10 |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|
-| paraphrase (main) | 60 | 0.43 | 0.60 | 0.68 | 0.77 | 0.54 |
-| vague (main) | 60 | 0.40 | 0.53 | 0.63 | 0.75 | 0.50 |
-| typo (main) | 60 | 0.45 | 0.58 | 0.70 | 0.78 | 0.55 |
-| technique (check) | 60 | 0.77 | 0.92 | 0.95 | 0.97 | 0.84 |
-| exact (check) | 60 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| Type              |  n  | Hit@1 | Hit@3 | Hit@5 | Hit@10 | MRR@10 |
+| ----------------- | :-: | :---: | :---: | :---: | :----: | :----: |
+| paraphrase (main) | 60  | 0.43  | 0.60  | 0.68  |  0.77  |  0.54  |
+| vague (main)      | 60  | 0.40  | 0.53  | 0.63  |  0.75  |  0.50  |
+| typo (main)       | 60  | 0.45  | 0.58  | 0.70  |  0.78  |  0.55  |
+| technique (check) | 60  | 0.77  | 0.92  | 0.95  |  0.97  |  0.84  |
+| exact (check)     | 60  | 1.00  | 1.00  | 1.00  |  1.00  |  1.00  |
 
 **By problem difficulty** (main questions)
 
-| Rating | n | Hit@3 | MRR@10 |
-|---|:---:|:---:|:---:|
-| 1200-1500 | 60 | 0.58 | 0.50 |
-| 1600-2000 | 60 | 0.62 | 0.60 |
-| 800-1100 | 60 | 0.52 | 0.49 |
+| Rating    |  n  | Hit@3 | MRR@10 |
+| --------- | :-: | :---: | :----: |
+| 1200-1500 | 60  | 0.58  |  0.50  |
+| 1600-2000 | 60  | 0.62  |  0.60  |
+| 800-1100  | 60  | 0.52  |  0.49  |
 
 **Search time:** median 4456 ms · 95th percentile 8883 ms
 
@@ -752,36 +757,38 @@ Original kick-off set (paraphrase + vague + technique, n = 180): Hit Rate@3 = 0.
 
 **Examples of rewritten questions**
 
-| Question | Rewritten for search | Place |
-|---|---|:---:|
-| 1776H-paraphrase | Given two sorted lists of IDs representing morning and evening rankings, find the minimum number of distinct IDs that appear in both lists, assuming no member is online at the same time and lists are updated only at specific times. | 1 |
-| 1776H-vague | Given two observation sequences of members in a group chat at two different times, determine if the same member opened the chat twice and identify the order of members observed at each time. | 3 |
-| 1776H-typo | Given two sorted lists of IDs representing member rankings at morning and evening, find the minimum number of distinct members present in both lists, assuming no member is online at the same time and lists are updated only when members are active. | 1 |
-| 930A-paraphrase | Given a sequence of 50,000 node states, each initially containing one crystal, determine the total number of crystals that remain after pairwise annihilation when two or more crystals occupy the same node, focusing only on the first node's final crystal count. | 1 |
-| 930A-vague | Given a sequence of apples on a tree branch, each second one apple is removed and the branch rolls down; determine the number of apples that survive until the end of the process. | 7 |
+| Question         | Rewritten for search                                                                                                                                                                                                                                                 | Place |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---: |
+| 1776H-paraphrase | Given two sorted lists of IDs representing morning and evening rankings, find the minimum number of distinct IDs that appear in both lists, assuming no member is online at the same time and lists are updated only at specific times.                              |   1   |
+| 1776H-vague      | Given two observation sequences of members in a group chat at two different times, determine if the same member opened the chat twice and identify the order of members observed at each time.                                                                       |   3   |
+| 1776H-typo       | Given two sorted lists of IDs representing member rankings at morning and evening, find the minimum number of distinct members present in both lists, assuming no member is online at the same time and lists are updated only when members are active.              |   1   |
+| 930A-paraphrase  | Given a sequence of 50,000 node states, each initially containing one crystal, determine the total number of crystals that remain after pairwise annihilation when two or more crystals occupy the same node, focusing only on the first node's final crystal count. |   1   |
+| 930A-vague       | Given a sequence of apples on a tree branch, each second one apple is removed and the branch rolls down; determine the number of apples that survive until the end of the process.                                                                                   |   7   |
 
 **Examples of misses** (77 main questions missed the top 3; first 8 shown)
 
-| Question | Right problem | Place | Found instead (top 3) |
-|---|---|:---:|---|
-| 930A-vague | 930A | 7 | 1910C, 1428B, 1932E |
-| 1136C-paraphrase | 1136C | 10 | 1703E, 1534A, 1863D |
-| 1136C-vague | 1136C | 8 | 1413B, 1986B, 1439A2 |
-| 1136C-typo | 1136C | >10 | 1703E, 1863D, 1534A |
-| 1553D-paraphrase | 1553D | >10 | 1579A, 1397A, 1688C |
-| 1553D-vague | 1553D | 4 | 1137B, 1203D2, 825D |
-| 1553D-typo | 1553D | >10 | 1579A, 1397A, 1688C |
-| 1379B-typo | 1379B | 5 | 1511B, 1790B, 932B |
+| Question         | Right problem | Place | Found instead (top 3) |
+| ---------------- | ------------- | :---: | --------------------- |
+| 930A-vague       | 930A          |   7   | 1910C, 1428B, 1932E   |
+| 1136C-paraphrase | 1136C         |  10   | 1703E, 1534A, 1863D   |
+| 1136C-vague      | 1136C         |   8   | 1413B, 1986B, 1439A2  |
+| 1136C-typo       | 1136C         |  >10  | 1703E, 1863D, 1534A   |
+| 1553D-paraphrase | 1553D         |  >10  | 1579A, 1397A, 1688C   |
+| 1553D-vague      | 1553D         |   4   | 1137B, 1203D2, 825D   |
+| 1553D-typo       | 1553D         |  >10  | 1579A, 1397A, 1688C   |
+| 1379B-typo       | 1379B         |   5   | 1511B, 1790B, 932B    |
+
 <!-- auto:results-rewrite_fusion_v3:end -->
 
 <!-- auto:compare-rewrite_fusion_v3-vs-baseline:start -->
+
 ### Comparison: `rewrite_fusion_v3` vs `baseline`
 
-| Main metric | Base | New | Change | Relative | 95% interval of change |
-|---|:---:|:---:|:---:|:---:|:---:|
-| **Hit Rate@3** | 0.60 | 0.57 | -0.03 | **-5%** | -0.08 … +0.02 |
-| MRR@10 | 0.52 | 0.53 | +0.01 | +2% | -0.03 … +0.04 |
-| Hit Rate@3, original kick-off set | 0.70 | 0.68 | -0.02 | -2% | -0.06 … +0.02 |
+| Main metric                       | Base | New  | Change | Relative | 95% interval of change |
+| --------------------------------- | :--: | :--: | :----: | :------: | :--------------------: |
+| **Hit Rate@3**                    | 0.60 | 0.57 | -0.03  | **-5%**  |     -0.08 … +0.02      |
+| MRR@10                            | 0.52 | 0.53 | +0.01  |   +2%    |     -0.03 … +0.04      |
+| Hit Rate@3, original kick-off set | 0.70 | 0.68 | -0.02  |   -2%    |     -0.06 … +0.02      |
 
 Main metric = questions in the user's own language (paraphrase + vague + typo).
 
@@ -793,16 +800,108 @@ Questions moved into the top 3: **9** · moved out of the top 3: **14** (of 180)
 
 **By question type (Hit Rate@3)**
 
-| Type | n | Base | New | Relative |
-|---|:---:|:---:|:---:|:---:|
-| paraphrase | 60 | 0.65 | 0.60 | -8% |
-| vague | 60 | 0.52 | 0.53 | +3% |
-| typo | 60 | 0.63 | 0.58 | -8% |
-| technique | 60 | 0.93 | 0.92 | -2% |
-| exact | 60 | 1.00 | 1.00 | +0% |
+| Type       |  n  | Base | New  | Relative |
+| ---------- | :-: | :--: | :--: | :------: |
+| paraphrase | 60  | 0.65 | 0.60 |   -8%    |
+| vague      | 60  | 0.52 | 0.53 |   +3%    |
+| typo       | 60  | 0.63 | 0.58 |   -8%    |
+| technique  | 60  | 0.93 | 0.92 |   -2%    |
+| exact      | 60  | 1.00 | 1.00 |   +0%    |
 
 **Search time p95:** 632 ms → 8883 ms
+
 <!-- auto:compare-rewrite_fusion_v3-vs-baseline:end -->
+
+### 3.4 Why query rewriting did not help
+
+**Result of iteration 2.** The rewriter now works technically: all 300 rewrites passed the check,
+at ~3.8 s each. But neither variant improved search:
+
+| Version             | Hit Rate@3 (main) | Change | 95% interval of change |
+| ------------------- | :---------------: | :----: | :--------------------: |
+| baseline            |       0.60        |        |                        |
+| `rewrite_v3`        |       0.58        |  −4%   |     −0.08 … +0.03      |
+| `rewrite_fusion_v3` |       0.57        |  −5%   |     −0.08 … +0.02      |
+
+Both changes are within normal variation, so there is **no reliable effect**.
+
+**Question-by-question analysis** (baseline vs `rewrite_v3`, main questions)
+
+| Type       | Found by both | Only by baseline | Only by rewrite | Found by either (top 3) | Found by either (top 10) |
+| ---------- | :-----------: | :--------------: | :-------------: | :---------------------: | :----------------------: |
+| paraphrase |      33       |        6         |        5        |          0.73           |           0.82           |
+| vague      |      27       |        4         |        5        |          0.60           |           0.75           |
+| typo       |      29       |        9         |        5        |          0.72           |           0.85           |
+| **all**    |               |                  |                 |        **0.68**         |         **0.81**         |
+
+**Why**
+
+1. **Rewriting finds mostly the same problems** as the original question. Even a perfect choice
+   between the two lists would reach only **0.68** (+13%), so this direction cannot reach +30%.
+   This is why fusion did not help either: there is little new for it to add.
+2. **The rewrites lose information.** A 4B model reading a _retold_ story often guesses the task
+   slightly wrong (e.g. _"find the minimum number of distinct IDs that appear in both lists"_, which
+   is not the real task). The test's technique questions were written from the **original**
+   statement, which is why they score 0.93. The hypothesis was right about the _form_ (task
+   descriptions are found easily), but a small model cannot reliably recover the task from a
+   disguised story.
+3. **Typo questions got worse (−11%).** The rewriter fixes spelling, but it also changes words that
+   the original question shared with the statement.
+4. **Cost:** search time grew from 0.6 s to ~8 s (p95) because of the LLM call.
+
+**Key observation for the next step.** With either method the right problem is in the **top 10
+for 81%** of questions, but in the **top 3 for only 60%**. The problem is mostly **ranking**, not
+finding: the right statement is usually close, but ranked below generic problems with similar
+vocabulary (as seen in the pilot, 2.1).
+
+### 3.5 Iteration 3: cross-encoder reranking
+
+**Choice.** Keep the fast vector search, but take a **wider list of candidates (top 30)** and
+**re-order** them with a **cross-encoder** model. Return the new top 3.
+
+**Why this one**
+
+- 3.4 shows the right problem is usually already among the candidates, just ranked too low.
+  Reranking targets exactly that.
+- The vector search turns the question and each statement into vectors **separately** and compares
+  them. A cross-encoder reads the question **and** one full statement **together**, so it can see
+  that two different stories ("dogs and a kennel" vs. "mice and a hole") describe the same
+  sequence of operations and the same goal. This is a qualitatively different, more precise way to
+  judge relevance.
+- It does not depend on an LLM rewriting the question, so the information loss from 3.4 does not
+  apply: the reranker reads the user's original words.
+
+**Upper limit first.** A reranker can only re-order the candidates it receives. Before building
+it, I measure how often the right problem is among the top 10 / 20 / 30 / 50 candidates
+(`eval/candidate_recall.py`). That number is the best result reranking can reach.
+
+**Approach** (`core/reranker.py`, `core/retriever.py`)
+
+1. Vector search returns the top 30 statements (one per problem).
+2. The cross-encoder `BAAI/bge-reranker-v2-m3` (free, local, Apache 2.0) scores each pair
+   _(user's original question, statement)_.
+3. The candidates are sorted by that score, and the top 3 go to the hint generator.
+4. Two variants:
+   - **`rerank`**: candidates from the original question only (no LLM, faster);
+   - **`rewrite_fusion_rerank`**: candidates from the original + rewritten question
+     (more candidates, but includes the LLM time).
+
+**Cost.** The cross-encoder reads 30 statements per question. Expected ~1–4 s on a laptop, without
+any LLM call for `rerank`.
+
+**In the app:** `RAG_RERANK=true` in `.env` (optionally `RAG_RERANK_DEPTH=30`).
+
+**Commands**
+
+```bash
+python3 -m eval.candidate_recall
+python3 -m eval.run_eval --strategy rerank
+python3 -m eval.compare --base baseline --new rerank
+python3 -m eval.run_eval --strategy rewrite_fusion_rerank
+python3 -m eval.compare --base baseline --new rewrite_fusion_rerank
+```
+
+The generated results and comparisons follow.
 
 ## Part 4. Conclusions
 

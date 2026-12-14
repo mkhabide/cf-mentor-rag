@@ -72,7 +72,7 @@ class RAGPipeline:
             sources=sources,
             debug={
                 "use_rag": use_rag,
-                "retrieval_mode": self.retriever.mode,
+                "retrieval_mode": self.retriever.mode + (" + rerank" if self.retriever.reranker else ""),
                 "rewritten_query": rewritten,
                 "retrieval_s": round(t1 - t0, 2),
                 "llm_s": round(t2 - t1, 2),
@@ -88,7 +88,7 @@ class RAGPipeline:
 def build_pipeline() -> RAGPipeline:
     """Create the default pipeline: Qwen3 embeddings + Qdrant + local Ollama LLM.
     Optional .env overrides: QDRANT_URL, QDRANT_COLLECTION, RAG_TOP_K, RAG_MIN_SCORE,
-    RAG_RETRIEVAL_MODE (dense | rewrite | rewrite_fusion)."""
+    RAG_RETRIEVAL_MODE (dense | rewrite | rewrite_fusion), RAG_RERANK (true | false), RAG_RERANK_DEPTH."""
     from core.embeddings import QwenEmbedder
     from core.llm import OllamaLLM          # also loads .env
     from core.query_rewriter import QueryRewriter, make_rewrite_llm
@@ -96,6 +96,10 @@ def build_pipeline() -> RAGPipeline:
 
     llm = OllamaLLM()
     mode = os.getenv("RAG_RETRIEVAL_MODE", "dense")
+    reranker = None
+    if os.getenv("RAG_RERANK", "false").lower() in ("1", "true", "yes"):
+        from core.reranker import CrossEncoderReranker
+        reranker = CrossEncoderReranker()
 
     embedder = QwenEmbedder()
     store = QdrantStore(
@@ -110,5 +114,7 @@ def build_pipeline() -> RAGPipeline:
         min_score=float(os.getenv("RAG_MIN_SCORE", "0.25")),
         rewriter=QueryRewriter(make_rewrite_llm()) if mode != "dense" else None,
         mode=mode,
+        reranker=reranker,
+        rerank_depth=int(os.getenv("RAG_RERANK_DEPTH", "30")),
     )
     return RAGPipeline(retriever, llm)
