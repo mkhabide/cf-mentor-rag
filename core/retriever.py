@@ -6,8 +6,8 @@ Modes:
     rewrite          an LLM rewrites the text into a story-free task description, search with it
     rewrite_fusion   search with BOTH the original and the rewritten text, merge with RRF
 
-Optional for every mode: a cross-encoder reranker re-orders the top candidates, or (rerank_fusion)
-its order is merged with the vector-search order.
+Optional for every mode: a cross-encoder reranker re-orders the top candidates, or its result is
+combined with the vector search: by order (rerank_fusion="rrf") or by score (rerank_fusion="score").
 """
 
 from __future__ import annotations
@@ -17,6 +17,14 @@ from dataclasses import dataclass, field
 from core.query_rewriter import rrf_fuse
 
 MODES = ("dense", "rewrite", "rewrite_fusion")
+
+
+def _zscores(values: list[float]) -> list[float]:
+    """Standardize scores over the candidate list: (x - mean) / std."""
+    n = len(values)
+    mean = sum(values) / n
+    std = (sum((v - mean) ** 2 for v in values) / n) ** 0.5 or 1.0
+    return [(v - mean) / std for v in values]
 FUSION_DEPTH = 20   # results taken from each list before fusion
 
 
@@ -45,7 +53,7 @@ class RetrievalResult:
 class Retriever:
     def __init__(self, embedder, store, top_k: int = 3, min_score: float = 0.25,
                  rewriter=None, mode: str = "dense", reranker=None, rerank_depth: int = 30,
-                 rerank_fusion: bool = False):
+                 rerank_fusion: bool | str = False):
         if mode not in MODES:
             raise ValueError(f"mode must be one of {MODES}")
         if mode != "dense" and rewriter is None:
@@ -58,7 +66,11 @@ class Retriever:
         self.mode = mode
         self.reranker = reranker          # optional cross-encoder: re-orders the top candidates
         self.rerank_depth = rerank_depth  # how many candidates the reranker reads
-        self.rerank_fusion = rerank_fusion  # combine vector-search order and reranker order (RRF)
+        # how to combine the vector search and the reranker:
+        #   False   -> reranker order only (iteration 3)
+        #   "rrf"   -> merge the two ORDERS with Reciprocal Rank Fusion (iteration 4); True = "rrf"
+        #   "score" -> merge the two SCORES: standardize each over the candidates, equal weights (iteration 5)
+        self.rerank_fusion = "rrf" if rerank_fusion is True else rerank_fusion
 
     def _search(self, text: str, k: int, **filters):
         return self.store.search_statements(self.embedder.embed_query(text), k=k, **filters)
@@ -76,8 +88,17 @@ class Retriever:
         # iteration 4: the vector search and the cross-encoder are good at different questions
         # (long stories vs. short descriptions), so their two orders are merged with RRF
         by_id = {h.payload["problem_id"]: h for h in hits}
-        order = rrf_fuse([[h.payload["problem_id"] for h in hits],
-                          [h.payload["problem_id"] for h in reranked]])
+        if self.rerank_fusion == "score":
+            # keeps HOW confident each model is, not only the order (iteration 5)
+            cos = _zscores([h.score for h in hits])
+            ce = _zscores([h.payload["rerank_score"] for h in hits])
+            combined = {h.payload["problem_id"]: 0.5 * a + 0.5 * b for h, a, b in zip(hits, cos, ce)}
+            for h in hits:
+                h.payload["fusion_score"] = combined[h.payload["problem_id"]]
+            order = sorted(combined, key=combined.get, reverse=True)
+        else:
+            order = rrf_fuse([[h.payload["problem_id"] for h in hits],
+                              [h.payload["problem_id"] for h in reranked]])
         return [by_id[pid] for pid in order[:k]], rewritten
 
     def _candidates(self, query: str, k: int, **filters):

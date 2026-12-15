@@ -1072,62 +1072,65 @@ python3 -m eval.compare --base baseline --new rerank_fusion
 The generated results and comparisons follow.
 
 <!-- auto:results-rerank_fusion:start -->
+
 ### Results: `rerank_fusion`
 
 Strategy `rerank_fusion` · 300 questions · 2026-12-15 15:53
 
 **Main metrics** (questions in the user's own language: paraphrase + vague + typo, n = 180)
 
-| Metric | Value | 95% interval |
-|---|:---:|:---:|
-| **Hit Rate@3** | **0.72** | 0.65 – 0.78 |
-| **MRR@10** | **0.64** | 0.58 – 0.70 |
+| Metric         |  Value   | 95% interval |
+| -------------- | :------: | :----------: |
+| **Hit Rate@3** | **0.72** | 0.65 – 0.78  |
+| **MRR@10**     | **0.64** | 0.58 – 0.70  |
 
 Natural variation: Hit Rate@3 on two random halves of the questions = 0.74 and 0.69.  
 Original kick-off set (paraphrase + vague + technique, n = 180): Hit Rate@3 = 0.81, MRR@10 = 0.74.
 
 **By question type**
 
-| Type | n | Hit@1 | Hit@3 | Hit@5 | Hit@10 | MRR@10 |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|
-| paraphrase (main) | 60 | 0.57 | 0.75 | 0.82 | 0.88 | 0.67 |
-| vague (main) | 60 | 0.55 | 0.70 | 0.75 | 0.77 | 0.63 |
-| typo (main) | 60 | 0.52 | 0.70 | 0.77 | 0.85 | 0.63 |
-| technique (check) | 60 | 0.88 | 0.97 | 0.97 | 0.97 | 0.92 |
-| exact (check) | 60 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| Type              |  n  | Hit@1 | Hit@3 | Hit@5 | Hit@10 | MRR@10 |
+| ----------------- | :-: | :---: | :---: | :---: | :----: | :----: |
+| paraphrase (main) | 60  | 0.57  | 0.75  | 0.82  |  0.88  |  0.67  |
+| vague (main)      | 60  | 0.55  | 0.70  | 0.75  |  0.77  |  0.63  |
+| typo (main)       | 60  | 0.52  | 0.70  | 0.77  |  0.85  |  0.63  |
+| technique (check) | 60  | 0.88  | 0.97  | 0.97  |  0.97  |  0.92  |
+| exact (check)     | 60  | 1.00  | 1.00  | 1.00  |  1.00  |  1.00  |
 
 **By problem difficulty** (main questions)
 
-| Rating | n | Hit@3 | MRR@10 |
-|---|:---:|:---:|:---:|
-| 1200-1500 | 60 | 0.73 | 0.68 |
-| 1600-2000 | 60 | 0.78 | 0.68 |
-| 800-1100 | 60 | 0.63 | 0.57 |
+| Rating    |  n  | Hit@3 | MRR@10 |
+| --------- | :-: | :---: | :----: |
+| 1200-1500 | 60  | 0.73  |  0.68  |
+| 1600-2000 | 60  | 0.78  |  0.68  |
+| 800-1100  | 60  | 0.63  |  0.57  |
 
 **Search time:** median 14138 ms · 95th percentile 22655 ms
 
 **Examples of misses** (51 main questions missed the top 3; first 8 shown)
 
-| Question | Right problem | Place | Found instead (top 3) |
-|---|---|:---:|---|
-| 930A-vague | 930A | >10 | 1932E, 1370C, 1910C |
-| 1136C-vague | 1136C | 4 | 1986B, 1980E, 1881C |
-| 1136C-typo | 1136C | 9 | 1534A, 1863D, 1772B |
-| 1553D-paraphrase | 1553D | 5 | 834B, 1397A, 722B |
-| 1316B-typo | 1316B | 5 | 1616B, 1805B, 1844D |
-| 1560D-paraphrase | 1560D | >10 | 1791C, 1573A, 713A |
-| 1560D-typo | 1560D | >10 | 1791C, 1202B, 1573A |
-| 964B-vague | 964B | >10 | 1468D, 1315B, 1730A |
+| Question         | Right problem | Place | Found instead (top 3) |
+| ---------------- | ------------- | :---: | --------------------- |
+| 930A-vague       | 930A          |  >10  | 1932E, 1370C, 1910C   |
+| 1136C-vague      | 1136C         |   4   | 1986B, 1980E, 1881C   |
+| 1136C-typo       | 1136C         |   9   | 1534A, 1863D, 1772B   |
+| 1553D-paraphrase | 1553D         |   5   | 834B, 1397A, 722B     |
+| 1316B-typo       | 1316B         |   5   | 1616B, 1805B, 1844D   |
+| 1560D-paraphrase | 1560D         |  >10  | 1791C, 1573A, 713A    |
+| 1560D-typo       | 1560D         |  >10  | 1791C, 1202B, 1573A   |
+| 964B-vague       | 964B          |  >10  | 1468D, 1315B, 1730A   |
+
 <!-- auto:results-rerank_fusion:end -->
 
 <!-- auto:compare-rerank_fusion-vs-baseline:start -->
+
 ### Comparison: `rerank_fusion` vs `baseline`
 
-| Main metric | Base | New | Change | Relative | 95% interval of change |
-|---|:---:|:---:|:---:|:---:|:---:|
-| **Hit Rate@3** | 0.60 | 0.72 | +0.12 | **+19%** | +0.06 … +0.18 |
-| MRR@10 | 0.52 | 0.64 | +0.12 | +24% | +0.08 … +0.17 |
-| Hit Rate@3, original kick-off set | 0.70 | 0.81 | +0.11 | +15% | +0.06 … +0.16 |
+| Main metric                       | Base | New  | Change | Relative | 95% interval of change |
+| --------------------------------- | :--: | :--: | :----: | :------: | :--------------------: |
+| **Hit Rate@3**                    | 0.60 | 0.72 | +0.12  | **+19%** |     +0.06 … +0.18      |
+| MRR@10                            | 0.52 | 0.64 | +0.12  |   +24%   |     +0.08 … +0.17      |
+| Hit Rate@3, original kick-off set | 0.70 | 0.81 | +0.11  |   +15%   |     +0.06 … +0.16      |
 
 Main metric = questions in the user's own language (paraphrase + vague + typo).
 
@@ -1139,17 +1142,270 @@ Questions moved into the top 3: **27** · moved out of the top 3: **6** (of 180)
 
 **By question type (Hit Rate@3)**
 
-| Type | n | Base | New | Relative |
-|---|:---:|:---:|:---:|:---:|
-| paraphrase | 60 | 0.65 | 0.75 | +15% |
-| vague | 60 | 0.52 | 0.70 | +35% |
-| typo | 60 | 0.63 | 0.70 | +11% |
-| technique | 60 | 0.93 | 0.97 | +4% |
-| exact | 60 | 1.00 | 1.00 | +0% |
+| Type       |  n  | Base | New  | Relative |
+| ---------- | :-: | :--: | :--: | :------: |
+| paraphrase | 60  | 0.65 | 0.75 |   +15%   |
+| vague      | 60  | 0.52 | 0.70 |   +35%   |
+| typo       | 60  | 0.63 | 0.70 |   +11%   |
+| technique  | 60  | 0.93 | 0.97 |   +4%    |
+| exact      | 60  | 1.00 | 1.00 |   +0%    |
 
 **Search time p95:** 632 ms → 22655 ms
+
 <!-- auto:compare-rerank_fusion-vs-baseline:end -->
+
+### 3.8 What combining by rank showed
+
+**Result of iteration 4 (`rerank_fusion`).** Hit Rate@3 **0.60 → 0.72 (+19%)**, 95% interval of the
+change **+0.06 … +0.18**, so this is the **first reliable improvement**: 27 questions moved into the
+top 3, 6 moved out. Every question type improved (paraphrase 0.65 → 0.75, vague 0.52 → 0.70,
+typo 0.63 → 0.70), and the checks did not get worse (technique 0.97, exact 1.00). MRR@10 also
+improved reliably (+24%). It is still below the goal (0.78).
+
+**Headroom.** The right problem is among the 30 candidates for 86% of the questions, but in the top 3
+for 72%. So the remaining loss is in **how the two signals are combined**.
+
+**Why rank fusion leaves gain on the table.** RRF uses only the _positions_ in the two lists. If the
+cross-encoder is very sure about one candidate (a big score gap) or barely prefers it (a tiny gap),
+RRF treats both cases the same. The scores contain this confidence; the ranks do not.
+
+To study this without re-running the slow cross-encoder for every idea, I exported the 30
+candidates of every question with both scores (`eval/dump_candidates.py`, scores taken from the
+cache) and compared combinations offline (`eval/fusion_analysis.py`).
+
+### 3.9 Iteration 5: combining the two scores
+
+**Choice.** For each question, **standardize** both scores over its 30 candidates (z-score: how far a
+candidate is above or below the average candidate, in standard deviations) and add them with
+**equal weights**. The 3 candidates with the highest sum go to the hint generator.
+
+**Offline comparison** (`eval/fusion_analysis.py`, main questions, Hit Rate@3 by the weight of the
+cross-encoder; 0 = vector search only, 1 = cross-encoder only)
+
+| Weight of cross-encoder    | 0.0  | 0.2  | 0.3  | 0.4  | **0.5**  | 0.6  | 0.7  | 0.8  | 1.0  |
+| -------------------------- | ---- | ---- | ---- | ---- | -------- | ---- | ---- | ---- | ---- |
+| RRF (k = 60)               | 0.60 | 0.66 | 0.67 | 0.68 | 0.72     | 0.70 | 0.69 | 0.72 | 0.66 |
+| **score fusion (z-score)** | 0.60 | 0.71 | 0.77 | 0.77 | **0.78** | 0.77 | 0.77 | 0.71 | 0.66 |
+
+**Why this is not tuned to the test set**
+
+1. **No fitted parameter.** Equal weights (0.5) is the natural default, the same choice as the
+   untuned RRF in iteration 4.
+2. **Not a knife-edge.** Any weight from 0.3 to 0.7 gives 0.77–0.78.
+3. **The scaling method does not matter.** Min-max scaling instead of z-score gives the same 0.78.
+4. **Cross-validation.** The weight was chosen on one half of the problems and measured on the other,
+   unseen half (split by problem, repeated 20 times):
+
+   | Family           | Out-of-sample Hit Rate@3 (mean, min – max) |
+   | ---------------- | :----------------------------------------: |
+   | RRF, k = 60      |             0.70 (0.67 – 0.72)             |
+   | RRF, k = 10      |             0.71 (0.69 – 0.73)             |
+   | **score fusion** |           **0.77 (0.75 – 0.78)**           |
+
+   So the realistic out-of-sample estimate is **about 0.77 (+28%)**, and score fusion beats rank
+   fusion in every repeat.
+
+**By question type** (vector only / RRF / score fusion): paraphrase 0.65 / 0.75 / **0.82**,
+vague 0.52 / 0.70 / **0.77**, typo 0.63 / 0.70 / **0.77**, technique 0.93 / 0.97 / 0.97,
+exact 1.00 / 1.00 / 1.00.
+
+**Speed vs. quality** (number of candidates the cross-encoder reads): 10 → 0.71, 20 → 0.75,
+**30 → 0.78**. Fewer candidates make search faster, at a cost in quality.
+
+**Approach** (`core/retriever.py`): same candidates and cross-encoder as iterations 3–4; only the
+combination step changes (`rerank_fusion="score"`). The implementation was checked against the
+offline analysis on the exported candidates: it gives exactly 0.656 / 0.717 / 0.783 for reranker
+only / RRF / score fusion.
+
+**In the app:** `RAG_RERANK=true` and `RAG_RERANK_FUSION=score` in `.env`.
+
+**Commands** (fast: the cross-encoder scores come from the cache)
+
+```bash
+python3 -m eval.fusion_analysis
+python3 -m eval.run_eval --strategy rerank_score_fusion
+python3 -m eval.compare --base baseline --new rerank_score_fusion
+```
+
+The generated results and comparisons follow.
+
+<!-- auto:results-rerank_score_fusion:start -->
+
+### Results: `rerank_score_fusion`
+
+Strategy `rerank_score_fusion` · 300 questions · 2026-12-15 16:11
+
+**Main metrics** (questions in the user's own language: paraphrase + vague + typo, n = 180)
+
+| Metric         |  Value   | 95% interval |
+| -------------- | :------: | :----------: |
+| **Hit Rate@3** | **0.78** | 0.72 – 0.84  |
+| **MRR@10**     | **0.69** | 0.64 – 0.75  |
+
+Natural variation: Hit Rate@3 on two random halves of the questions = 0.82 and 0.74.  
+Original kick-off set (paraphrase + vague + technique, n = 180): Hit Rate@3 = 0.85, MRR@10 = 0.78.
+
+**By question type**
+
+| Type              |  n  | Hit@1 | Hit@3 | Hit@5 | Hit@10 | MRR@10 |
+| ----------------- | :-: | :---: | :---: | :---: | :----: | :----: |
+| paraphrase (main) | 60  | 0.55  | 0.82  | 0.87  |  0.88  |  0.68  |
+| vague (main)      | 60  | 0.73  | 0.77  | 0.77  |  0.78  |  0.75  |
+| typo (main)       | 60  | 0.53  | 0.77  | 0.80  |  0.83  |  0.65  |
+| technique (check) | 60  | 0.87  | 0.97  | 0.97  |  0.97  |  0.92  |
+| exact (check)     | 60  | 0.98  | 1.00  | 1.00  |  1.00  |  0.99  |
+
+**By problem difficulty** (main questions)
+
+| Rating    |  n  | Hit@3 | MRR@10 |
+| --------- | :-: | :---: | :----: |
+| 1200-1500 | 60  | 0.80  |  0.66  |
+| 1600-2000 | 60  | 0.82  |  0.76  |
+| 800-1100  | 60  | 0.73  |  0.67  |
+
+**Search time:** median 14078 ms · 95th percentile 22467 ms
+
+**Examples of misses** (39 main questions missed the top 3; first 8 shown)
+
+| Question         | Right problem | Place | Found instead (top 3) |
+| ---------------- | ------------- | :---: | --------------------- |
+| 930A-vague       | 930A          |  >10  | 1910C, 1669G, 1932E   |
+| 1136C-typo       | 1136C         |  >10  | 1772B, 1534A, 1863D   |
+| 1553D-paraphrase | 1553D         |   4   | 834B, 1800E2, 722B    |
+| 1316B-typo       | 1316B         |   4   | 1821C, 1616B, 1799C   |
+| 1560D-paraphrase | 1560D         |  >10  | 1159A, 1107D, 713A    |
+| 1560D-typo       | 1560D         |  >10  | 1202B, 1107D, 1791C   |
+| 964B-vague       | 964B          |  >10  | 1227D2, 756B, 1421D   |
+| 954B-paraphrase  | 954B          |  >10  | 1746B, 1553C, 996A    |
+
+<!-- auto:results-rerank_score_fusion:end -->
+
+<!-- auto:compare-rerank_score_fusion-vs-baseline:start -->
+
+### Comparison: `rerank_score_fusion` vs `baseline`
+
+| Main metric                       | Base | New  | Change | Relative | 95% interval of change |
+| --------------------------------- | :--: | :--: | :----: | :------: | :--------------------: |
+| **Hit Rate@3**                    | 0.60 | 0.78 | +0.18  | **+31%** |     +0.12 … +0.24      |
+| MRR@10                            | 0.52 | 0.69 | +0.18  |   +34%   |     +0.12 … +0.24      |
+| Hit Rate@3, original kick-off set | 0.70 | 0.85 | +0.15  |   +21%   |     +0.09 … +0.21      |
+
+Main metric = questions in the user's own language (paraphrase + vague + typo).
+
+Relative gain of Hit Rate@3, 95% interval: +19% … +44%. Share of bootstrap samples with no gain: 0.000.
+
+Questions moved into the top 3: **36** · moved out of the top 3: **3** (of 180).
+
+✅ **Goal reached**: gain ≥ +30% and larger than natural variation.
+
+**By question type (Hit Rate@3)**
+
+| Type       |  n  | Base | New  | Relative |
+| ---------- | :-: | :--: | :--: | :------: |
+| paraphrase | 60  | 0.65 | 0.82 |   +26%   |
+| vague      | 60  | 0.52 | 0.77 |   +48%   |
+| typo       | 60  | 0.63 | 0.77 |   +21%   |
+| technique  | 60  | 0.93 | 0.97 |   +4%    |
+| exact      | 60  | 1.00 | 1.00 |   +0%    |
+
+**Search time p95:** 632 ms → 22467 ms
+
+<!-- auto:compare-rerank_score_fusion-vs-baseline:end -->
 
 ## Part 4. Conclusions
 
-_Written at the end._
+### 4.1 Summary of all iterations
+
+Main metric: **Hit Rate@3 on questions in the user's own language** (paraphrase + vague + typo,
+180 questions). Baseline **0.60**, goal **≥ 0.78 (+30%)**.
+
+| #     | Version                   | What changed                                       | Hit Rate@3 |  Change  | Reliable? | Search time (p50) |
+| ----- | ------------------------- | -------------------------------------------------- | :--------: | :------: | :-------: | :---------------: |
+| –     | `baseline`                | vector search over statements                      |    0.60    |          |           |       0.2 s       |
+| 1     | `rewrite`                 | LLM rewrites the question (broken: reasoning text) |    0.44    |   −27%   |   worse   |       12 s        |
+| 2     | `rewrite_v3`              | rewriting fixed (non-thinking model, validation)   |    0.58    |   −4%    |    no     |       4.3 s       |
+| 2     | `rewrite_fusion_v3`       | original + rewritten question, RRF                 |    0.57    |   −5%    |    no     |       4.5 s       |
+| 3     | `rerank`                  | cross-encoder re-orders the top 30                 |    0.66    |   +9%    |    no     |       17 s        |
+| 4     | `rerank_fusion`           | vector order + cross-encoder order, RRF            |    0.72    |   +19%   |    ✅     |       14 s        |
+| **5** | **`rerank_score_fusion`** | **standardized scores, equal weights**             |  **0.78**  | **+31%** |    ✅     |       14 s        |
+
+**Final result (iteration 5 vs. baseline, same 180 questions)**
+
+| Metric                            | Baseline |  Final   | Relative | 95% interval of the change |
+| --------------------------------- | :------: | :------: | :------: | :------------------------: |
+| **Hit Rate@3** (main)             |   0.60   | **0.78** | **+31%** |       +0.12 … +0.24        |
+| MRR@10 (main)                     |   0.52   |   0.69   |   +34%   |       +0.12 … +0.24        |
+| Hit Rate@3, original kick-off set |   0.70   |   0.85   |   +21%   |       +0.09 … +0.21        |
+
+- 36 questions moved into the top 3, 3 moved out. In no bootstrap sample was there no gain.
+- Every main question type improved: vague **+48%** (0.52 → 0.77), paraphrase +26% (0.65 → 0.82),
+  typo +21% (0.63 → 0.77).
+- The checks did not get worse: technique 0.93 → 0.97, exact 1.00 → 1.00.
+
+### 4.2 Was the goal reached?
+
+**Yes, by the criterion set in 1.7:** the relative gain is **+31% (≥ +30%)**, and the whole 95% interval
+of the change (+0.12 … +0.24) is above zero, so the gain is far larger than natural variation.
+MRR@10, the second metric, also improved by +34%.
+
+**How firm the +30% is, stated honestly:**
+
+- The 95% interval of the _relative_ gain is +19% … +44%. The improvement is certainly real, but with
+  180 questions the exact size cannot be pinned down more precisely than that.
+- The final combination was found after four iterations on the same test set. To check for
+  over-fitting, it uses **no fitted parameter** (equal weights), its result is stable for any weight
+  from 0.3 to 0.7, and 2-fold cross-validation by problem gives **0.77 (+28%)** on unseen halves.
+  The realistic expectation on new questions is therefore **about +28–31%**: at the goal, not far
+  above it.
+
+### 4.3 What I learned
+
+1. **Measure before choosing.** The kick-off hypothesis (technique questions are the weak spot) was
+   wrong (2.3). Without the full baseline I would have optimised a case that already worked (0.93).
+2. **Check every LLM step before trusting a run.** Iteration 1 failed only because the model returned
+   its reasoning instead of an answer. One look at a few outputs would have caught it; that check
+   then caught the second problem (a thinking-only model) after 3 rewrites instead of 300.
+3. **A small LLM cannot reliably recover the task from a disguised story.** Rewriting kept the
+   form but lost information, so it found mostly the same problems (3.4).
+4. **The bottleneck was ranking, not finding.** The right problem was already among the top 30
+   candidates for 86% of questions (3.6). Measuring this upper limit first showed that reranking
+   could reach the goal.
+5. **Different models are right on different questions.** The cross-encoder is much better on short
+   vague questions (+45%), the vector search on long stories. Combining them beats both.
+6. **Combine scores, not only ranks.** Rank fusion loses how confident each model is. Adding
+   standardized scores raised Hit Rate@3 from 0.72 to 0.78 with the same models and candidates (3.9).
+
+### 4.4 Costs and limitations
+
+- **Speed.** The cross-encoder reads 30 statements per question: search takes **~14 s (median)**
+  instead of 0.2 s on the MacBook Air CPU, which breaks the 2 s search-time check from 1.4. The
+  user waits for the hint anyway (10–60 s with the local LLM), but it is a noticeable delay.
+  Options, measured offline (3.9): **20 candidates → 0.75 (+25%)** at about two thirds of the time,
+  10 candidates → 0.71. On a GPU the same model would be much faster (not measured here).
+- **Test set.** 60 problems, 300 questions, written by one LLM (`llama3.2:3b`) and spot-checked
+  by hand. Real user questions may differ in style.
+- **Repeated use of one test set.** Five iterations were evaluated on it. The risk of over-fitting is
+  reduced by the untuned final setting and the cross-validation (4.2), but a fresh, independent test
+  set would give the cleanest final estimate.
+- **Only retrieval was measured.** The quality of the hints themselves (faithfulness, hint-level
+  compliance) was not part of this work.
+
+### 4.5 Final configuration
+
+The app uses the final version with these `.env` settings:
+
+```
+RAG_RETRIEVAL_MODE=dense
+RAG_RERANK=true
+RAG_RERANK_FUSION=score
+RAG_RERANK_DEPTH=30        # 20 for faster answers (quality 0.75 instead of 0.78)
+```
+
+### 4.6 Next steps
+
+1. **Speed:** run the cross-encoder on the Apple GPU (MPS) or use a smaller reranker, and compare the
+   time and quality with the same evaluation scripts.
+2. **Fresh test set:** generate new questions with a different model to confirm the +30% without
+   any reuse of the test set.
+3. **Answer quality:** add generation metrics (faithfulness, hint-level compliance) with an
+   LLM judge, now that the right problems reach the hint generator much more often.

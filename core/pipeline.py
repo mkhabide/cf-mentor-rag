@@ -74,7 +74,8 @@ class RAGPipeline:
                 "use_rag": use_rag,
                 "retrieval_mode": self.retriever.mode + (
                     "" if not self.retriever.reranker else
-                    (" + rerank fusion" if self.retriever.rerank_fusion else " + rerank")),
+                    (f" + rerank ({self.retriever.rerank_fusion} fusion)" if self.retriever.rerank_fusion
+                     else " + rerank")),
                 "rewritten_query": rewritten,
                 "retrieval_s": round(t1 - t0, 2),
                 "llm_s": round(t2 - t1, 2),
@@ -87,11 +88,20 @@ class RAGPipeline:
         )
 
 
+def _fusion_setting(value: str):
+    value = value.strip().lower()
+    if value in ("score",):
+        return "score"
+    if value in ("rrf", "1", "true", "yes"):
+        return "rrf"
+    return False
+
+
 def build_pipeline() -> RAGPipeline:
     """Create the default pipeline: Qwen3 embeddings + Qdrant + local Ollama LLM.
     Optional .env overrides: QDRANT_URL, QDRANT_COLLECTION, RAG_TOP_K, RAG_MIN_SCORE,
     RAG_RETRIEVAL_MODE (dense | rewrite | rewrite_fusion), RAG_RERANK (true | false), RAG_RERANK_DEPTH,
-    RAG_RERANK_FUSION (true | false)."""
+    RAG_RERANK_FUSION (false | rrf | score)."""
     from core.embeddings import QwenEmbedder
     from core.llm import OllamaLLM          # also loads .env
     from core.query_rewriter import QueryRewriter, make_rewrite_llm
@@ -119,6 +129,6 @@ def build_pipeline() -> RAGPipeline:
         mode=mode,
         reranker=reranker,
         rerank_depth=int(os.getenv("RAG_RERANK_DEPTH", "30")),
-        rerank_fusion=os.getenv("RAG_RERANK_FUSION", "false").lower() in ("1", "true", "yes"),
+        rerank_fusion=_fusion_setting(os.getenv("RAG_RERANK_FUSION", "false")),
     )
     return RAGPipeline(retriever, llm)

@@ -10,6 +10,7 @@ runs on all of them.
     rerank                 iteration 3: top 30 from dense search, re-ordered by a cross-encoder
     rewrite_fusion_rerank  iteration 3b: top 30 from rewrite_fusion, re-ordered by a cross-encoder
     rerank_fusion          iteration 4: top 30 from dense search; vector order + cross-encoder order merged with RRF
+    rerank_score_fusion    iteration 5: top 30 from dense search; standardized cosine + cross-encoder scores, equal weights
 """
 
 from __future__ import annotations
@@ -25,7 +26,8 @@ STRATEGY_MODES = {
     "rewrite_fusion": ("rewrite_fusion", False, False),
     "rerank": ("dense", True, False),
     "rewrite_fusion_rerank": ("rewrite_fusion", True, False),
-    "rerank_fusion": ("dense", True, True),
+    "rerank_fusion": ("dense", True, "rrf"),
+    "rerank_score_fusion": ("dense", True, "score"),
 }
 
 
