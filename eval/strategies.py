@@ -9,6 +9,7 @@ runs on all of them.
     rewrite_fusion  E1b: dense search with the original AND the rewritten question, merged with RRF
     rerank                 iteration 3: top 30 from dense search, re-ordered by a cross-encoder
     rewrite_fusion_rerank  iteration 3b: top 30 from rewrite_fusion, re-ordered by a cross-encoder
+    rerank_fusion          iteration 4: top 30 from dense search; vector order + cross-encoder order merged with RRF
 """
 
 from __future__ import annotations
@@ -17,13 +18,14 @@ from core.embeddings import QwenEmbedder
 from core.retriever import Retriever
 from core.vector_store import QdrantStore
 
-# name -> (retrieval mode, use reranker)
+# name -> (retrieval mode, use reranker, merge reranker order with vector order)
 STRATEGY_MODES = {
-    "baseline": ("dense", False),
-    "rewrite": ("rewrite", False),
-    "rewrite_fusion": ("rewrite_fusion", False),
-    "rerank": ("dense", True),
-    "rewrite_fusion_rerank": ("rewrite_fusion", True),
+    "baseline": ("dense", False, False),
+    "rewrite": ("rewrite", False, False),
+    "rewrite_fusion": ("rewrite_fusion", False, False),
+    "rerank": ("dense", True, False),
+    "rewrite_fusion_rerank": ("rewrite_fusion", True, False),
+    "rerank_fusion": ("dense", True, True),
 }
 
 
@@ -37,8 +39,10 @@ class Strategy:
 
     def search(self, query: str, k: int = 10) -> list[tuple[str, float]]:
         hits, self.last_rewritten = self.retriever.search_hits(query, k)
-        rw = self.retriever.rewriter
+        rw, rr = self.retriever.rewriter, self.retriever.reranker
         self.last_extra_latency = rw.last_seconds if (rw is not None and rw.last_from_cache) else 0.0
+        if rr is not None and rr.last_from_cache:
+            self.last_extra_latency += rr.last_seconds   # cached reranker time still counts
         self.last_status = rw.last_status if rw is not None else None
         return [(h.payload["problem_id"], h.score) for h in hits]
 
@@ -47,7 +51,7 @@ def build(name: str, qdrant_url: str = "http://localhost:6333", collection: str 
           depth: int = 30) -> Strategy:
     if name not in STRATEGY_MODES:
         raise SystemExit(f"Unknown strategy '{name}'. Available: {', '.join(STRATEGY_MODES)}")
-    mode, use_reranker = STRATEGY_MODES[name]
+    mode, use_reranker, rerank_fusion = STRATEGY_MODES[name]
     embedder = QwenEmbedder()
     store = QdrantStore(url=qdrant_url, collection=collection, vector_name="dense", dim=embedder.dim)
     rewriter = None
@@ -59,4 +63,4 @@ def build(name: str, qdrant_url: str = "http://localhost:6333", collection: str 
         from core.reranker import CrossEncoderReranker
         reranker = CrossEncoderReranker()
     return Strategy(name, Retriever(embedder, store, rewriter=rewriter, mode=mode,
-                                    reranker=reranker, rerank_depth=depth))
+                                    reranker=reranker, rerank_depth=depth, rerank_fusion=rerank_fusion))

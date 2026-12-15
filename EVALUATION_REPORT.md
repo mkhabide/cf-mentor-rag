@@ -568,8 +568,10 @@ This explains the pattern of the results:
 - **exact** barely changed (1.00 → 0.98): reasoning about a full statement quotes a lot of it,
   so the right problem was still found.
 
-The second variant of iteration 1 (`rewrite_fusion`) was stopped once the defect was found: it
-reuses the same stored rewrites, so it would only measure the broken text again.
+The second variant of iteration 1 (`rewrite_fusion`) was also run with the same broken rewrites
+(`eval/results/rewrite_fusion.json`): Hit Rate@3 = **0.55**. It lost less than `rewrite` (0.44)
+because it still searches with the original question too, and the broken list only adds noise.
+It is not analysed further, because it measures the same broken text.
 
 **So iteration 1 did not test the hypothesis**: the search never received a task description.
 The evidence for the idea from the baseline is unchanged: questions written as task
@@ -904,62 +906,65 @@ python3 -m eval.compare --base baseline --new rewrite_fusion_rerank
 The generated results and comparisons follow.
 
 <!-- auto:results-rerank:start -->
+
 ### Results: `rerank`
 
 Strategy `rerank` · 300 questions · 2026-12-15 03:12
 
 **Main metrics** (questions in the user's own language: paraphrase + vague + typo, n = 180)
 
-| Metric | Value | 95% interval |
-|---|:---:|:---:|
-| **Hit Rate@3** | **0.66** | 0.59 – 0.72 |
-| **MRR@10** | **0.59** | 0.53 – 0.65 |
+| Metric         |  Value   | 95% interval |
+| -------------- | :------: | :----------: |
+| **Hit Rate@3** | **0.66** | 0.59 – 0.72  |
+| **MRR@10**     | **0.59** | 0.53 – 0.65  |
 
 Natural variation: Hit Rate@3 on two random halves of the questions = 0.70 and 0.61.  
 Original kick-off set (paraphrase + vague + technique, n = 180): Hit Rate@3 = 0.78, MRR@10 = 0.74.
 
 **By question type**
 
-| Type | n | Hit@1 | Hit@3 | Hit@5 | Hit@10 | MRR@10 |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|
-| paraphrase (main) | 60 | 0.43 | 0.63 | 0.75 | 0.85 | 0.56 |
-| vague (main) | 60 | 0.70 | 0.75 | 0.77 | 0.77 | 0.73 |
-| typo (main) | 60 | 0.35 | 0.58 | 0.63 | 0.72 | 0.48 |
-| technique (check) | 60 | 0.92 | 0.97 | 0.97 | 0.97 | 0.94 |
-| exact (check) | 60 | 0.87 | 0.95 | 1.00 | 1.00 | 0.91 |
+| Type              |  n  | Hit@1 | Hit@3 | Hit@5 | Hit@10 | MRR@10 |
+| ----------------- | :-: | :---: | :---: | :---: | :----: | :----: |
+| paraphrase (main) | 60  | 0.43  | 0.63  | 0.75  |  0.85  |  0.56  |
+| vague (main)      | 60  | 0.70  | 0.75  | 0.77  |  0.77  |  0.73  |
+| typo (main)       | 60  | 0.35  | 0.58  | 0.63  |  0.72  |  0.48  |
+| technique (check) | 60  | 0.92  | 0.97  | 0.97  |  0.97  |  0.94  |
+| exact (check)     | 60  | 0.87  | 0.95  | 1.00  |  1.00  |  0.91  |
 
 **By problem difficulty** (main questions)
 
-| Rating | n | Hit@3 | MRR@10 |
-|---|:---:|:---:|:---:|
-| 1200-1500 | 60 | 0.70 | 0.61 |
-| 1600-2000 | 60 | 0.67 | 0.60 |
-| 800-1100 | 60 | 0.60 | 0.56 |
+| Rating    |  n  | Hit@3 | MRR@10 |
+| --------- | :-: | :---: | :----: |
+| 1200-1500 | 60  | 0.70  |  0.61  |
+| 1600-2000 | 60  | 0.67  |  0.60  |
+| 800-1100  | 60  | 0.60  |  0.56  |
 
 **Search time:** median 17021 ms · 95th percentile 26548 ms
 
 **Examples of misses** (62 main questions missed the top 3; first 8 shown)
 
-| Question | Right problem | Place | Found instead (top 3) |
-|---|---|:---:|---|
-| 930A-vague | 930A | >10 | 1669G, 1220C, 1932E |
-| 1136C-typo | 1136C | 6 | 1772B, 1980E, 1669G |
-| 1553D-paraphrase | 1553D | 5 | 834B, 1800E2, 1610B |
-| 1553D-typo | 1553D | 5 | 834B, 1800E2, 1796A |
-| 926G-paraphrase | 926G | 4 | 1760E, 1800F, 1688B |
-| 1316B-paraphrase | 1316B | 6 | 1076A, 1905C, 1616B |
-| 1316B-typo | 1316B | >10 | 1821C, 1187B, 1076A |
-| 1560D-paraphrase | 1560D | >10 | 1159A, 713A, 816A |
+| Question         | Right problem | Place | Found instead (top 3) |
+| ---------------- | ------------- | :---: | --------------------- |
+| 930A-vague       | 930A          |  >10  | 1669G, 1220C, 1932E   |
+| 1136C-typo       | 1136C         |   6   | 1772B, 1980E, 1669G   |
+| 1553D-paraphrase | 1553D         |   5   | 834B, 1800E2, 1610B   |
+| 1553D-typo       | 1553D         |   5   | 834B, 1800E2, 1796A   |
+| 926G-paraphrase  | 926G          |   4   | 1760E, 1800F, 1688B   |
+| 1316B-paraphrase | 1316B         |   6   | 1076A, 1905C, 1616B   |
+| 1316B-typo       | 1316B         |  >10  | 1821C, 1187B, 1076A   |
+| 1560D-paraphrase | 1560D         |  >10  | 1159A, 713A, 816A     |
+
 <!-- auto:results-rerank:end -->
 
 <!-- auto:compare-rerank-vs-baseline:start -->
+
 ### Comparison: `rerank` vs `baseline`
 
-| Main metric | Base | New | Change | Relative | 95% interval of change |
-|---|:---:|:---:|:---:|:---:|:---:|
-| **Hit Rate@3** | 0.60 | 0.66 | +0.06 | **+9%** | -0.03 … +0.14 |
-| MRR@10 | 0.52 | 0.59 | +0.07 | +14% | -0.00 … +0.15 |
-| Hit Rate@3, original kick-off set | 0.70 | 0.78 | +0.08 | +12% | +0.02 … +0.16 |
+| Main metric                       | Base | New  | Change | Relative | 95% interval of change |
+| --------------------------------- | :--: | :--: | :----: | :------: | :--------------------: |
+| **Hit Rate@3**                    | 0.60 | 0.66 | +0.06  | **+9%**  |     -0.03 … +0.14      |
+| MRR@10                            | 0.52 | 0.59 | +0.07  |   +14%   |     -0.00 … +0.15      |
+| Hit Rate@3, original kick-off set | 0.70 | 0.78 | +0.08  |   +12%   |     +0.02 … +0.16      |
 
 Main metric = questions in the user's own language (paraphrase + vague + typo).
 
@@ -971,16 +976,179 @@ Questions moved into the top 3: **37** · moved out of the top 3: **27** (of 180
 
 **By question type (Hit Rate@3)**
 
-| Type | n | Base | New | Relative |
-|---|:---:|:---:|:---:|:---:|
-| paraphrase | 60 | 0.65 | 0.63 | -3% |
-| vague | 60 | 0.52 | 0.75 | +45% |
-| typo | 60 | 0.63 | 0.58 | -8% |
-| technique | 60 | 0.93 | 0.97 | +4% |
-| exact | 60 | 1.00 | 0.95 | -5% |
+| Type       |  n  | Base | New  | Relative |
+| ---------- | :-: | :--: | :--: | :------: |
+| paraphrase | 60  | 0.65 | 0.63 |   -3%    |
+| vague      | 60  | 0.52 | 0.75 |   +45%   |
+| typo       | 60  | 0.63 | 0.58 |   -8%    |
+| technique  | 60  | 0.93 | 0.97 |   +4%    |
+| exact      | 60  | 1.00 | 0.95 |   -5%    |
 
 **Search time p95:** 632 ms → 26548 ms
+
 <!-- auto:compare-rerank-vs-baseline:end -->
+
+### 3.6 What reranking showed
+
+**Upper limit measured before the run** (`eval/candidate_recall.py`, main questions):
+
+| Candidates | Baseline | rewrite_fusion |
+| ---------- | :------: | :------------: |
+| top 3      |   0.60   |      0.57      |
+| top 10     |   0.76   |      0.77      |
+| top 20     |   0.83   |      0.83      |
+| **top 30** | **0.86** |    **0.87**    |
+| top 50     |   0.89   |      0.91      |
+
+The right problem is in the top 30 for 86% of the questions, so reranking 30 candidates could reach
+at most 0.86 (+43%). Rewriting adds almost no candidates (0.87 vs 0.86), so only the cheaper
+`rerank` variant (no LLM) was run; `rewrite_fusion_rerank` was skipped (it would cost ~2 more hours
+for at most +0.01 of candidates).
+
+**Result of iteration 3 (`rerank`).** Hit Rate@3 **0.60 → 0.66 (+9%)**, interval −0.03 … +0.14, so not
+yet reliable. On the original kick-off set (paraphrase + vague + technique) the gain **is** reliable:
+0.70 → 0.78 (+12%, interval +0.02 … +0.16).
+
+**The effect depends on the question length:**
+
+| Type              | Words (median) | Baseline |     Rerank      | Found by **either** (top 3) |
+| ----------------- | :------------: | :------: | :-------------: | :-------------------------: |
+| vague             |       11       |   0.52   | **0.75 (+45%)** |            0.77             |
+| paraphrase        |      ~98       | **0.65** |      0.63       |          **0.87**           |
+| typo              |      ~98       | **0.63** |      0.58       |            0.78             |
+| technique (check) |       37       |   0.93   |      0.97       |            0.97             |
+| exact (check)     |      288       |   1.00   |      0.95       |            1.00             |
+| **all main**      |                | **0.60** |    **0.66**     |          **0.81**           |
+
+By length over all main questions: under 30 words 0.50 → **0.74**; 60–100 words 0.69 → 0.64;
+over 100 words 0.59 → 0.55.
+
+**Why**
+
+1. **Short questions:** a one-sentence memory carries little information, and the vector search
+   matches it to generic problems. The cross-encoder reads the whole statement against the question
+   and finds the one that really matches. This is the qualitative gain expected in 3.5.
+2. **Long story questions:** both texts are long stories. The cross-encoder also weighs how
+   similar the _stories_ are, while the vector search was told to focus on the technique (see 1.1).
+   So on long questions each method is right on different problems: for paraphrases they find
+   **different** correct problems, and together they cover 0.87.
+3. **The two signals are complementary.** Together they put the right problem in the top 3 for
+   **0.81** of main questions, above the goal (0.78).
+
+**Cost.** The cross-encoder reads 30 statements per question: median 17 s, p95 27 s on the
+MacBook Air CPU. That is too slow for comfortable use and is addressed after the main metric (Part 4).
+
+### 3.7 Iteration 4: combining vector search and reranker
+
+**Choice.** Keep both signals: merge the **vector-search order** and the **cross-encoder order** of
+the same 30 candidates with **Reciprocal Rank Fusion** (RRF). A problem that is high in either list,
+or fairly high in both, ends up in the top 3.
+
+**Why this one.** 3.6 shows that each method is right on different questions (short vs. long), and
+that together they cover 0.81 of the main questions. RRF is the standard way to combine rankings
+whose scores are not comparable (cosine similarity vs. cross-encoder logits).
+
+**Avoiding overfitting.** The test set has been used for four iterations now, so tuning on it would
+inflate the result. RRF is used **with its standard constant (k = 60) and equal weights, without
+any tuning**. No routing rule by question length is fitted, although the data suggests one.
+
+**Approach** (`core/retriever.py`, `core/reranker.py`)
+
+1. Vector search returns the top 30 statements (same as `rerank`).
+2. The cross-encoder scores them (same model and settings as iteration 3).
+3. RRF merges the two orders; the top 3 go to the hint generator.
+4. Cross-encoder scores are now cached on disk with their real time, so re-runs and variants do not
+   recompute them, and the measured time still includes the real cost.
+
+**In the app:** `RAG_RERANK=true` and `RAG_RERANK_FUSION=true` in `.env`.
+
+**Commands**
+
+```bash
+python3 -m eval.run_eval --strategy rerank_fusion
+python3 -m eval.compare --base baseline --new rerank_fusion
+```
+
+The generated results and comparisons follow.
+
+<!-- auto:results-rerank_fusion:start -->
+### Results: `rerank_fusion`
+
+Strategy `rerank_fusion` · 300 questions · 2026-12-15 15:53
+
+**Main metrics** (questions in the user's own language: paraphrase + vague + typo, n = 180)
+
+| Metric | Value | 95% interval |
+|---|:---:|:---:|
+| **Hit Rate@3** | **0.72** | 0.65 – 0.78 |
+| **MRR@10** | **0.64** | 0.58 – 0.70 |
+
+Natural variation: Hit Rate@3 on two random halves of the questions = 0.74 and 0.69.  
+Original kick-off set (paraphrase + vague + technique, n = 180): Hit Rate@3 = 0.81, MRR@10 = 0.74.
+
+**By question type**
+
+| Type | n | Hit@1 | Hit@3 | Hit@5 | Hit@10 | MRR@10 |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| paraphrase (main) | 60 | 0.57 | 0.75 | 0.82 | 0.88 | 0.67 |
+| vague (main) | 60 | 0.55 | 0.70 | 0.75 | 0.77 | 0.63 |
+| typo (main) | 60 | 0.52 | 0.70 | 0.77 | 0.85 | 0.63 |
+| technique (check) | 60 | 0.88 | 0.97 | 0.97 | 0.97 | 0.92 |
+| exact (check) | 60 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+
+**By problem difficulty** (main questions)
+
+| Rating | n | Hit@3 | MRR@10 |
+|---|:---:|:---:|:---:|
+| 1200-1500 | 60 | 0.73 | 0.68 |
+| 1600-2000 | 60 | 0.78 | 0.68 |
+| 800-1100 | 60 | 0.63 | 0.57 |
+
+**Search time:** median 14138 ms · 95th percentile 22655 ms
+
+**Examples of misses** (51 main questions missed the top 3; first 8 shown)
+
+| Question | Right problem | Place | Found instead (top 3) |
+|---|---|:---:|---|
+| 930A-vague | 930A | >10 | 1932E, 1370C, 1910C |
+| 1136C-vague | 1136C | 4 | 1986B, 1980E, 1881C |
+| 1136C-typo | 1136C | 9 | 1534A, 1863D, 1772B |
+| 1553D-paraphrase | 1553D | 5 | 834B, 1397A, 722B |
+| 1316B-typo | 1316B | 5 | 1616B, 1805B, 1844D |
+| 1560D-paraphrase | 1560D | >10 | 1791C, 1573A, 713A |
+| 1560D-typo | 1560D | >10 | 1791C, 1202B, 1573A |
+| 964B-vague | 964B | >10 | 1468D, 1315B, 1730A |
+<!-- auto:results-rerank_fusion:end -->
+
+<!-- auto:compare-rerank_fusion-vs-baseline:start -->
+### Comparison: `rerank_fusion` vs `baseline`
+
+| Main metric | Base | New | Change | Relative | 95% interval of change |
+|---|:---:|:---:|:---:|:---:|:---:|
+| **Hit Rate@3** | 0.60 | 0.72 | +0.12 | **+19%** | +0.06 … +0.18 |
+| MRR@10 | 0.52 | 0.64 | +0.12 | +24% | +0.08 … +0.17 |
+| Hit Rate@3, original kick-off set | 0.70 | 0.81 | +0.11 | +15% | +0.06 … +0.16 |
+
+Main metric = questions in the user's own language (paraphrase + vague + typo).
+
+Relative gain of Hit Rate@3, 95% interval: +9% … +32%. Share of bootstrap samples with no gain: 0.000.
+
+Questions moved into the top 3: **27** · moved out of the top 3: **6** (of 180).
+
+⚠️ **Real gain, but below +30%.**
+
+**By question type (Hit Rate@3)**
+
+| Type | n | Base | New | Relative |
+|---|:---:|:---:|:---:|:---:|
+| paraphrase | 60 | 0.65 | 0.75 | +15% |
+| vague | 60 | 0.52 | 0.70 | +35% |
+| typo | 60 | 0.63 | 0.70 | +11% |
+| technique | 60 | 0.93 | 0.97 | +4% |
+| exact | 60 | 1.00 | 1.00 | +0% |
+
+**Search time p95:** 632 ms → 22655 ms
+<!-- auto:compare-rerank_fusion-vs-baseline:end -->
 
 ## Part 4. Conclusions
 
