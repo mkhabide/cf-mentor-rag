@@ -903,6 +903,85 @@ python3 -m eval.compare --base baseline --new rewrite_fusion_rerank
 
 The generated results and comparisons follow.
 
+<!-- auto:results-rerank:start -->
+### Results: `rerank`
+
+Strategy `rerank` · 300 questions · 2026-12-15 03:12
+
+**Main metrics** (questions in the user's own language: paraphrase + vague + typo, n = 180)
+
+| Metric | Value | 95% interval |
+|---|:---:|:---:|
+| **Hit Rate@3** | **0.66** | 0.59 – 0.72 |
+| **MRR@10** | **0.59** | 0.53 – 0.65 |
+
+Natural variation: Hit Rate@3 on two random halves of the questions = 0.70 and 0.61.  
+Original kick-off set (paraphrase + vague + technique, n = 180): Hit Rate@3 = 0.78, MRR@10 = 0.74.
+
+**By question type**
+
+| Type | n | Hit@1 | Hit@3 | Hit@5 | Hit@10 | MRR@10 |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| paraphrase (main) | 60 | 0.43 | 0.63 | 0.75 | 0.85 | 0.56 |
+| vague (main) | 60 | 0.70 | 0.75 | 0.77 | 0.77 | 0.73 |
+| typo (main) | 60 | 0.35 | 0.58 | 0.63 | 0.72 | 0.48 |
+| technique (check) | 60 | 0.92 | 0.97 | 0.97 | 0.97 | 0.94 |
+| exact (check) | 60 | 0.87 | 0.95 | 1.00 | 1.00 | 0.91 |
+
+**By problem difficulty** (main questions)
+
+| Rating | n | Hit@3 | MRR@10 |
+|---|:---:|:---:|:---:|
+| 1200-1500 | 60 | 0.70 | 0.61 |
+| 1600-2000 | 60 | 0.67 | 0.60 |
+| 800-1100 | 60 | 0.60 | 0.56 |
+
+**Search time:** median 17021 ms · 95th percentile 26548 ms
+
+**Examples of misses** (62 main questions missed the top 3; first 8 shown)
+
+| Question | Right problem | Place | Found instead (top 3) |
+|---|---|:---:|---|
+| 930A-vague | 930A | >10 | 1669G, 1220C, 1932E |
+| 1136C-typo | 1136C | 6 | 1772B, 1980E, 1669G |
+| 1553D-paraphrase | 1553D | 5 | 834B, 1800E2, 1610B |
+| 1553D-typo | 1553D | 5 | 834B, 1800E2, 1796A |
+| 926G-paraphrase | 926G | 4 | 1760E, 1800F, 1688B |
+| 1316B-paraphrase | 1316B | 6 | 1076A, 1905C, 1616B |
+| 1316B-typo | 1316B | >10 | 1821C, 1187B, 1076A |
+| 1560D-paraphrase | 1560D | >10 | 1159A, 713A, 816A |
+<!-- auto:results-rerank:end -->
+
+<!-- auto:compare-rerank-vs-baseline:start -->
+### Comparison: `rerank` vs `baseline`
+
+| Main metric | Base | New | Change | Relative | 95% interval of change |
+|---|:---:|:---:|:---:|:---:|:---:|
+| **Hit Rate@3** | 0.60 | 0.66 | +0.06 | **+9%** | -0.03 … +0.14 |
+| MRR@10 | 0.52 | 0.59 | +0.07 | +14% | -0.00 … +0.15 |
+| Hit Rate@3, original kick-off set | 0.70 | 0.78 | +0.08 | +12% | +0.02 … +0.16 |
+
+Main metric = questions in the user's own language (paraphrase + vague + typo).
+
+Relative gain of Hit Rate@3, 95% interval: -5% … +26%. Share of bootstrap samples with no gain: 0.115.
+
+Questions moved into the top 3: **37** · moved out of the top 3: **27** (of 180).
+
+❌ **No reliable change**: the 95% interval includes zero (could be luck).
+
+**By question type (Hit Rate@3)**
+
+| Type | n | Base | New | Relative |
+|---|:---:|:---:|:---:|:---:|
+| paraphrase | 60 | 0.65 | 0.63 | -3% |
+| vague | 60 | 0.52 | 0.75 | +45% |
+| typo | 60 | 0.63 | 0.58 | -8% |
+| technique | 60 | 0.93 | 0.97 | +4% |
+| exact | 60 | 1.00 | 0.95 | -5% |
+
+**Search time p95:** 632 ms → 26548 ms
+<!-- auto:compare-rerank-vs-baseline:end -->
+
 ## Part 4. Conclusions
 
 _Written at the end._
